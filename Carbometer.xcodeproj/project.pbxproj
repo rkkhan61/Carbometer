@@ -9,6 +9,8 @@
 /* Begin PBXBuildFile section */
 		76FE85EC2F29689F00B1463C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76FE85EB2F29689F00B1463C /* ContentView.swift */; };
 		76FE86182F296C1800B1463C /* FoodItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76FE86172F296C1800B1463C /* FoodItem.swift */; };
+		76FE861A2F29709700B1463C /* DailyLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76FE86192F29709700B1463C /* DailyLog.swift */; };
+		76FE861C2F2970CC00B1463C /* UserGoals.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76FE861B2F2970CC00B1463C /* UserGoals.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -34,6 +36,8 @@
 		76FE85F62F2968A000B1463C /* CarbometerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CarbometerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		76FE86002F2968A000B1463C /* CarbometerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CarbometerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		76FE86172F296C1800B1463C /* FoodItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodItem.swift; sourceTree = "<group>"; };
+		76FE86192F29709700B1463C /* DailyLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyLog.swift; sourceTree = "<group>"; };
+		76FE861B2F2970CC00B1463C /* UserGoals.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserGoals.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -107,6 +111,8 @@
 			isa = PBXGroup;
 			children = (
 				76FE86172F296C1800B1463C /* FoodItem.swift */,
+				76FE86192F29709700B1463C /* DailyLog.swift */,
+				76FE861B2F2970CC00B1463C /* UserGoals.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -279,6 +285,8 @@
 			files = (
 				76FE85EC2F29689F00B1463C /* ContentView.swift in Sources */,
 				76FE86182F296C1800B1463C /* FoodItem.swift in Sources */,
+				76FE861A2F29709700B1463C /* DailyLog.swift in Sources */,
+				76FE861C2F2970CC00B1463C /* UserGoals.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

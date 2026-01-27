@@ -1,21 +1,20 @@
 //
-//  ContentView.swift
-//  Carbometer
-//
-//  Created by Raid Khan on 1/27/26.
 //
 
 import SwiftUI
 
 struct ContentView: View {
+    let goals = UserGoals()
+    let log = DailyLog()
+
     var body: some View {
         VStack(spacing: 12) {
             Text("Carbometer")
                 .font(.largeTitle)
                 .bold()
 
-            Text("Ready")
-                .foregroundStyle(.secondary)
+            Text("\(log.totalCalories) / \(goals.dailyCalorieGoal)")
+                .font(.headline)
         }
         .padding()
     }
@@ -24,4 +23,5 @@ struct ContentView: View {
 #Preview {
     ContentView()
 }
+
 
