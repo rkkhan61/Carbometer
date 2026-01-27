@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		76FE85EC2F29689F00B1463C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76FE85EB2F29689F00B1463C /* ContentView.swift */; };
+		76FE86182F296C1800B1463C /* FoodItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76FE86172F296C1800B1463C /* FoodItem.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		76FE85F72F2968A000B1463C /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -25,8 +30,10 @@
 
 /* Begin PBXFileReference section */
 		76FE85E62F29689F00B1463C /* Carbometer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Carbometer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		76FE85EB2F29689F00B1463C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		76FE85F62F2968A000B1463C /* CarbometerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CarbometerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		76FE86002F2968A000B1463C /* CarbometerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CarbometerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		76FE86172F296C1800B1463C /* FoodItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodItem.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -75,6 +82,10 @@
 		76FE85DD2F29689F00B1463C = {
 			isa = PBXGroup;
 			children = (
+				76FE86162F296BB000B1463C /* Services */,
+				76FE86152F296BA300B1463C /* ViewModels */,
+				76FE86142F296B9D00B1463C /* Views */,
+				76FE86132F296B9400B1463C /* Models */,
 				76FE85E82F29689F00B1463C /* Carbometer */,
 				76FE85F92F2968A000B1463C /* CarbometerTests */,
 				76FE86032F2968A000B1463C /* CarbometerUITests */,
@@ -90,6 +101,36 @@
 				76FE86002F2968A000B1463C /* CarbometerUITests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		76FE86132F296B9400B1463C /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				76FE86172F296C1800B1463C /* FoodItem.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		76FE86142F296B9D00B1463C /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				76FE85EB2F29689F00B1463C /* ContentView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		76FE86152F296BA300B1463C /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		76FE86162F296BB000B1463C /* Services */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Services;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -236,6 +277,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				76FE85EC2F29689F00B1463C /* ContentView.swift in Sources */,
+				76FE86182F296C1800B1463C /* FoodItem.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
