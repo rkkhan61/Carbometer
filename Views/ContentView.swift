@@ -4,24 +4,25 @@
 import SwiftUI
 
 struct ContentView: View {
-    let goals = UserGoals()
-    let log = DailyLog()
-
     var body: some View {
-        VStack(spacing: 12) {
-            Text("Carbometer")
-                .font(.largeTitle)
-                .bold()
+        TabView {
+            DashboardView()
+                .tabItem {
+                    Label("Dashboard", systemImage: "chart.pie.fill")
+                }
 
-            Text("\(log.totalCalories) / \(goals.dailyCalorieGoal)")
-                .font(.headline)
+            LogView()
+                .tabItem {
+                    Label("Log", systemImage: "list.bullet")
+                }
+
+            SettingsView()
+                .tabItem {
+                    Label("Settings", systemImage: "gearshape.fill")
+                }
         }
-        .padding()
     }
 }
 
-#Preview {
-    ContentView()
-}
-
+#Preview { ContentView() }
 
