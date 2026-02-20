@@ -15,7 +15,23 @@ struct LogView: View {
 
     var body: some View {
         NavigationStack {
-            VStack {
+            VStack (spacing: 0) {
+                
+                HStack{
+                    Text("Total today")
+                        .font(.headline)
+                    
+                    Spacer()
+                    
+                    Text("\(appState.log.totalCalories) kcal")
+                        .font(.title3)
+                        .bold()
+                }
+                .padding()
+                .background(.ultraThinMaterial)
+                
+                Divider()
+                
                 Form {
                     Section("Add Food") {
                         TextField("Food name", text: $foodName)
