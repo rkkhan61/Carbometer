@@ -2,10 +2,16 @@
 import SwiftUI
 
 struct LogView: View {
-    @StateObject private var vm = LogViewModel()
+    @EnvironmentObject private var appState: AppState
+    @StateObject private var vm: LogViewModel
 
     @State private var foodName: String = ""
     @State private var caloriesText: String = ""
+
+    init() {
+        _vm = StateObject(wrappedValue: LogViewModel(appState: AppState()))
+        // Temporary placeholder; we replace it onAppear with the real environment AppState.
+    }
 
     var body: some View {
         NavigationStack {
@@ -25,7 +31,7 @@ struct LogView: View {
                 }
 
                 List {
-                    ForEach(vm.log.items) { item in
+                    ForEach(appState.log.items) { item in
                         HStack {
                             Text(item.name)
                             Spacer()
@@ -37,6 +43,10 @@ struct LogView: View {
                 }
             }
             .navigationTitle("Log")
+            .onAppear {
+                // Rebind vm to the real shared AppState from the environment
+                vm.appState = appState
+            }
         }
     }
 
@@ -53,4 +63,6 @@ struct LogView: View {
     }
 }
 
-#Preview { LogView() }
+#Preview {
+    ContentView()
+}
