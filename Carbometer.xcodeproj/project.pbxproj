@@ -10,6 +10,7 @@
 		760F98762F3C900700DE2314 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 760F98752F3C900700DE2314 /* DashboardView.swift */; };
 		760F98782F3C901700DE2314 /* LogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 760F98772F3C901700DE2314 /* LogView.swift */; };
 		760F987A2F3C902C00DE2314 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 760F98792F3C902C00DE2314 /* SettingsView.swift */; };
+		766874F72F49084700ACF6FA /* LogViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 766874F62F49084700ACF6FA /* LogViewModel.swift */; };
 		76FE85EC2F29689F00B1463C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76FE85EB2F29689F00B1463C /* ContentView.swift */; };
 		76FE86182F296C1800B1463C /* FoodItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76FE86172F296C1800B1463C /* FoodItem.swift */; };
 		76FE861A2F29709700B1463C /* DailyLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76FE86192F29709700B1463C /* DailyLog.swift */; };
@@ -37,6 +38,7 @@
 		760F98752F3C900700DE2314 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
 		760F98772F3C901700DE2314 /* LogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogView.swift; sourceTree = "<group>"; };
 		760F98792F3C902C00DE2314 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		766874F62F49084700ACF6FA /* LogViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogViewModel.swift; sourceTree = "<group>"; };
 		76FE85E62F29689F00B1463C /* Carbometer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Carbometer.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		76FE85EB2F29689F00B1463C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		76FE85F62F2968A000B1463C /* CarbometerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CarbometerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -137,6 +139,7 @@
 		76FE86152F296BA300B1463C /* ViewModels */ = {
 			isa = PBXGroup;
 			children = (
+				766874F62F49084700ACF6FA /* LogViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -298,6 +301,7 @@
 				76FE86182F296C1800B1463C /* FoodItem.swift in Sources */,
 				76FE861A2F29709700B1463C /* DailyLog.swift in Sources */,
 				76FE861C2F2970CC00B1463C /* UserGoals.swift in Sources */,
+				766874F72F49084700ACF6FA /* LogViewModel.swift in Sources */,
 				760F98782F3C901700DE2314 /* LogView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
