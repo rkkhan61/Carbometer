@@ -1,5 +1,5 @@
-
 import SwiftUI
+import PhotosUI
 
 struct LogView: View {
     @EnvironmentObject private var appState: AppState
@@ -8,6 +8,11 @@ struct LogView: View {
     @State private var foodName: String = ""
     @State private var caloriesText: String = ""
 
+    // Photo Picker state
+    @State private var selectedPhotoItem: PhotosPickerItem? = nil
+    @State private var isLoadingPhoto: Bool = false
+    @State private var photoErrorMessage: String? = nil
+
     init() {
         _vm = StateObject(wrappedValue: LogViewModel(appState: AppState()))
         // Temporary placeholder; we replace it onAppear with the real environment AppState.
@@ -15,25 +20,24 @@ struct LogView: View {
 
     var body: some View {
         NavigationStack {
-            VStack (spacing: 0) {
-                
-                HStack{
+            VStack(spacing: 0) {
+
+                HStack {
                     Text("Total today")
                         .font(.headline)
-                    
+
                     Spacer()
-                    
+
                     Text("\(appState.log.totalCalories) kcal")
                         .font(.title3)
                         .bold()
                 }
                 .padding()
                 .background(.ultraThinMaterial)
-                
+
                 Divider()
-                
-                Form {
-                    Section("Add Food") {
+                List {
+                    Section("Add Food (Manual)") {
                         TextField("Food name", text: $foodName)
 
                         TextField("Calories", text: $caloriesText)
@@ -44,23 +48,72 @@ struct LogView: View {
                         }
                         .disabled(!canAdd)
                     }
-                }
 
-                List {
-                    ForEach(appState.log.items) { item in
-                        HStack {
-                            Text(item.name)
-                            Spacer()
-                            Text("\(item.calories)")
+                    Section("Photo Logging") {
+                        PhotosPicker(
+                            selection: $selectedPhotoItem,
+                            matching: .images,
+                            photoLibrary: .shared()
+                        ) {
+                            Label("Choose photo", systemImage: "photo")
+                        }
+
+                        if isLoadingPhoto {
+                            HStack {
+                                ProgressView()
+                                Text("Loading image…")
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+
+                        if let msg = photoErrorMessage {
+                            Text(msg)
+                                .foregroundStyle(.red)
+                        }
+
+                        if let data = appState.selectedFoodImageData,
+                           let uiImage = UIImage(data: data) {
+                            Image(uiImage: uiImage)
+                                .resizable()
+                                .scaledToFit()
+                                .frame(maxHeight: 220)
+                                .clipShape(RoundedRectangle(cornerRadius: 12))
+
+                            Button(role: .destructive) {
+                                appState.selectedFoodImageData = nil
+                                selectedPhotoItem = nil
+                            } label: {
+                                Label("Remove photo", systemImage: "trash")
+                            }
+                        } else {
+                            Text("No photo selected yet.")
                                 .foregroundStyle(.secondary)
                         }
                     }
-                    .onDelete(perform: vm.delete)
+
+                    Section("Today’s Items") {
+                        if appState.log.items.isEmpty {
+                            Text("Nothing logged yet.")
+                                .foregroundStyle(.secondary)
+                        } else {
+                            ForEach(appState.log.items) { item in
+                                HStack {
+                                    Text(item.name)
+                                    Spacer()
+                                    Text("\(item.calories)")
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
+                            .onDelete(perform: vm.delete)
+                        }
+                    }
+                }
+                .onChange(of: selectedPhotoItem) { _, newItem in
+                    Task { await loadSelectedPhoto(newItem) }
                 }
             }
             .navigationTitle("Log")
             .onAppear {
-                // Rebind vm to the real shared AppState from the environment
                 vm.appState = appState
             }
         }
@@ -76,6 +129,25 @@ struct LogView: View {
         vm.addFood(name: foodName, calories: calories)
         foodName = ""
         caloriesText = ""
+    }
+
+    @MainActor
+    private func loadSelectedPhoto(_ item: PhotosPickerItem?) async {
+        photoErrorMessage = nil
+        guard let item else { return }
+
+        isLoadingPhoto = true
+        defer { isLoadingPhoto = false }
+
+        do {
+            if let data = try await item.loadTransferable(type: Data.self) {
+                appState.selectedFoodImageData = data
+            } else {
+                photoErrorMessage = "Couldn’t load that image. Please try a different one."
+            }
+        } catch {
+            photoErrorMessage = "Failed to load image: \(error.localizedDescription)"
+        }
     }
 }
 
