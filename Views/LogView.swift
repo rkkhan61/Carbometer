@@ -18,6 +18,10 @@ struct LogView: View {
     @State private var showCamera: Bool = false
     @State private var showScanner: Bool = false
 
+    // Barcode lookup UI state
+    @State private var isLookingUpBarcode: Bool = false
+    @State private var barcodeStatusMessage: String? = nil
+
     init() {
         _vm = StateObject(wrappedValue: LogViewModel(appState: AppState()))
         // Temporary placeholder; we replace it onAppear with the real environment AppState.
@@ -79,8 +83,8 @@ struct LogView: View {
             .sheet(isPresented: $showScanner) {
                 BarcodeScannerView(
                     onBarcodeScanned: { code in
-                        print("Scanned barcode:", code)
                         showScanner = false
+                        Task { await handleScannedBarcode(code) }
                     },
                     onCancel: {
                         showScanner = false
@@ -146,11 +150,26 @@ struct LogView: View {
                 .font(.headline)
 
             Button {
+                barcodeStatusMessage = nil
                 showScanner = true
             } label: {
                 Label("Scan barcode", systemImage: "barcode.viewfinder")
             }
             .buttonStyle(.bordered)
+            .disabled(isLookingUpBarcode)
+
+            if isLookingUpBarcode {
+                HStack {
+                    ProgressView()
+                    Text("Looking up product…")
+                        .foregroundStyle(.secondary)
+                }
+            }
+
+            if let msg = barcodeStatusMessage {
+                Text(msg)
+                    .foregroundStyle(msg.hasPrefix("✅") ? Color.secondary : Color.red)
+            }
 
             PhotosPicker(
                 selection: $selectedPhotoItem,
@@ -235,6 +254,30 @@ struct LogView: View {
             }
         } catch {
             photoErrorMessage = "Failed to load image: \(error.localizedDescription)"
+        }
+    }
+
+    private func successHaptic() {
+        let generator = UINotificationFeedbackGenerator()
+        generator.notificationOccurred(.success)
+    }
+
+    @MainActor
+    private func handleScannedBarcode(_ code: String) async {
+        isLookingUpBarcode = true
+        barcodeStatusMessage = nil
+        defer { isLookingUpBarcode = false }
+
+        do {
+            let product = try await OpenFoodFactsService.shared.fetchProduct(barcode: code)
+            let calories = try OpenFoodFactsService.shared.extractCalories(from: product)
+            let name = OpenFoodFactsService.shared.displayName(for: product)
+
+            vm.addFood(name: name, calories: calories)
+            successHaptic()
+            barcodeStatusMessage = "✅ Added: \(name) (\(calories) kcal)"
+        } catch {
+            barcodeStatusMessage = "❌ \(error.localizedDescription)"
         }
     }
 }

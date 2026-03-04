@@ -14,6 +14,8 @@
 		766874F92F49115700ACF6FA /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 766874F82F49115700ACF6FA /* AppState.swift */; };
 		76F63F712F5840C8008FFAB5 /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76F63F702F5840C8008FFAB5 /* ImagePicker.swift */; };
 		76F63F732F584417008FFAB5 /* BarcodeScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76F63F722F584417008FFAB5 /* BarcodeScannerView.swift */; };
+		76FA89C12F58EB35001E615F /* OpenFoodFactsModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76FA89C02F58EB35001E615F /* OpenFoodFactsModels.swift */; };
+		76FA89C32F58EB56001E615F /* OpenFoodFactsServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76FA89C22F58EB56001E615F /* OpenFoodFactsServices.swift */; };
 		76FE85EC2F29689F00B1463C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76FE85EB2F29689F00B1463C /* ContentView.swift */; };
 		76FE86182F296C1800B1463C /* FoodItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76FE86172F296C1800B1463C /* FoodItem.swift */; };
 		76FE861A2F29709700B1463C /* DailyLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76FE86192F29709700B1463C /* DailyLog.swift */; };
@@ -45,6 +47,8 @@
 		766874F82F49115700ACF6FA /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
 		76F63F702F5840C8008FFAB5 /* ImagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePicker.swift; sourceTree = "<group>"; };
 		76F63F722F584417008FFAB5 /* BarcodeScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarcodeScannerView.swift; sourceTree = "<group>"; };
+		76FA89C02F58EB35001E615F /* OpenFoodFactsModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenFoodFactsModels.swift; sourceTree = "<group>"; };
+		76FA89C22F58EB56001E615F /* OpenFoodFactsServices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenFoodFactsServices.swift; sourceTree = "<group>"; };
 		76FE85E62F29689F00B1463C /* Carbometer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Carbometer.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		76FE85EB2F29689F00B1463C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		76FE85F62F2968A000B1463C /* CarbometerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CarbometerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -127,6 +131,7 @@
 				76FE86172F296C1800B1463C /* FoodItem.swift */,
 				76FE86192F29709700B1463C /* DailyLog.swift */,
 				76FE861B2F2970CC00B1463C /* UserGoals.swift */,
+				76FA89C02F58EB35001E615F /* OpenFoodFactsModels.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -156,6 +161,7 @@
 			children = (
 				76F63F702F5840C8008FFAB5 /* ImagePicker.swift */,
 				76F63F722F584417008FFAB5 /* BarcodeScannerView.swift */,
+				76FA89C22F58EB56001E615F /* OpenFoodFactsServices.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -306,11 +312,13 @@
 			files = (
 				76F63F732F584417008FFAB5 /* BarcodeScannerView.swift in Sources */,
 				760F987A2F3C902C00DE2314 /* SettingsView.swift in Sources */,
+				76FA89C12F58EB35001E615F /* OpenFoodFactsModels.swift in Sources */,
 				766874F92F49115700ACF6FA /* AppState.swift in Sources */,
 				760F98762F3C900700DE2314 /* DashboardView.swift in Sources */,
 				76FE85EC2F29689F00B1463C /* ContentView.swift in Sources */,
 				76FE86182F296C1800B1463C /* FoodItem.swift in Sources */,
 				76FE861A2F29709700B1463C /* DailyLog.swift in Sources */,
+				76FA89C32F58EB56001E615F /* OpenFoodFactsServices.swift in Sources */,
 				76F63F712F5840C8008FFAB5 /* ImagePicker.swift in Sources */,
 				76FE861C2F2970CC00B1463C /* UserGoals.swift in Sources */,
 				766874F72F49084700ACF6FA /* LogViewModel.swift in Sources */,
