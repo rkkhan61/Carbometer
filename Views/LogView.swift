@@ -14,10 +14,8 @@ struct LogView: View {
     @State private var isLoadingPhoto: Bool = false
     @State private var photoErrorMessage: String? = nil
 
-    // Camera sheet
+    // Sheets
     @State private var showCamera: Bool = false
-
-    // Barcode scanner sheet
     @State private var showScanner: Bool = false
 
     init() {
@@ -27,120 +25,41 @@ struct LogView: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 0) {
+            List {
+                totalHeaderSection
 
-                HStack {
-                    Text("Total today")
-                        .font(.headline)
-
-                    Spacer()
-
-                    Text("\(appState.log.totalCalories) kcal")
-                        .font(.title3)
-                        .bold()
+                Section {
+                    manualEntryCard
                 }
-                .padding()
-                .background(.ultraThinMaterial)
 
-                Divider()
+                Section {
+                    smartLoggingCard
+                }
 
-                List {
-                    Section("Add Food (Manual)") {
-                        TextField("Food name", text: $foodName)
-
-                        TextField("Calories", text: $caloriesText)
-                            .keyboardType(.numberPad)
-
-                        Button("Add") {
-                            addTapped()
-                        }
-                        .disabled(!canAdd)
-                    }
-
-                    Section("Photo Logging") {
-
-                        Button {
-                            showScanner = true
-                        } label: {
-                            Label("Scan barcode", systemImage: "barcode.viewfinder")
-                        }
-
-                        PhotosPicker(
-                            selection: $selectedPhotoItem,
-                            matching: .images,
-                            photoLibrary: .shared()
-                        ) {
-                            Label("Choose photo", systemImage: "photo")
-                        }
-
-                        Button {
-                            photoErrorMessage = nil
-                            if UIImagePickerController.isSourceTypeAvailable(.camera) {
-                                showCamera = true
-                            } else {
-                                photoErrorMessage = "Camera isn’t available on this device/simulator."
-                            }
-                        } label: {
-                            Label("Take photo", systemImage: "camera")
-                        }
-
-                        if isLoadingPhoto {
+                Section("Today’s Items") {
+                    if appState.log.items.isEmpty {
+                        Text("Nothing logged yet.")
+                            .foregroundStyle(.secondary)
+                    } else {
+                        ForEach(appState.log.items) { item in
                             HStack {
-                                ProgressView()
-                                Text("Loading image…")
+                                Text(item.name)
+                                Spacer()
+                                Text("\(item.calories)")
                                     .foregroundStyle(.secondary)
                             }
                         }
-
-                        if let msg = photoErrorMessage {
-                            Text(msg)
-                                .foregroundStyle(.red)
-                        }
-
-                        if let data = appState.selectedFoodImageData,
-                           let uiImage = UIImage(data: data) {
-                            Image(uiImage: uiImage)
-                                .resizable()
-                                .scaledToFit()
-                                .frame(maxHeight: 220)
-                                .clipShape(RoundedRectangle(cornerRadius: 12))
-
-                            Button(role: .destructive) {
-                                appState.selectedFoodImageData = nil
-                                selectedPhotoItem = nil
-                            } label: {
-                                Label("Remove photo", systemImage: "trash")
-                            }
-                        } else {
-                            Text("No photo selected yet.")
-                                .foregroundStyle(.secondary)
-                        }
+                        .onDelete(perform: vm.delete)
                     }
-
-                    Section("Today’s Items") {
-                        if appState.log.items.isEmpty {
-                            Text("Nothing logged yet.")
-                                .foregroundStyle(.secondary)
-                        } else {
-                            ForEach(appState.log.items) { item in
-                                HStack {
-                                    Text(item.name)
-                                    Spacer()
-                                    Text("\(item.calories)")
-                                        .foregroundStyle(.secondary)
-                                }
-                            }
-                            .onDelete(perform: vm.delete)
-                        }
-                    }
-                }
-                .onChange(of: selectedPhotoItem) { _, newItem in
-                    Task { await loadSelectedPhoto(newItem) }
                 }
             }
+            .listStyle(.insetGrouped)
             .navigationTitle("Log")
             .onAppear {
                 vm.appState = appState
+            }
+            .onChange(of: selectedPhotoItem) { _, newItem in
+                Task { await loadSelectedPhoto(newItem) }
             }
             .sheet(isPresented: $showCamera) {
                 ImagePicker(
@@ -171,6 +90,122 @@ struct LogView: View {
             }
         }
     }
+
+    // MARK: - Sections / Cards
+
+    private var totalHeaderSection: some View {
+        Section {
+            HStack {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Total today")
+                        .font(.headline)
+                    Text("Keep logging to hit your goal")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+
+                Spacer()
+
+                Text("\(appState.log.totalCalories) kcal")
+                    .font(.title3)
+                    .bold()
+            }
+            .padding(.vertical, 6)
+        }
+    }
+
+    private var manualEntryCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Label("Manual Entry", systemImage: "square.and.pencil")
+                .font(.headline)
+
+            TextField("Food name", text: $foodName)
+
+            TextField("Calories", text: $caloriesText)
+                .keyboardType(.numberPad)
+
+            Button {
+                addTapped()
+            } label: {
+                HStack {
+                    Spacer()
+                    Text("Add")
+                        .bold()
+                    Spacer()
+                }
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(!canAdd)
+        }
+        .padding(.vertical, 6)
+    }
+
+    private var smartLoggingCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Label("Smart Logging", systemImage: "sparkles")
+                .font(.headline)
+
+            Button {
+                showScanner = true
+            } label: {
+                Label("Scan barcode", systemImage: "barcode.viewfinder")
+            }
+            .buttonStyle(.bordered)
+
+            PhotosPicker(
+                selection: $selectedPhotoItem,
+                matching: .images,
+                photoLibrary: .shared()
+            ) {
+                Label("Choose photo", systemImage: "photo")
+            }
+            .buttonStyle(.bordered)
+
+            Button {
+                photoErrorMessage = nil
+                if UIImagePickerController.isSourceTypeAvailable(.camera) {
+                    showCamera = true
+                } else {
+                    photoErrorMessage = "Camera isn’t available on this device/simulator."
+                }
+            } label: {
+                Label("Take photo", systemImage: "camera")
+            }
+            .buttonStyle(.bordered)
+
+            if isLoadingPhoto {
+                HStack {
+                    ProgressView()
+                    Text("Loading image…")
+                        .foregroundStyle(.secondary)
+                }
+            }
+
+            if let msg = photoErrorMessage {
+                Text(msg)
+                    .foregroundStyle(.red)
+            }
+
+            if let data = appState.selectedFoodImageData,
+               let uiImage = UIImage(data: data) {
+                Image(uiImage: uiImage)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(maxHeight: 220)
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+
+                Button(role: .destructive) {
+                    appState.selectedFoodImageData = nil
+                    selectedPhotoItem = nil
+                } label: {
+                    Label("Remove photo", systemImage: "trash")
+                }
+            }
+        }
+        .padding(.vertical, 6)
+    }
+
+    // MARK: - Logic
 
     private var canAdd: Bool {
         !foodName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
