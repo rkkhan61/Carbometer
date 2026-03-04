@@ -17,6 +17,9 @@ struct LogView: View {
     // Camera sheet
     @State private var showCamera: Bool = false
 
+    // Barcode scanner sheet
+    @State private var showScanner: Bool = false
+
     init() {
         _vm = StateObject(wrappedValue: LogViewModel(appState: AppState()))
         // Temporary placeholder; we replace it onAppear with the real environment AppState.
@@ -55,6 +58,13 @@ struct LogView: View {
                     }
 
                     Section("Photo Logging") {
+
+                        Button {
+                            showScanner = true
+                        } label: {
+                            Label("Scan barcode", systemImage: "barcode.viewfinder")
+                        }
+
                         PhotosPicker(
                             selection: $selectedPhotoItem,
                             matching: .images,
@@ -143,6 +153,18 @@ struct LogView: View {
                     },
                     onCancel: {
                         showCamera = false
+                    }
+                )
+                .ignoresSafeArea()
+            }
+            .sheet(isPresented: $showScanner) {
+                BarcodeScannerView(
+                    onBarcodeScanned: { code in
+                        print("Scanned barcode:", code)
+                        showScanner = false
+                    },
+                    onCancel: {
+                        showScanner = false
                     }
                 )
                 .ignoresSafeArea()
