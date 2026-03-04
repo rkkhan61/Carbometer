@@ -2,7 +2,7 @@ import Foundation
 
 enum OpenFoodFactsError: LocalizedError {
     case invalidURL
-    case requestFailed
+    case requestFailed(statusCode: Int)
     case productNotFound
     case missingCalories
 
@@ -10,8 +10,8 @@ enum OpenFoodFactsError: LocalizedError {
         switch self {
         case .invalidURL:
             return "Invalid request URL."
-        case .requestFailed:
-            return "Network request failed."
+        case .requestFailed(let statusCode):
+            return "Network request failed (HTTP \(statusCode))."
         case .productNotFound:
             return "Product not found in Open Food Facts."
         case .missingCalories:
@@ -20,18 +20,26 @@ enum OpenFoodFactsError: LocalizedError {
     }
 }
 
+enum CalorieBasis: String {
+    case per100 = "per 100g/ml"
+    case perServing = "per serving"
+}
+
+struct ScannedNutrition {
+    let displayName: String
+    let basis: CalorieBasis
+    let kcal: Double           // kcal per basis
+    let defaultQuantity: Double // default quantity user can edit
+    let quantityUnit: String   // "g/ml" or "serving"
+}
+
 final class OpenFoodFactsService {
     static let shared = OpenFoodFactsService()
-
     private init() {}
 
     func fetchProduct(barcode: String) async throws -> OFFProduct {
-        // Basic endpoint
-        // Example: https://world.openfoodfacts.org/api/v2/product/737628064502
         let urlString = "https://world.openfoodfacts.org/api/v2/product/\(barcode)"
-        guard let url = URL(string: urlString) else {
-            throw OpenFoodFactsError.invalidURL
-        }
+        guard let url = URL(string: urlString) else { throw OpenFoodFactsError.invalidURL }
 
         var request = URLRequest(url: url)
         request.httpMethod = "GET"
@@ -39,13 +47,15 @@ final class OpenFoodFactsService {
 
         let (data, response) = try await URLSession.shared.data(for: request)
 
-        guard let http = response as? HTTPURLResponse, (200...299).contains(http.statusCode) else {
-            throw OpenFoodFactsError.requestFailed
+        guard let http = response as? HTTPURLResponse else {
+            throw OpenFoodFactsError.requestFailed(statusCode: -1)
+        }
+        guard (200...299).contains(http.statusCode) else {
+            throw OpenFoodFactsError.requestFailed(statusCode: http.statusCode)
         }
 
         let decoded = try JSONDecoder().decode(OFFProductResponse.self, from: data)
 
-        // status == 1 means found, status == 0 means not found (commonly)
         if decoded.status == 0 || decoded.product == nil {
             throw OpenFoodFactsError.productNotFound
         }
@@ -53,24 +63,48 @@ final class OpenFoodFactsService {
         return decoded.product!
     }
 
-    func extractCalories(from product: OFFProduct) throws -> Int {
-        // Strategy:
-        // Prefer kcal per serving if available, else per 100g, else fallback energy-kcal.
-        if let serving = product.nutriments?.energyKcalServing {
-            return max(Int(serving.rounded()), 0)
-        }
-        if let kcal100g = product.nutriments?.energyKcal100g {
-            return max(Int(kcal100g.rounded()), 0)
-        }
-        if let kcal = product.nutriments?.energyKcal {
-            return max(Int(kcal.rounded()), 0)
-        }
-
-        throw OpenFoodFactsError.missingCalories
-    }
-
     func displayName(for product: OFFProduct) -> String {
         let name = (product.productName ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         return name.isEmpty ? "Scanned Item" : name
+    }
+
+    func nutritionSummary(for product: OFFProduct) throws -> ScannedNutrition {
+        let name = displayName(for: product)
+
+        // Prefer per-100 because it scales cleanly with grams/ml.
+        if let kcalPer100 = product.nutriments?.energyKcal100g {
+            return ScannedNutrition(
+                displayName: name,
+                basis: .per100,
+                kcal: kcalPer100,
+                defaultQuantity: 100,
+                quantityUnit: "g/ml"
+            )
+        }
+
+        // If per-100 not available, fall back to per-serving.
+        if let kcalServing = product.nutriments?.energyKcalServing {
+            // If OFF knows serving quantity, default to 1 serving, but show that info in UI
+            return ScannedNutrition(
+                displayName: name,
+                basis: .perServing,
+                kcal: kcalServing,
+                defaultQuantity: 1,
+                quantityUnit: "serving"
+            )
+        }
+
+        // Last fallback: energy-kcal (not always clearly defined)
+        if let kcal = product.nutriments?.energyKcal {
+            return ScannedNutrition(
+                displayName: name,
+                basis: .perServing,
+                kcal: kcal,
+                defaultQuantity: 1,
+                quantityUnit: "serving"
+            )
+        }
+
+        throw OpenFoodFactsError.missingCalories
     }
 }

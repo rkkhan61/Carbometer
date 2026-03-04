@@ -16,6 +16,7 @@
 		76F63F732F584417008FFAB5 /* BarcodeScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76F63F722F584417008FFAB5 /* BarcodeScannerView.swift */; };
 		76FA89C12F58EB35001E615F /* OpenFoodFactsModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76FA89C02F58EB35001E615F /* OpenFoodFactsModels.swift */; };
 		76FA89C32F58EB56001E615F /* OpenFoodFactsServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76FA89C22F58EB56001E615F /* OpenFoodFactsServices.swift */; };
+		76FA89C52F58EE90001E615F /* ConfirmScannedItemSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76FA89C42F58EE90001E615F /* ConfirmScannedItemSheet.swift */; };
 		76FE85EC2F29689F00B1463C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76FE85EB2F29689F00B1463C /* ContentView.swift */; };
 		76FE86182F296C1800B1463C /* FoodItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76FE86172F296C1800B1463C /* FoodItem.swift */; };
 		76FE861A2F29709700B1463C /* DailyLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76FE86192F29709700B1463C /* DailyLog.swift */; };
@@ -49,6 +50,7 @@
 		76F63F722F584417008FFAB5 /* BarcodeScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarcodeScannerView.swift; sourceTree = "<group>"; };
 		76FA89C02F58EB35001E615F /* OpenFoodFactsModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenFoodFactsModels.swift; sourceTree = "<group>"; };
 		76FA89C22F58EB56001E615F /* OpenFoodFactsServices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenFoodFactsServices.swift; sourceTree = "<group>"; };
+		76FA89C42F58EE90001E615F /* ConfirmScannedItemSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfirmScannedItemSheet.swift; sourceTree = "<group>"; };
 		76FE85E62F29689F00B1463C /* Carbometer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Carbometer.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		76FE85EB2F29689F00B1463C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		76FE85F62F2968A000B1463C /* CarbometerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CarbometerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -143,6 +145,7 @@
 				760F98752F3C900700DE2314 /* DashboardView.swift */,
 				760F98772F3C901700DE2314 /* LogView.swift */,
 				760F98792F3C902C00DE2314 /* SettingsView.swift */,
+				76FA89C42F58EE90001E615F /* ConfirmScannedItemSheet.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -315,6 +318,7 @@
 				76FA89C12F58EB35001E615F /* OpenFoodFactsModels.swift in Sources */,
 				766874F92F49115700ACF6FA /* AppState.swift in Sources */,
 				760F98762F3C900700DE2314 /* DashboardView.swift in Sources */,
+				76FA89C52F58EE90001E615F /* ConfirmScannedItemSheet.swift in Sources */,
 				76FE85EC2F29689F00B1463C /* ContentView.swift in Sources */,
 				76FE86182F296C1800B1463C /* FoodItem.swift in Sources */,
 				76FE861A2F29709700B1463C /* DailyLog.swift in Sources */,

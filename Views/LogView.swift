@@ -22,6 +22,10 @@ struct LogView: View {
     @State private var isLookingUpBarcode: Bool = false
     @State private var barcodeStatusMessage: String? = nil
 
+    // Confirm sheet state
+    @State private var pendingNutrition: ScannedNutrition? = nil
+    @State private var showConfirmSheet: Bool = false
+
     init() {
         _vm = StateObject(wrappedValue: LogViewModel(appState: AppState()))
         // Temporary placeholder; we replace it onAppear with the real environment AppState.
@@ -91,6 +95,24 @@ struct LogView: View {
                     }
                 )
                 .ignoresSafeArea()
+            }
+            .sheet(isPresented: $showConfirmSheet) {
+                if let nutrition = pendingNutrition {
+                    ConfirmScannedItemSheet(
+                        nutrition: nutrition,
+                        onConfirm: { finalCalories in
+                            vm.addFood(name: nutrition.displayName, calories: finalCalories)
+                            successHaptic()
+                            barcodeStatusMessage = "✅ Added: \(nutrition.displayName) (\(finalCalories) kcal)"
+                            pendingNutrition = nil
+                            showConfirmSheet = false
+                        },
+                        onCancel: {
+                            pendingNutrition = nil
+                            showConfirmSheet = false
+                        }
+                    )
+                }
             }
         }
     }
@@ -238,6 +260,28 @@ struct LogView: View {
         caloriesText = ""
     }
 
+    private func successHaptic() {
+        let generator = UINotificationFeedbackGenerator()
+        generator.notificationOccurred(.success)
+    }
+
+    @MainActor
+    private func handleScannedBarcode(_ code: String) async {
+        isLookingUpBarcode = true
+        barcodeStatusMessage = nil
+        defer { isLookingUpBarcode = false }
+
+        do {
+            let product = try await OpenFoodFactsService.shared.fetchProduct(barcode: code)
+            let nutrition = try OpenFoodFactsService.shared.nutritionSummary(for: product)
+
+            pendingNutrition = nutrition
+            showConfirmSheet = true
+        } catch {
+            barcodeStatusMessage = "❌ \(error.localizedDescription)"
+        }
+    }
+
     @MainActor
     private func loadSelectedPhoto(_ item: PhotosPickerItem?) async {
         photoErrorMessage = nil
@@ -254,30 +298,6 @@ struct LogView: View {
             }
         } catch {
             photoErrorMessage = "Failed to load image: \(error.localizedDescription)"
-        }
-    }
-
-    private func successHaptic() {
-        let generator = UINotificationFeedbackGenerator()
-        generator.notificationOccurred(.success)
-    }
-
-    @MainActor
-    private func handleScannedBarcode(_ code: String) async {
-        isLookingUpBarcode = true
-        barcodeStatusMessage = nil
-        defer { isLookingUpBarcode = false }
-
-        do {
-            let product = try await OpenFoodFactsService.shared.fetchProduct(barcode: code)
-            let calories = try OpenFoodFactsService.shared.extractCalories(from: product)
-            let name = OpenFoodFactsService.shared.displayName(for: product)
-
-            vm.addFood(name: name, calories: calories)
-            successHaptic()
-            barcodeStatusMessage = "✅ Added: \(name) (\(calories) kcal)"
-        } catch {
-            barcodeStatusMessage = "❌ \(error.localizedDescription)"
         }
     }
 }
