@@ -104,8 +104,6 @@ struct LogView: View {
         }
     }
 
-    // MARK: - Premium UI
-
     private var heroHeader: some View {
         ZStack {
             LinearGradient(
