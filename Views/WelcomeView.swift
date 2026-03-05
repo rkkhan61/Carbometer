@@ -58,7 +58,7 @@ struct WelcomeView: View {
                         .offset(y: animateIn ? 0 : 10)
                         .animation(.easeOut(duration: 0.55).delay(0.1), value: animateIn)
 
-                    Text("Smarter calorie tracking with barcode + AI logging")
+                    Text("Smarter Tracking for a Healthier Future")
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundStyle(Color.white.opacity(0.85))
                         .multilineTextAlignment(.center)

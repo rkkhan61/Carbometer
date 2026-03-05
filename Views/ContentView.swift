@@ -3,23 +3,22 @@ import SwiftUI
 struct ContentView: View {
     @StateObject private var appState = AppState()
 
-    // First-launch gate (local-only)
-    @AppStorage("hasSeenWelcome") private var hasSeenWelcome: Bool = false
+    @State private var showingWelcome: Bool = true
 
     var body: some View {
         Group {
-            if hasSeenWelcome {
-                mainTabs
-            } else {
+            if showingWelcome {
                 WelcomeView {
                     withAnimation(.easeInOut(duration: 0.35)) {
-                        hasSeenWelcome = true
+                        showingWelcome = false
                     }
                 }
+            } else {
+                mainTabs
             }
         }
         .environmentObject(appState)
-        .tint(.blue) // clean tech accent
+        .tint(.blue)
     }
 
     private var mainTabs: some View {

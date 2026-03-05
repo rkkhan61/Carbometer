@@ -33,35 +33,22 @@ struct LogView: View {
 
     var body: some View {
         NavigationStack {
-            List {
-                totalHeaderSection
+            ScrollView {
+                VStack(spacing: 14) {
+                    heroHeader
 
-                Section {
-                    manualEntryCard
-                }
-
-                Section {
-                    smartLoggingCard
-                }
-
-                Section("Today’s Items") {
-                    if appState.log.items.isEmpty {
-                        Text("Nothing logged yet.")
-                            .foregroundStyle(.secondary)
-                    } else {
-                        ForEach(appState.log.items) { item in
-                            HStack {
-                                Text(item.name)
-                                Spacer()
-                                Text("\(item.calories)")
-                                    .foregroundStyle(.secondary)
-                            }
-                        }
-                        .onDelete(perform: vm.delete)
+                    premiumCard(title: "Manual Entry ✍️", systemImage: "square.and.pencil") {
+                        manualEntryContent
                     }
+
+                    premiumCard(title: "Smart Logging ✨", systemImage: "sparkles") {
+                        smartLoggingContent
+                    }
+
+                    premiumItemsCard
                 }
+                .padding()
             }
-            .listStyle(.insetGrouped)
             .navigationTitle("Log")
             .onAppear {
                 vm.appState = appState
@@ -117,35 +104,103 @@ struct LogView: View {
         }
     }
 
-    // MARK: - Sections / Cards
+    // MARK: - Premium UI
 
-    private var totalHeaderSection: some View {
-        Section {
-            HStack {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Total today")
-                        .font(.headline)
-                    Text("Keep logging to hit your goal")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+    private var heroHeader: some View {
+        ZStack {
+            LinearGradient(
+                colors: [
+                    Color.blue.opacity(0.95),
+                    Color.blue.opacity(0.55),
+                    Color.blue.opacity(0.25)
+                ],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+
+            Circle()
+                .fill(Color.white.opacity(0.18))
+                .frame(width: 240, height: 240)
+                .blur(radius: 12)
+                .offset(x: 140, y: -120)
+
+            VStack(alignment: .leading, spacing: 10) {
+                HStack {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Today 🍽️")
+                            .font(.system(size: 16, weight: .semibold, design: .rounded))
+                            .foregroundStyle(Color.white.opacity(0.9))
+
+                        Text("\(appState.log.totalCalories) kcal")
+                            .font(.system(size: 30, weight: .bold, design: .rounded))
+                            .foregroundStyle(.white)
+                            .contentTransition(.numericText())
+                            .animation(.easeInOut(duration: 0.25), value: appState.log.totalCalories)
+                    }
+
+                    Spacer()
+
+                    VStack(alignment: .trailing, spacing: 6) {
+                        chip(title: "🎯 Goal", value: "\(appState.goals.dailyCalorieGoal)")
+                        chip(title: "⏳ Left", value: "\(caloriesRemaining)")
+                    }
                 }
 
-                Spacer()
-
-                Text("\(appState.log.totalCalories) kcal")
-                    .font(.title3)
-                    .bold()
+                Text(motivationalText)
+                    .font(.subheadline)
+                    .foregroundStyle(Color.white.opacity(0.85))
+                    .animation(.easeInOut(duration: 0.3), value: motivationalText)
             }
-            .padding(.vertical, 6)
+            .padding(16)
         }
+        .clipShape(RoundedRectangle(cornerRadius: 22))
+        .shadow(radius: 10, y: 6)
     }
 
-    private var manualEntryCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Label("Manual Entry", systemImage: "square.and.pencil")
-                .font(.headline)
+    private func chip(title: String, value: String) -> some View {
+        HStack(spacing: 6) {
+            Text(title)
+                .font(.caption)
+                .foregroundStyle(Color.white.opacity(0.85))
+            Text(value)
+                .font(.caption)
+                .bold()
+                .foregroundStyle(.white)
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 6)
+        .background(Color.white.opacity(0.18))
+        .clipShape(Capsule())
+    }
 
+    private func premiumCard<Content: View>(
+        title: String,
+        systemImage: String,
+        @ViewBuilder content: () -> Content
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 10) {
+                Image(systemName: systemImage)
+                    .font(.system(size: 18, weight: .semibold))
+                    .foregroundStyle(.blue)
+
+                Text(title)
+                    .font(.headline)
+
+                Spacer()
+            }
+
+            content()
+        }
+        .padding(14)
+        .background(.ultraThinMaterial)
+        .clipShape(RoundedRectangle(cornerRadius: 18))
+    }
+
+    private var manualEntryContent: some View {
+        VStack(alignment: .leading, spacing: 10) {
             TextField("Food name", text: $foodName)
+                .textInputAutocapitalization(.words)
 
             TextField("Calories", text: $caloriesText)
                 .keyboardType(.numberPad)
@@ -155,33 +210,33 @@ struct LogView: View {
             } label: {
                 HStack {
                     Spacer()
-                    Text("Add")
-                        .bold()
+                    Text("Add ✅")
+                        .font(.system(size: 16, weight: .bold, design: .rounded))
                     Spacer()
                 }
+                .padding(.vertical, 6)
             }
             .buttonStyle(.borderedProminent)
             .disabled(!canAdd)
         }
-        .padding(.vertical, 6)
     }
 
-    private var smartLoggingCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Label("Smart Logging", systemImage: "sparkles")
-                .font(.headline)
+    private var smartLoggingContent: some View {
+        VStack(alignment: .leading, spacing: 10) {
 
+            // Barcode
             Button {
                 barcodeStatusMessage = nil
                 showScanner = true
             } label: {
-                Label("Scan barcode", systemImage: "barcode.viewfinder")
+                Label("Scan barcode 📦", systemImage: "barcode.viewfinder")
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
             .buttonStyle(.bordered)
             .disabled(isLookingUpBarcode)
 
             if isLookingUpBarcode {
-                HStack {
+                HStack(spacing: 10) {
                     ProgressView()
                     Text("Looking up product…")
                         .foregroundStyle(.secondary)
@@ -190,15 +245,24 @@ struct LogView: View {
 
             if let msg = barcodeStatusMessage {
                 Text(msg)
+                    .font(.subheadline)
+                    .padding(.vertical, 6)
+                    .padding(.horizontal, 10)
+                    .background(msg.hasPrefix("✅") ? Color.green.opacity(0.12) : Color.red.opacity(0.12))
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
                     .foregroundStyle(msg.hasPrefix("✅") ? Color.secondary : Color.red)
             }
 
+            Divider().opacity(0.25)
+
+            // Photos
             PhotosPicker(
                 selection: $selectedPhotoItem,
                 matching: .images,
                 photoLibrary: .shared()
             ) {
-                Label("Choose photo", systemImage: "photo")
+                Label("Choose photo 🖼️", systemImage: "photo")
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
             .buttonStyle(.bordered)
 
@@ -210,12 +274,13 @@ struct LogView: View {
                     photoErrorMessage = "Camera isn’t available on this device/simulator."
                 }
             } label: {
-                Label("Take photo", systemImage: "camera")
+                Label("Take photo 📷", systemImage: "camera")
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
             .buttonStyle(.bordered)
 
             if isLoadingPhoto {
-                HStack {
+                HStack(spacing: 10) {
                     ProgressView()
                     Text("Loading image…")
                         .foregroundStyle(.secondary)
@@ -223,8 +288,9 @@ struct LogView: View {
             }
 
             if let msg = photoErrorMessage {
-                Text(msg)
+                Text("⚠️ \(msg)")
                     .foregroundStyle(.red)
+                    .font(.subheadline)
             }
 
             if let data = appState.selectedFoodImageData,
@@ -233,17 +299,104 @@ struct LogView: View {
                     .resizable()
                     .scaledToFit()
                     .frame(maxHeight: 220)
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .clipShape(RoundedRectangle(cornerRadius: 14))
 
                 Button(role: .destructive) {
                     appState.selectedFoodImageData = nil
                     selectedPhotoItem = nil
                 } label: {
                     Label("Remove photo", systemImage: "trash")
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .buttonStyle(.bordered)
+            } else {
+                Text("No photo selected yet.")
+                    .foregroundStyle(.secondary)
+                    .font(.subheadline)
+            }
+        }
+    }
+
+    private var premiumItemsCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Text("Today’s Items 🧾")
+                    .font(.headline)
+                Spacer()
+                Text("\(appState.log.items.count)")
+                    .foregroundStyle(.secondary)
+            }
+
+            if appState.log.items.isEmpty {
+                HStack(spacing: 10) {
+                    Image(systemName: "tray")
+                        .foregroundStyle(.secondary)
+                    Text("Nothing logged yet — add your first item ✨")
+                        .foregroundStyle(.secondary)
+                }
+                .padding(.vertical, 6)
+            } else {
+                VStack(spacing: 10) {
+                    ForEach(appState.log.items) { item in
+                        HStack {
+                            Text(item.name)
+                                .font(.system(size: 16, weight: .semibold))
+
+                            Spacer()
+
+                            Text("\(item.calories) kcal")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 6)
+                                .background(Color.blue.opacity(0.10))
+                                .clipShape(Capsule())
+                        }
+                        .padding(.vertical, 2)
+                        .contentShape(Rectangle())
+                        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                            Button(role: .destructive) {
+                                deleteItem(item)
+                            } label: {
+                                Label("Delete", systemImage: "trash")
+                            }
+                        }
+                    }
+
+                    Text("Tip: Swipe left on an item to delete 🗑️")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                 }
             }
         }
-        .padding(.vertical, 6)
+        .padding(14)
+        .background(.ultraThinMaterial)
+        .clipShape(RoundedRectangle(cornerRadius: 18))
+    }
+
+    // MARK: - Computed
+
+    private var caloriesRemaining: Int {
+        max(appState.goals.dailyCalorieGoal - appState.log.totalCalories, 0)
+    }
+
+    private var progress: Double {
+        let goal = appState.goals.dailyCalorieGoal
+        guard goal > 0 else { return 0 }
+        let ratio = Double(appState.log.totalCalories) / Double(goal)
+        return min(max(ratio, 0), 1)
+    }
+
+    private var motivationalText: String {
+        if caloriesRemaining == 0 {
+            return "🎉 Goal reached — nice work."
+        } else if progress < 0.33 {
+            return "🚀 Great start. Keep going."
+        } else if progress < 0.75 {
+            return "🔥 You’re on track today."
+        } else {
+            return "💪 Almost there — finish strong."
+        }
     }
 
     // MARK: - Logic
@@ -256,8 +409,15 @@ struct LogView: View {
     private func addTapped() {
         guard let calories = Int(caloriesText) else { return }
         vm.addFood(name: foodName, calories: calories)
+        successHaptic()
         foodName = ""
         caloriesText = ""
+    }
+
+    private func deleteItem(_ item: FoodItem) {
+        if let index = appState.log.items.firstIndex(where: { $0.id == item.id }) {
+            appState.log.items.remove(at: index)
+        }
     }
 
     private func successHaptic() {
