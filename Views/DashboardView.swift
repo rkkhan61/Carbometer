@@ -1,4 +1,3 @@
-
 import SwiftUI
 
 struct DashboardView: View {
@@ -6,71 +5,146 @@ struct DashboardView: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 20) {
-                Text("Carbometer")
-                    .font(.largeTitle)
-                    .bold()
-
-                ZStack {
-                    // Background ring
-                    Circle()
-                        .stroke(lineWidth: 18)
-                        .opacity(0.15)
-
-                    // Progress ring
-                    Circle()
-                        .trim(from: 0, to: progress)
-                        .stroke(style: StrokeStyle(lineWidth: 18, lineCap: .round))
-                        .rotationEffect(.degrees(-90))
-                        .animation(.easeInOut(duration: 0.35), value: progress)
-
-                    VStack(spacing: 6) {
-                        Text("\(appState.log.totalCalories) / \(appState.goals.dailyCalorieGoal)")
-                            .font(.title2)
-                            .bold()
-
-                        Text("kcal")
-                            .foregroundStyle(.secondary)
-                    }
-                }
-                .frame(width: 220, height: 220)
-                .padding(.top, 8)
-
-                VStack(spacing: 8) {
-                    HStack {
-                        Text("Calories remaining")
-                            .font(.headline)
-                        Spacer()
-                        Text("\(caloriesRemaining) kcal")
-                            .font(.headline)
-                    }
-
-                    HStack {
-                        Text("Goal")
-                            .foregroundStyle(.secondary)
-                        Spacer()
-                        Text("\(appState.goals.dailyCalorieGoal) kcal")
-                            .foregroundStyle(.secondary)
-                    }
-
-                    HStack {
-                        Text("Consumed")
-                            .foregroundStyle(.secondary)
-                        Spacer()
-                        Text("\(appState.log.totalCalories) kcal")
-                            .foregroundStyle(.secondary)
-                    }
+            ScrollView {
+                VStack(spacing: 16) {
+                    heroProgressCard
+                    summaryCards
+                    Spacer(minLength: 10)
                 }
                 .padding()
-                .background(.ultraThinMaterial)
-                .clipShape(RoundedRectangle(cornerRadius: 16))
-
-                Spacer()
             }
-            .padding()
             .navigationTitle("Dashboard")
         }
     }
+
+    // MARK: - Hero Card
+
+    private var heroProgressCard: some View {
+        ZStack {
+            LinearGradient(
+                colors: [
+                    Color.blue.opacity(0.95),
+                    Color.blue.opacity(0.55),
+                    Color.blue.opacity(0.30)
+                ],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+
+            // subtle shine
+            Circle()
+                .fill(Color.white.opacity(0.18))
+                .frame(width: 260, height: 260)
+                .blur(radius: 12)
+                .offset(x: 140, y: -140)
+
+            HStack(spacing: 18) {
+                ZStack {
+                    // Soft glow "halo" behind the ring (Apple Fitness vibe)
+                    Circle()
+                        .stroke(Color.white.opacity(0.10), lineWidth: 26)
+                        .blur(radius: 10)
+
+                    // Background ring
+                    Circle()
+                        .stroke(Color.white.opacity(0.22), lineWidth: 16)
+
+                    // Progress glow layer (slightly thicker + blurred)
+                    Circle()
+                        .trim(from: 0, to: progress)
+                        .stroke(
+                            Color.white.opacity(0.55),
+                            style: StrokeStyle(lineWidth: 22, lineCap: .round)
+                        )
+                        .rotationEffect(.degrees(-90))
+                        .blur(radius: 6)
+                        .animation(.easeInOut(duration: 0.35), value: progress)
+
+                    // Main progress ring
+                    Circle()
+                        .trim(from: 0, to: progress)
+                        .stroke(
+                            Color.white,
+                            style: StrokeStyle(lineWidth: 16, lineCap: .round)
+                        )
+                        .rotationEffect(.degrees(-90))
+                        .animation(.easeInOut(duration: 0.35), value: progress)
+
+                    VStack(spacing: 4) {
+                        Text("\(caloriesRemaining)")
+                            .font(.system(size: 28, weight: .bold, design: .rounded))
+                            .foregroundStyle(.white)
+                            .contentTransition(.numericText())
+                            .animation(.easeInOut(duration: 0.25), value: caloriesRemaining)
+
+                        Text("remaining")
+                            .font(.subheadline)
+                            .foregroundStyle(Color.white.opacity(0.85))
+                    }
+                }
+                .frame(width: 150, height: 150)
+
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("Today")
+                        .font(.system(size: 16, weight: .semibold, design: .rounded))
+                        .foregroundStyle(Color.white.opacity(0.85))
+
+                    Text("\(appState.log.totalCalories) / \(appState.goals.dailyCalorieGoal) kcal")
+                        .font(.system(size: 18, weight: .bold, design: .rounded))
+                        .foregroundStyle(.white)
+                        .contentTransition(.numericText())
+                        .animation(.easeInOut(duration: 0.25), value: appState.log.totalCalories)
+
+                    Text(motivationalText)
+                        .font(.subheadline)
+                        .foregroundStyle(Color.white.opacity(0.85))
+                        .fixedSize(horizontal: false, vertical: true)
+                        .animation(.easeInOut(duration: 0.3), value: motivationalText)
+
+                    Spacer(minLength: 0)
+                }
+
+                Spacer()
+            }
+            .padding(18)
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 22))
+        .shadow(radius: 10, y: 6)
+    }
+
+    // MARK: - Summary Cards
+
+    private var summaryCards: some View {
+        VStack(spacing: 12) {
+            infoCard(title: "Goal", value: "\(appState.goals.dailyCalorieGoal) kcal", systemImage: "target")
+            infoCard(title: "Consumed", value: "\(appState.log.totalCalories) kcal", systemImage: "flame.fill")
+        }
+    }
+
+    private func infoCard(title: String, value: String, systemImage: String) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: systemImage)
+                .font(.system(size: 18, weight: .semibold))
+                .foregroundStyle(.blue)
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+
+                Text(value)
+                    .font(.system(size: 18, weight: .bold, design: .rounded))
+                    .foregroundStyle(.primary)
+            }
+
+            Spacer()
+        }
+        .padding(14)
+        .background(.ultraThinMaterial)
+        .clipShape(RoundedRectangle(cornerRadius: 18))
+    }
+
+    // MARK: - Computed
 
     private var caloriesRemaining: Int {
         max(appState.goals.dailyCalorieGoal - appState.log.totalCalories, 0)
@@ -82,9 +156,20 @@ struct DashboardView: View {
         let ratio = Double(appState.log.totalCalories) / Double(goal)
         return min(max(ratio, 0), 1)
     }
+
+    private var motivationalText: String {
+        if caloriesRemaining == 0 {
+            return "🎉 Goal reached — nice work."
+        } else if progress < 0.33 {
+            return "🚀 Great start. Keep going."
+        } else if progress < 0.75 {
+            return "🔥 You’re on track today."
+        } else {
+            return "💪 Almost there — finish strong."
+        }
+    }
 }
 
 #Preview {
     ContentView()
 }
-
