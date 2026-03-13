@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Python virtual environment
+ml-training/.venv/
+
+# Dataset
+ml-training/data/
+
+# Training outputs
+ml-training/outputs/checkpoints/
+ml-training/outputs/coreml/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
