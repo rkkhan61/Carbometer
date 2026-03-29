@@ -12,9 +12,9 @@
 		760F987A2F3C902C00DE2314 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 760F98792F3C902C00DE2314 /* SettingsView.swift */; };
 		766874F72F49084700ACF6FA /* LogViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 766874F62F49084700ACF6FA /* LogViewModel.swift */; };
 		766874F92F49115700ACF6FA /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 766874F82F49115700ACF6FA /* AppState.swift */; };
-		766E91C82F75EE9400F7E3BA /* MobileNetV2Food101.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = 766E91C62F75EE9400F7E3BA /* MobileNetV2Food101.mlpackage */; };
-		766E91C92F75EE9400F7E3BA /* ResNet50Food101.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = 766E91C72F75EE9400F7E3BA /* ResNet50Food101.mlpackage */; };
 		766E91CB2F75F03200F7E3BA /* MLService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 766E91CA2F75F03200F7E3BA /* MLService.swift */; };
+		766E91D22F79C11C00F7E3BA /* MobileNetV2Food101.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = 766E91D02F79C11C00F7E3BA /* MobileNetV2Food101.mlpackage */; };
+		766E91D32F79C11C00F7E3BA /* ResNet50Food101.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = 766E91D12F79C11C00F7E3BA /* ResNet50Food101.mlpackage */; };
 		76F63F712F5840C8008FFAB5 /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76F63F702F5840C8008FFAB5 /* ImagePicker.swift */; };
 		76F63F732F584417008FFAB5 /* BarcodeScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76F63F722F584417008FFAB5 /* BarcodeScannerView.swift */; };
 		76FA89C12F58EB35001E615F /* OpenFoodFactsModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76FA89C02F58EB35001E615F /* OpenFoodFactsModels.swift */; };
@@ -50,9 +50,9 @@
 		760F98792F3C902C00DE2314 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		766874F62F49084700ACF6FA /* LogViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogViewModel.swift; sourceTree = "<group>"; };
 		766874F82F49115700ACF6FA /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
-		766E91C62F75EE9400F7E3BA /* MobileNetV2Food101.mlpackage */ = {isa = PBXFileReference; lastKnownFileType = folder.mlpackage; path = MobileNetV2Food101.mlpackage; sourceTree = "<group>"; };
-		766E91C72F75EE9400F7E3BA /* ResNet50Food101.mlpackage */ = {isa = PBXFileReference; lastKnownFileType = folder.mlpackage; path = ResNet50Food101.mlpackage; sourceTree = "<group>"; };
 		766E91CA2F75F03200F7E3BA /* MLService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MLService.swift; sourceTree = "<group>"; };
+		766E91D02F79C11C00F7E3BA /* MobileNetV2Food101.mlpackage */ = {isa = PBXFileReference; lastKnownFileType = folder.mlpackage; path = MobileNetV2Food101.mlpackage; sourceTree = "<group>"; };
+		766E91D12F79C11C00F7E3BA /* ResNet50Food101.mlpackage */ = {isa = PBXFileReference; lastKnownFileType = folder.mlpackage; path = ResNet50Food101.mlpackage; sourceTree = "<group>"; };
 		76F63F702F5840C8008FFAB5 /* ImagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePicker.swift; sourceTree = "<group>"; };
 		76F63F722F584417008FFAB5 /* BarcodeScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarcodeScannerView.swift; sourceTree = "<group>"; };
 		76FA89C02F58EB35001E615F /* OpenFoodFactsModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenFoodFactsModels.swift; sourceTree = "<group>"; };
@@ -114,8 +114,8 @@
 		76FE85DD2F29689F00B1463C = {
 			isa = PBXGroup;
 			children = (
-				766E91C62F75EE9400F7E3BA /* MobileNetV2Food101.mlpackage */,
-				766E91C72F75EE9400F7E3BA /* ResNet50Food101.mlpackage */,
+				766E91D02F79C11C00F7E3BA /* MobileNetV2Food101.mlpackage */,
+				766E91D12F79C11C00F7E3BA /* ResNet50Food101.mlpackage */,
 				76FE86162F296BB000B1463C /* Services */,
 				76FE86152F296BA300B1463C /* ViewModels */,
 				76FE86142F296B9D00B1463C /* Views */,
@@ -332,6 +332,8 @@
 				76FA89C72F590D2F001E615F /* WelcomeView.swift in Sources */,
 				766874F92F49115700ACF6FA /* AppState.swift in Sources */,
 				760F98762F3C900700DE2314 /* DashboardView.swift in Sources */,
+				766E91D22F79C11C00F7E3BA /* MobileNetV2Food101.mlpackage in Sources */,
+				766E91D32F79C11C00F7E3BA /* ResNet50Food101.mlpackage in Sources */,
 				76FA89C52F58EE90001E615F /* ConfirmScannedItemSheet.swift in Sources */,
 				76FE85EC2F29689F00B1463C /* ContentView.swift in Sources */,
 				76FE86182F296C1800B1463C /* FoodItem.swift in Sources */,
@@ -341,8 +343,6 @@
 				76FE861C2F2970CC00B1463C /* UserGoals.swift in Sources */,
 				766874F72F49084700ACF6FA /* LogViewModel.swift in Sources */,
 				760F98782F3C901700DE2314 /* LogView.swift in Sources */,
-				766E91C82F75EE9400F7E3BA /* MobileNetV2Food101.mlpackage in Sources */,
-				766E91C92F75EE9400F7E3BA /* ResNet50Food101.mlpackage in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

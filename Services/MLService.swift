@@ -1,11 +1,13 @@
 import Foundation
 import UIKit
 import CoreML
-import Vision
 
-enum MLModelType: String, CaseIterable {
+enum MLModelType: String, CaseIterable, Identifiable {
     case mobilenet = "MobileNetV2"
     case resnet = "ResNet50"
+
+    var id: String { rawValue }
+    var displayName: String { rawValue }
 }
 
 struct MLResult {
@@ -23,41 +25,234 @@ final class MLService {
     func classify(
         image: UIImage,
         modelType: MLModelType
-    ) async throws -> MLResult {
+    ) throws -> MLResult {
 
-        guard let ciImage = CIImage(image: image) else {
-            throw NSError(domain: "MLService", code: -1, userInfo: [NSLocalizedDescriptionKey: "Invalid image"])
+        let model = try loadModel(for: modelType)
+
+        guard let imageInput = imageInputDescription(for: model) else {
+            throw NSError(
+                domain: "MLService",
+                code: -10,
+                userInfo: [NSLocalizedDescriptionKey: "Could not find image input."]
+            )
         }
 
-        let startTime = Date()
+        let targetSize = CGSize(
+            width: imageInput.pixelsWide,
+            height: imageInput.pixelsHigh
+        )
 
-        let model: VNCoreMLModel
+        guard let pixelBuffer = image.toPixelBuffer(size: targetSize) else {
+            throw NSError(
+                domain: "MLService",
+                code: -11,
+                userInfo: [NSLocalizedDescriptionKey: "Image conversion failed."]
+            )
+        }
+
+        let inputFeatures = try MLDictionaryFeatureProvider(dictionary: [
+            imageInput.name: MLFeatureValue(pixelBuffer: pixelBuffer)
+        ])
+
+        let start = Date()
+        let prediction = try model.prediction(from: inputFeatures)
+        let time = Date().timeIntervalSince(start)
+
+        let parsed = try parsePrediction(prediction, from: model)
+
+        return MLResult(
+            label: formatLabel(parsed.label),
+            confidence: parsed.confidence,
+            inferenceTime: time
+        )
+    }
+
+    private func loadModel(for modelType: MLModelType) throws -> MLModel {
+        let config = MLModelConfiguration()
 
         switch modelType {
         case .mobilenet:
-            model = try VNCoreMLModel(for: MobileNetV2Food101(configuration: MLModelConfiguration()).model)
-
+            return try MobileNetV2Food101(configuration: config).model
         case .resnet:
-            model = try VNCoreMLModel(for: ResNet50Food101(configuration: MLModelConfiguration()).model)
+            return try ResNet50Food101(configuration: config).model
+        }
+    }
+
+    private func imageInputDescription(for model: MLModel) -> (name: String, pixelsWide: Int, pixelsHigh: Int)? {
+        for (name, desc) in model.modelDescription.inputDescriptionsByName {
+            if desc.type == .image,
+               let constraint = desc.imageConstraint {
+                return (name, constraint.pixelsWide, constraint.pixelsHigh)
+            }
+        }
+        return nil
+    }
+
+    private func parsePrediction(
+        _ prediction: MLFeatureProvider,
+        from model: MLModel
+    ) throws -> (label: String, confidence: Double) {
+
+        let description = model.modelDescription
+
+        guard let predictedName = description.predictedFeatureName else {
+            throw NSError(
+                domain: "MLService",
+                code: -12,
+                userInfo: [NSLocalizedDescriptionKey: "No predictedFeatureName in model."]
+            )
         }
 
-        let request = VNCoreMLRequest(model: model)
-
-        let handler = VNImageRequestHandler(ciImage: ciImage)
-
-        try handler.perform([request])
-
-        guard let results = request.results as? [VNClassificationObservation],
-              let topResult = results.first else {
-            throw NSError(domain: "MLService", code: -2, userInfo: [NSLocalizedDescriptionKey: "No results"])
+        guard let predictedFeature = prediction.featureValue(for: predictedName) else {
+            throw NSError(
+                domain: "MLService",
+                code: -13,
+                userInfo: [NSLocalizedDescriptionKey: "Prediction output not found."]
+            )
         }
 
-        let endTime = Date()
+        let label: String
 
-        return MLResult(
-            label: topResult.identifier,
-            confidence: Double(topResult.confidence),
-            inferenceTime: endTime.timeIntervalSince(startTime)
+        if predictedFeature.type == .string {
+            let stringValue = predictedFeature.stringValue
+            if stringValue.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                throw NSError(
+                    domain: "MLService",
+                    code: -14,
+                    userInfo: [NSLocalizedDescriptionKey: "Predicted label string was empty."]
+                )
+            }
+            label = stringValue
+        } else if predictedFeature.type == .int64 {
+            label = String(predictedFeature.int64Value)
+        } else {
+            throw NSError(
+                domain: "MLService",
+                code: -15,
+                userInfo: [NSLocalizedDescriptionKey: "Label format not supported."]
+            )
+        }
+
+        var confidence: Double = 0.0
+
+        if let probsName = description.predictedProbabilitiesName,
+           let probsFeature = prediction.featureValue(for: probsName),
+           probsFeature.type == .dictionary {
+
+            let rawScores = convertDictionaryToDoubleMap(probsFeature.dictionaryValue)
+
+            if let direct = rawScores[label], direct >= 0.0, direct <= 1.0 {
+                confidence = direct
+            } else {
+                confidence = softmaxProbability(for: label, in: rawScores)
+            }
+        }
+
+        confidence = min(max(confidence, 0.0), 1.0)
+
+        return (label, confidence)
+    }
+
+    private func convertDictionaryToDoubleMap(_ dict: [AnyHashable: Any]) -> [String: Double] {
+        var result: [String: Double] = [:]
+
+        for (key, value) in dict {
+            let keyString = "\(key)"
+
+            if let number = value as? NSNumber {
+                result[keyString] = number.doubleValue
+            } else if let doubleValue = value as? Double {
+                result[keyString] = doubleValue
+            } else if let floatValue = value as? Float {
+                result[keyString] = Double(floatValue)
+            } else if let intValue = value as? Int {
+                result[keyString] = Double(intValue)
+            }
+        }
+
+        return result
+    }
+
+    private func softmaxProbability(for label: String, in scores: [String: Double]) -> Double {
+        guard !scores.isEmpty, let targetScore = scores[label] else {
+            return 0.0
+        }
+
+        let maxScore = scores.values.max() ?? 0.0
+
+        var denominator = 0.0
+        for value in scores.values {
+            denominator += Foundation.exp(value - maxScore)
+        }
+
+        guard denominator > 0 else { return 0.0 }
+
+        let numerator = Foundation.exp(targetScore - maxScore)
+        return numerator / denominator
+    }
+
+    private func formatLabel(_ raw: String) -> String {
+        raw
+            .replacingOccurrences(of: "_", with: " ")
+            .split(separator: ",")
+            .first
+            .map(String.init)?
+            .capitalized ?? raw.capitalized
+    }
+}
+
+private extension UIImage {
+    func toPixelBuffer(size: CGSize) -> CVPixelBuffer? {
+
+        let attrs: [CFString: Any] = [
+            kCVPixelBufferCGImageCompatibilityKey: true,
+            kCVPixelBufferCGBitmapContextCompatibilityKey: true
+        ]
+
+        var pxbuffer: CVPixelBuffer?
+
+        let status = CVPixelBufferCreate(
+            kCFAllocatorDefault,
+            Int(size.width),
+            Int(size.height),
+            kCVPixelFormatType_32ARGB,
+            attrs as CFDictionary,
+            &pxbuffer
         )
+
+        guard status == kCVReturnSuccess, let buffer = pxbuffer else {
+            return nil
+        }
+
+        CVPixelBufferLockBaseAddress(buffer, [])
+        defer { CVPixelBufferUnlockBaseAddress(buffer, []) }
+
+        guard let ctx = CGContext(
+            data: CVPixelBufferGetBaseAddress(buffer),
+            width: Int(size.width),
+            height: Int(size.height),
+            bitsPerComponent: 8,
+            bytesPerRow: CVPixelBufferGetBytesPerRow(buffer),
+            space: CGColorSpaceCreateDeviceRGB(),
+            bitmapInfo: CGImageAlphaInfo.noneSkipFirst.rawValue
+        ) else {
+            return nil
+        }
+
+        ctx.clear(CGRect(origin: .zero, size: size))
+        ctx.translateBy(x: 0, y: size.height)
+        ctx.scaleBy(x: 1, y: -1)
+
+        let rect = CGRect(origin: .zero, size: size)
+
+        if let cg = self.cgImage {
+            ctx.draw(cg, in: rect)
+        } else {
+            UIGraphicsPushContext(ctx)
+            draw(in: rect)
+            UIGraphicsPopContext()
+        }
+
+        return buffer
     }
 }

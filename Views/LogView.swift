@@ -14,6 +14,12 @@ struct LogView: View {
     @State private var isLoadingPhoto: Bool = false
     @State private var photoErrorMessage: String? = nil
 
+    // ML state
+    @State private var selectedModel: MLModelType = .mobilenet
+    @State private var isClassifyingImage: Bool = false
+    @State private var mlResult: MLResult? = nil
+    @State private var mlErrorMessage: String? = nil
+
     // Sheets
     @State private var showCamera: Bool = false
     @State private var showScanner: Bool = false
@@ -28,7 +34,7 @@ struct LogView: View {
 
     init() {
         _vm = StateObject(wrappedValue: LogViewModel(appState: AppState()))
-        // Temporary placeholder; we replace it onAppear with the real environment AppState.
+        // Temporary placeholder; replaced onAppear with the real environment AppState.
     }
 
     var body: some View {
@@ -62,6 +68,10 @@ struct LogView: View {
                     onImagePicked: { image in
                         if let data = image.jpegData(compressionQuality: 0.9) {
                             appState.selectedFoodImageData = data
+                            resetMLState()
+                            Task {
+                                await classifyCurrentImage()
+                            }
                         }
                         showCamera = false
                     },
@@ -222,7 +232,6 @@ struct LogView: View {
     private var smartLoggingContent: some View {
         VStack(alignment: .leading, spacing: 10) {
 
-            // Barcode
             Button {
                 barcodeStatusMessage = nil
                 showScanner = true
@@ -253,7 +262,24 @@ struct LogView: View {
 
             Divider().opacity(0.25)
 
-            // Photos
+            Text("ML Model")
+                .font(.subheadline)
+                .fontWeight(.semibold)
+
+            Picker("ML Model", selection: $selectedModel) {
+                ForEach(MLModelType.allCases) { model in
+                    Text(model.displayName).tag(model)
+                }
+            }
+            .pickerStyle(.segmented)
+            .onChange(of: selectedModel) { _, _ in
+                if appState.selectedFoodImageData != nil {
+                    Task {
+                        await classifyCurrentImage()
+                    }
+                }
+            }
+
             PhotosPicker(
                 selection: $selectedPhotoItem,
                 matching: .images,
@@ -299,9 +325,53 @@ struct LogView: View {
                     .frame(maxHeight: 220)
                     .clipShape(RoundedRectangle(cornerRadius: 14))
 
+                Group {
+                    if isClassifyingImage {
+                        HStack(spacing: 10) {
+                            ProgressView()
+                            Text("Classifying image with \(selectedModel.displayName)…")
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+
+                    if let result = mlResult {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("Prediction Result")
+                                .font(.subheadline)
+                                .fontWeight(.semibold)
+
+                            resultRow(title: "Label", value: result.label)
+                            resultRow(title: "Confidence", value: "\(String(format: "%.2f", result.confidence * 100))%")
+                            resultRow(title: "Inference Time", value: "\(String(format: "%.3f", result.inferenceTime)) s")
+                            resultRow(title: "Model", value: selectedModel.displayName)
+                        }
+                        .padding(12)
+                        .background(Color.blue.opacity(0.08))
+                        .clipShape(RoundedRectangle(cornerRadius: 14))
+                    }
+
+                    if let error = mlErrorMessage {
+                        Text("⚠️ \(error)")
+                            .foregroundStyle(.red)
+                            .font(.subheadline)
+                    }
+                }
+
+                Button {
+                    Task {
+                        await classifyCurrentImage()
+                    }
+                } label: {
+                    Label("Run classification again", systemImage: "brain")
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .buttonStyle(.bordered)
+                .disabled(isClassifyingImage)
+
                 Button(role: .destructive) {
                     appState.selectedFoodImageData = nil
                     selectedPhotoItem = nil
+                    resetMLState()
                 } label: {
                     Label("Remove photo", systemImage: "trash")
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -313,6 +383,20 @@ struct LogView: View {
                     .font(.subheadline)
             }
         }
+    }
+
+    private func resultRow(title: String, value: String) -> some View {
+        HStack {
+            Text(title)
+                .fontWeight(.semibold)
+
+            Spacer()
+
+            Text(value)
+                .multilineTextAlignment(.trailing)
+                .foregroundStyle(.secondary)
+        }
+        .font(.subheadline)
     }
 
     private var premiumItemsCard: some View {
@@ -372,8 +456,6 @@ struct LogView: View {
         .clipShape(RoundedRectangle(cornerRadius: 18))
     }
 
-    // MARK: - Computed
-
     private var caloriesRemaining: Int {
         max(appState.goals.dailyCalorieGoal - appState.log.totalCalories, 0)
     }
@@ -396,8 +478,6 @@ struct LogView: View {
             return "💪 Almost there — finish strong."
         }
     }
-
-    // MARK: - Logic
 
     private var canAdd: Bool {
         !foodName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
@@ -423,6 +503,37 @@ struct LogView: View {
         generator.notificationOccurred(.success)
     }
 
+    private func resetMLState() {
+        mlResult = nil
+        mlErrorMessage = nil
+        isClassifyingImage = false
+    }
+
+    @MainActor
+    private func classifyCurrentImage() async {
+        mlErrorMessage = nil
+        mlResult = nil
+
+        guard let data = appState.selectedFoodImageData,
+              let image = UIImage(data: data) else {
+            mlErrorMessage = "No valid image available for classification."
+            return
+        }
+
+        isClassifyingImage = true
+        defer { isClassifyingImage = false }
+
+        do {
+            let result = try await MLService.shared.classify(
+                image: image,
+                modelType: selectedModel
+            )
+            mlResult = result
+        } catch {
+            mlErrorMessage = error.localizedDescription
+        }
+    }
+
     @MainActor
     private func handleScannedBarcode(_ code: String) async {
         isLookingUpBarcode = true
@@ -443,6 +554,9 @@ struct LogView: View {
     @MainActor
     private func loadSelectedPhoto(_ item: PhotosPickerItem?) async {
         photoErrorMessage = nil
+        mlErrorMessage = nil
+        mlResult = nil
+
         guard let item else { return }
 
         isLoadingPhoto = true
@@ -451,6 +565,7 @@ struct LogView: View {
         do {
             if let data = try await item.loadTransferable(type: Data.self) {
                 appState.selectedFoodImageData = data
+                await classifyCurrentImage()
             } else {
                 photoErrorMessage = "Couldn’t load that image. Please try a different one."
             }
