@@ -12,9 +12,6 @@ from tqdm import tqdm
 from src.datasets import get_datasets
 
 
-# -----------------------------
-# Paths
-# -----------------------------
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 OUTPUTS_DIR = PROJECT_ROOT / "outputs"
 CHECKPOINTS_DIR = OUTPUTS_DIR / "checkpoints"
@@ -28,22 +25,17 @@ BEST_CHECKPOINT_PATH = CHECKPOINTS_DIR / "mobilenetv2_food101_best.pth"
 CSV_LOG_PATH = LOGS_DIR / "mobilenetv2_training_log.csv"
 
 
-# -----------------------------
-# Device selection
-# -----------------------------
 def get_device():
+    if torch.cuda.is_available():
+        return torch.device("cuda")
     if torch.backends.mps.is_available():
         return torch.device("mps")
     return torch.device("cpu")
 
 
-# -----------------------------
-# Freeze / unfreeze helpers
-# -----------------------------
 def freeze_backbone(model):
     for param in model.features.parameters():
         param.requires_grad = False
-
     for param in model.classifier.parameters():
         param.requires_grad = True
 
@@ -53,9 +45,6 @@ def unfreeze_all(model):
         param.requires_grad = True
 
 
-# -----------------------------
-# Training loop
-# -----------------------------
 def train_epoch(model, loader, criterion, optimizer, device):
     model.train()
 
@@ -63,22 +52,15 @@ def train_epoch(model, loader, criterion, optimizer, device):
     correct = 0
     total = 0
 
-    progress_bar = tqdm(
-        loader,
-        desc="Training",
-        leave=False,
-        dynamic_ncols=True
-    )
+    progress_bar = tqdm(loader, desc="Training", leave=False, dynamic_ncols=True)
 
     for images, labels in progress_bar:
         images = images.to(device)
         labels = labels.to(device)
 
         optimizer.zero_grad()
-
         outputs = model(images)
         loss = criterion(outputs, labels)
-
         loss.backward()
         optimizer.step()
 
@@ -96,15 +78,9 @@ def train_epoch(model, loader, criterion, optimizer, device):
             "acc": f"{current_acc:.4f}"
         })
 
-    epoch_loss = running_loss / total
-    epoch_acc = correct / total
-
-    return epoch_loss, epoch_acc
+    return running_loss / total, correct / total
 
 
-# -----------------------------
-# Validation loop
-# -----------------------------
 def evaluate(model, loader, criterion, device):
     model.eval()
 
@@ -112,12 +88,7 @@ def evaluate(model, loader, criterion, device):
     correct = 0
     total = 0
 
-    progress_bar = tqdm(
-        loader,
-        desc="Validation",
-        leave=False,
-        dynamic_ncols=True
-    )
+    progress_bar = tqdm(loader, desc="Validation", leave=False, dynamic_ncols=True)
 
     with torch.no_grad():
         for images, labels in progress_bar:
@@ -133,15 +104,9 @@ def evaluate(model, loader, criterion, device):
             correct += predicted.eq(labels).sum().item()
             total += labels.size(0)
 
-    epoch_loss = running_loss / total
-    epoch_acc = correct / total
-
-    return epoch_loss, epoch_acc
+    return running_loss / total, correct / total
 
 
-# -----------------------------
-# CSV logging
-# -----------------------------
 def create_csv_log():
     with open(CSV_LOG_PATH, "w", newline="") as f:
         writer = csv.writer(f)
@@ -172,14 +137,10 @@ def append_csv_log(epoch, phase, train_loss, train_acc, val_loss, val_acc, epoch
         ])
 
 
-# -----------------------------
-# Main training function
-# -----------------------------
 def main():
     device = get_device()
     print(f"\nUsing device: {device}")
 
-    # Datasets
     train_dataset, test_dataset = get_datasets()
 
     print(f"Train dataset size: {len(train_dataset)}")
@@ -190,26 +151,26 @@ def main():
         train_dataset,
         batch_size=32,
         shuffle=True,
-        num_workers=2
+        num_workers=2,
+        pin_memory=torch.cuda.is_available()
     )
 
     test_loader = DataLoader(
         test_dataset,
         batch_size=32,
         shuffle=False,
-        num_workers=2
+        num_workers=2,
+        pin_memory=torch.cuda.is_available()
     )
 
-    # Model
     model = models.mobilenet_v2(weights=models.MobileNet_V2_Weights.DEFAULT)
     model.classifier[1] = nn.Linear(model.last_channel, 101)
     model = model.to(device)
 
     criterion = nn.CrossEntropyLoss()
 
-    # Training plan
     warmup_epochs = 3
-    finetune_epochs = 12
+    finetune_epochs = 17
     total_epochs = warmup_epochs + finetune_epochs
 
     best_val_acc = 0.0
@@ -217,15 +178,12 @@ def main():
     create_csv_log()
 
     print("\nStarting MobileNetV2 training...")
-    print(f"Warm-up epochs (classifier only): {warmup_epochs}")
-    print(f"Fine-tuning epochs (full model): {finetune_epochs}")
+    print(f"Warm-up epochs: {warmup_epochs}")
+    print(f"Fine-tuning epochs: {finetune_epochs}")
     print(f"Total epochs: {total_epochs}\n")
 
     total_start_time = time.time()
 
-    # -----------------------------
-    # Phase 1: Train classifier only
-    # -----------------------------
     freeze_backbone(model)
     optimizer = optim.Adam(model.classifier.parameters(), lr=0.001)
 
@@ -237,33 +195,21 @@ def main():
         print(f"Epoch {epoch_number}/{total_epochs} - Phase: classifier_warmup")
         print(f"{'=' * 60}")
 
-        train_loss, train_acc = train_epoch(
-            model=model,
-            loader=train_loader,
-            criterion=criterion,
-            optimizer=optimizer,
-            device=device
-        )
-
-        val_loss, val_acc = evaluate(
-            model=model,
-            loader=test_loader,
-            criterion=criterion,
-            device=device
-        )
+        train_loss, train_acc = train_epoch(model, train_loader, criterion, optimizer, device)
+        val_loss, val_acc = evaluate(model, test_loader, criterion, device)
 
         epoch_time = time.time() - epoch_start_time
         lr = optimizer.param_groups[0]["lr"]
 
         append_csv_log(
-            epoch=epoch_number,
-            phase="classifier_warmup",
-            train_loss=train_loss,
-            train_acc=train_acc,
-            val_loss=val_loss,
-            val_acc=val_acc,
-            epoch_time=epoch_time,
-            lr=lr
+            epoch_number,
+            "classifier_warmup",
+            train_loss,
+            train_acc,
+            val_loss,
+            val_acc,
+            epoch_time,
+            lr
         )
 
         if val_acc > best_val_acc:
@@ -277,9 +223,6 @@ def main():
         print(f"Epoch time: {epoch_time / 60:.2f} minutes")
         print(f"Best Val Acc so far: {best_val_acc:.4f}")
 
-    # -----------------------------
-    # Phase 2: Fine-tune full model
-    # -----------------------------
     unfreeze_all(model)
     optimizer = optim.Adam(model.parameters(), lr=0.0003)
 
@@ -291,33 +234,21 @@ def main():
         print(f"Epoch {epoch_number}/{total_epochs} - Phase: full_finetune")
         print(f"{'=' * 60}")
 
-        train_loss, train_acc = train_epoch(
-            model=model,
-            loader=train_loader,
-            criterion=criterion,
-            optimizer=optimizer,
-            device=device
-        )
-
-        val_loss, val_acc = evaluate(
-            model=model,
-            loader=test_loader,
-            criterion=criterion,
-            device=device
-        )
+        train_loss, train_acc = train_epoch(model, train_loader, criterion, optimizer, device)
+        val_loss, val_acc = evaluate(model, test_loader, criterion, device)
 
         epoch_time = time.time() - epoch_start_time
         lr = optimizer.param_groups[0]["lr"]
 
         append_csv_log(
-            epoch=epoch_number,
-            phase="full_finetune",
-            train_loss=train_loss,
-            train_acc=train_acc,
-            val_loss=val_loss,
-            val_acc=val_acc,
-            epoch_time=epoch_time,
-            lr=lr
+            epoch_number,
+            "full_finetune",
+            train_loss,
+            train_acc,
+            val_loss,
+            val_acc,
+            epoch_time,
+            lr
         )
 
         if val_acc > best_val_acc:

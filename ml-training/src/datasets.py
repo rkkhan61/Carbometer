@@ -6,6 +6,10 @@ import torchvision.transforms as transforms
 from .config import IMAGES_DIR, TRAIN_SPLIT, TEST_SPLIT
 
 
+IMAGENET_MEAN = [0.485, 0.456, 0.406]
+IMAGENET_STD = [0.229, 0.224, 0.225]
+
+
 class Food101Dataset(Dataset):
     """
     Custom PyTorch Dataset loader for Food-101.
@@ -22,7 +26,6 @@ class Food101Dataset(Dataset):
         for line in lines:
             class_name, image_id = line.split("/")
             image_path = IMAGES_DIR / class_name / f"{image_id}.jpg"
-
             self.samples.append((image_path, class_name))
 
         self.classes = sorted(list({class_name for _, class_name in self.samples}))
@@ -40,35 +43,28 @@ class Food101Dataset(Dataset):
             image = self.transform(image)
 
         label = self.class_to_idx[class_name]
-
         return image, label
 
 
 def get_transforms():
-    """
-    Standard transforms for training and validation.
-    """
-
     train_transform = transforms.Compose([
         transforms.Resize((256, 256)),
         transforms.RandomResizedCrop(224),
         transforms.RandomHorizontalFlip(),
         transforms.ToTensor(),
+        transforms.Normalize(mean=IMAGENET_MEAN, std=IMAGENET_STD),
     ])
 
     test_transform = transforms.Compose([
         transforms.Resize((224, 224)),
         transforms.ToTensor(),
+        transforms.Normalize(mean=IMAGENET_MEAN, std=IMAGENET_STD),
     ])
 
     return train_transform, test_transform
 
 
 def get_datasets():
-    """
-    Create train and test datasets.
-    """
-
     train_transform, test_transform = get_transforms()
 
     train_dataset = Food101Dataset(
