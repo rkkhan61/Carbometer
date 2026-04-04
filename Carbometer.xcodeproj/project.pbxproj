@@ -15,6 +15,7 @@
 		766E91CB2F75F03200F7E3BA /* MLService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 766E91CA2F75F03200F7E3BA /* MLService.swift */; };
 		766E91D62F81973D00F7E3BA /* ResNet50Food101.mlmodel in Sources */ = {isa = PBXBuildFile; fileRef = 766E91D52F81973D00F7E3BA /* ResNet50Food101.mlmodel */; };
 		766E91D72F81973D00F7E3BA /* MobileNetV2Food101.mlmodel in Sources */ = {isa = PBXBuildFile; fileRef = 766E91D42F81973D00F7E3BA /* MobileNetV2Food101.mlmodel */; };
+		766E91D92F81C2C000F7E3BA /* food101_nutrition.json in Resources */ = {isa = PBXBuildFile; fileRef = 766E91D82F81C2C000F7E3BA /* food101_nutrition.json */; };
 		76F63F712F5840C8008FFAB5 /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76F63F702F5840C8008FFAB5 /* ImagePicker.swift */; };
 		76F63F732F584417008FFAB5 /* BarcodeScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76F63F722F584417008FFAB5 /* BarcodeScannerView.swift */; };
 		76FA89C12F58EB35001E615F /* OpenFoodFactsModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76FA89C02F58EB35001E615F /* OpenFoodFactsModels.swift */; };
@@ -53,6 +54,7 @@
 		766E91CA2F75F03200F7E3BA /* MLService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MLService.swift; sourceTree = "<group>"; };
 		766E91D42F81973D00F7E3BA /* MobileNetV2Food101.mlmodel */ = {isa = PBXFileReference; lastKnownFileType = file.mlmodel; path = MobileNetV2Food101.mlmodel; sourceTree = "<group>"; };
 		766E91D52F81973D00F7E3BA /* ResNet50Food101.mlmodel */ = {isa = PBXFileReference; lastKnownFileType = file.mlmodel; path = ResNet50Food101.mlmodel; sourceTree = "<group>"; };
+		766E91D82F81C2C000F7E3BA /* food101_nutrition.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = food101_nutrition.json; sourceTree = "<group>"; };
 		76F63F702F5840C8008FFAB5 /* ImagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePicker.swift; sourceTree = "<group>"; };
 		76F63F722F584417008FFAB5 /* BarcodeScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarcodeScannerView.swift; sourceTree = "<group>"; };
 		76FA89C02F58EB35001E615F /* OpenFoodFactsModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenFoodFactsModels.swift; sourceTree = "<group>"; };
@@ -114,6 +116,7 @@
 		76FE85DD2F29689F00B1463C = {
 			isa = PBXGroup;
 			children = (
+				766E91D82F81C2C000F7E3BA /* food101_nutrition.json */,
 				76FE86162F296BB000B1463C /* Services */,
 				76FE86152F296BA300B1463C /* ViewModels */,
 				76FE86142F296B9D00B1463C /* Views */,
@@ -301,6 +304,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				766E91D92F81C2C000F7E3BA /* food101_nutrition.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

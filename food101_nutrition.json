@@ -1,0 +1,2123 @@
+[
+  {
+    "label": "Apple Pie",
+    "small": {
+      "calories": 290,
+      "protein": 3.0,
+      "carbs": 40.5,
+      "fats": 13.5
+    },
+    "medium": {
+      "calories": 390,
+      "protein": 4.0,
+      "carbs": 54.0,
+      "fats": 18.0
+    },
+    "large": {
+      "calories": 525,
+      "protein": 5.4,
+      "carbs": 72.9,
+      "fats": 24.3
+    }
+  },
+  {
+    "label": "Baby Back Ribs",
+    "small": {
+      "calories": 315,
+      "protein": 25.5,
+      "carbs": 7.5,
+      "fats": 20.2
+    },
+    "medium": {
+      "calories": 420,
+      "protein": 34.0,
+      "carbs": 10.0,
+      "fats": 27.0
+    },
+    "large": {
+      "calories": 565,
+      "protein": 45.9,
+      "carbs": 13.5,
+      "fats": 36.5
+    }
+  },
+  {
+    "label": "Baklava",
+    "small": {
+      "calories": 315,
+      "protein": 4.5,
+      "carbs": 39.0,
+      "fats": 15.8
+    },
+    "medium": {
+      "calories": 420,
+      "protein": 6.0,
+      "carbs": 52.0,
+      "fats": 21.0
+    },
+    "large": {
+      "calories": 565,
+      "protein": 8.1,
+      "carbs": 70.2,
+      "fats": 28.4
+    }
+  },
+  {
+    "label": "Beef Carpaccio",
+    "small": {
+      "calories": 160,
+      "protein": 19.5,
+      "carbs": 3.0,
+      "fats": 6.8
+    },
+    "medium": {
+      "calories": 210,
+      "protein": 26.0,
+      "carbs": 4.0,
+      "fats": 9.0
+    },
+    "large": {
+      "calories": 285,
+      "protein": 35.1,
+      "carbs": 5.4,
+      "fats": 12.2
+    }
+  },
+  {
+    "label": "Beef Tartare",
+    "small": {
+      "calories": 160,
+      "protein": 19.5,
+      "carbs": 3.0,
+      "fats": 6.8
+    },
+    "medium": {
+      "calories": 210,
+      "protein": 26.0,
+      "carbs": 4.0,
+      "fats": 9.0
+    },
+    "large": {
+      "calories": 285,
+      "protein": 35.1,
+      "carbs": 5.4,
+      "fats": 12.2
+    }
+  },
+  {
+    "label": "Beet Salad",
+    "small": {
+      "calories": 135,
+      "protein": 3.8,
+      "carbs": 12.0,
+      "fats": 7.5
+    },
+    "medium": {
+      "calories": 180,
+      "protein": 5.0,
+      "carbs": 16.0,
+      "fats": 10.0
+    },
+    "large": {
+      "calories": 245,
+      "protein": 6.8,
+      "carbs": 21.6,
+      "fats": 13.5
+    }
+  },
+  {
+    "label": "Beignets",
+    "small": {
+      "calories": 315,
+      "protein": 4.5,
+      "carbs": 39.0,
+      "fats": 15.8
+    },
+    "medium": {
+      "calories": 420,
+      "protein": 6.0,
+      "carbs": 52.0,
+      "fats": 21.0
+    },
+    "large": {
+      "calories": 565,
+      "protein": 8.1,
+      "carbs": 70.2,
+      "fats": 28.4
+    }
+  },
+  {
+    "label": "Bibimbap",
+    "small": {
+      "calories": 390,
+      "protein": 14.2,
+      "carbs": 43.5,
+      "fats": 16.5
+    },
+    "medium": {
+      "calories": 520,
+      "protein": 19.0,
+      "carbs": 58.0,
+      "fats": 22.0
+    },
+    "large": {
+      "calories": 700,
+      "protein": 25.7,
+      "carbs": 78.3,
+      "fats": 29.7
+    }
+  },
+  {
+    "label": "Bread Pudding",
+    "small": {
+      "calories": 315,
+      "protein": 4.5,
+      "carbs": 39.0,
+      "fats": 15.8
+    },
+    "medium": {
+      "calories": 420,
+      "protein": 6.0,
+      "carbs": 52.0,
+      "fats": 21.0
+    },
+    "large": {
+      "calories": 565,
+      "protein": 8.1,
+      "carbs": 70.2,
+      "fats": 28.4
+    }
+  },
+  {
+    "label": "Breakfast Burrito",
+    "small": {
+      "calories": 360,
+      "protein": 14.2,
+      "carbs": 28.5,
+      "fats": 19.5
+    },
+    "medium": {
+      "calories": 480,
+      "protein": 19.0,
+      "carbs": 38.0,
+      "fats": 26.0
+    },
+    "large": {
+      "calories": 650,
+      "protein": 25.7,
+      "carbs": 51.3,
+      "fats": 35.1
+    }
+  },
+  {
+    "label": "Bruschetta",
+    "small": {
+      "calories": 160,
+      "protein": 4.5,
+      "carbs": 18.0,
+      "fats": 6.8
+    },
+    "medium": {
+      "calories": 210,
+      "protein": 6.0,
+      "carbs": 24.0,
+      "fats": 9.0
+    },
+    "large": {
+      "calories": 285,
+      "protein": 8.1,
+      "carbs": 32.4,
+      "fats": 12.2
+    }
+  },
+  {
+    "label": "Caesar Salad",
+    "small": {
+      "calories": 225,
+      "protein": 8.2,
+      "carbs": 9.8,
+      "fats": 17.2
+    },
+    "medium": {
+      "calories": 300,
+      "protein": 11.0,
+      "carbs": 13.0,
+      "fats": 23.0
+    },
+    "large": {
+      "calories": 405,
+      "protein": 14.9,
+      "carbs": 17.6,
+      "fats": 31.1
+    }
+  },
+  {
+    "label": "Cannoli",
+    "small": {
+      "calories": 315,
+      "protein": 4.5,
+      "carbs": 39.0,
+      "fats": 15.8
+    },
+    "medium": {
+      "calories": 420,
+      "protein": 6.0,
+      "carbs": 52.0,
+      "fats": 21.0
+    },
+    "large": {
+      "calories": 565,
+      "protein": 8.1,
+      "carbs": 70.2,
+      "fats": 28.4
+    }
+  },
+  {
+    "label": "Caprese Salad",
+    "small": {
+      "calories": 180,
+      "protein": 9.0,
+      "carbs": 6.0,
+      "fats": 13.5
+    },
+    "medium": {
+      "calories": 240,
+      "protein": 12.0,
+      "carbs": 8.0,
+      "fats": 18.0
+    },
+    "large": {
+      "calories": 325,
+      "protein": 16.2,
+      "carbs": 10.8,
+      "fats": 24.3
+    }
+  },
+  {
+    "label": "Carrot Cake",
+    "small": {
+      "calories": 315,
+      "protein": 4.5,
+      "carbs": 39.0,
+      "fats": 15.8
+    },
+    "medium": {
+      "calories": 420,
+      "protein": 6.0,
+      "carbs": 52.0,
+      "fats": 21.0
+    },
+    "large": {
+      "calories": 565,
+      "protein": 8.1,
+      "carbs": 70.2,
+      "fats": 28.4
+    }
+  },
+  {
+    "label": "Ceviche",
+    "small": {
+      "calories": 160,
+      "protein": 19.5,
+      "carbs": 3.0,
+      "fats": 6.8
+    },
+    "medium": {
+      "calories": 210,
+      "protein": 26.0,
+      "carbs": 4.0,
+      "fats": 9.0
+    },
+    "large": {
+      "calories": 285,
+      "protein": 35.1,
+      "carbs": 5.4,
+      "fats": 12.2
+    }
+  },
+  {
+    "label": "Cheesecake",
+    "small": {
+      "calories": 320,
+      "protein": 5.2,
+      "carbs": 25.5,
+      "fats": 21.8
+    },
+    "medium": {
+      "calories": 430,
+      "protein": 7.0,
+      "carbs": 34.0,
+      "fats": 29.0
+    },
+    "large": {
+      "calories": 580,
+      "protein": 9.5,
+      "carbs": 45.9,
+      "fats": 39.2
+    }
+  },
+  {
+    "label": "Cheese Plate",
+    "small": {
+      "calories": 270,
+      "protein": 15.0,
+      "carbs": 6.0,
+      "fats": 21.0
+    },
+    "medium": {
+      "calories": 360,
+      "protein": 20.0,
+      "carbs": 8.0,
+      "fats": 28.0
+    },
+    "large": {
+      "calories": 485,
+      "protein": 27.0,
+      "carbs": 10.8,
+      "fats": 37.8
+    }
+  },
+  {
+    "label": "Chicken Curry",
+    "small": {
+      "calories": 390,
+      "protein": 14.2,
+      "carbs": 43.5,
+      "fats": 16.5
+    },
+    "medium": {
+      "calories": 520,
+      "protein": 19.0,
+      "carbs": 58.0,
+      "fats": 22.0
+    },
+    "large": {
+      "calories": 700,
+      "protein": 25.7,
+      "carbs": 78.3,
+      "fats": 29.7
+    }
+  },
+  {
+    "label": "Chicken Quesadilla",
+    "small": {
+      "calories": 405,
+      "protein": 19.5,
+      "carbs": 31.5,
+      "fats": 21.8
+    },
+    "medium": {
+      "calories": 540,
+      "protein": 26.0,
+      "carbs": 42.0,
+      "fats": 29.0
+    },
+    "large": {
+      "calories": 730,
+      "protein": 35.1,
+      "carbs": 56.7,
+      "fats": 39.2
+    }
+  },
+  {
+    "label": "Chicken Wings",
+    "small": {
+      "calories": 285,
+      "protein": 6.0,
+      "carbs": 27.0,
+      "fats": 16.5
+    },
+    "medium": {
+      "calories": 380,
+      "protein": 8.0,
+      "carbs": 36.0,
+      "fats": 22.0
+    },
+    "large": {
+      "calories": 515,
+      "protein": 10.8,
+      "carbs": 48.6,
+      "fats": 29.7
+    }
+  },
+  {
+    "label": "Chocolate Cake",
+    "small": {
+      "calories": 315,
+      "protein": 4.5,
+      "carbs": 39.0,
+      "fats": 15.8
+    },
+    "medium": {
+      "calories": 420,
+      "protein": 6.0,
+      "carbs": 52.0,
+      "fats": 21.0
+    },
+    "large": {
+      "calories": 565,
+      "protein": 8.1,
+      "carbs": 70.2,
+      "fats": 28.4
+    }
+  },
+  {
+    "label": "Chocolate Mousse",
+    "small": {
+      "calories": 315,
+      "protein": 4.5,
+      "carbs": 39.0,
+      "fats": 15.8
+    },
+    "medium": {
+      "calories": 420,
+      "protein": 6.0,
+      "carbs": 52.0,
+      "fats": 21.0
+    },
+    "large": {
+      "calories": 565,
+      "protein": 8.1,
+      "carbs": 70.2,
+      "fats": 28.4
+    }
+  },
+  {
+    "label": "Churros",
+    "small": {
+      "calories": 315,
+      "protein": 4.5,
+      "carbs": 39.0,
+      "fats": 15.8
+    },
+    "medium": {
+      "calories": 420,
+      "protein": 6.0,
+      "carbs": 52.0,
+      "fats": 21.0
+    },
+    "large": {
+      "calories": 565,
+      "protein": 8.1,
+      "carbs": 70.2,
+      "fats": 28.4
+    }
+  },
+  {
+    "label": "Clam Chowder",
+    "small": {
+      "calories": 140,
+      "protein": 7.5,
+      "carbs": 12.0,
+      "fats": 6.8
+    },
+    "medium": {
+      "calories": 190,
+      "protein": 10.0,
+      "carbs": 16.0,
+      "fats": 9.0
+    },
+    "large": {
+      "calories": 255,
+      "protein": 13.5,
+      "carbs": 21.6,
+      "fats": 12.2
+    }
+  },
+  {
+    "label": "Club Sandwich",
+    "small": {
+      "calories": 405,
+      "protein": 19.5,
+      "carbs": 31.5,
+      "fats": 21.8
+    },
+    "medium": {
+      "calories": 540,
+      "protein": 26.0,
+      "carbs": 42.0,
+      "fats": 29.0
+    },
+    "large": {
+      "calories": 730,
+      "protein": 35.1,
+      "carbs": 56.7,
+      "fats": 39.2
+    }
+  },
+  {
+    "label": "Crab Cakes",
+    "small": {
+      "calories": 190,
+      "protein": 5.2,
+      "carbs": 18.0,
+      "fats": 9.0
+    },
+    "medium": {
+      "calories": 250,
+      "protein": 7.0,
+      "carbs": 24.0,
+      "fats": 12.0
+    },
+    "large": {
+      "calories": 340,
+      "protein": 9.5,
+      "carbs": 32.4,
+      "fats": 16.2
+    }
+  },
+  {
+    "label": "Creme Brulee",
+    "small": {
+      "calories": 315,
+      "protein": 4.5,
+      "carbs": 39.0,
+      "fats": 15.8
+    },
+    "medium": {
+      "calories": 420,
+      "protein": 6.0,
+      "carbs": 52.0,
+      "fats": 21.0
+    },
+    "large": {
+      "calories": 565,
+      "protein": 8.1,
+      "carbs": 70.2,
+      "fats": 28.4
+    }
+  },
+  {
+    "label": "Croque Madame",
+    "small": {
+      "calories": 405,
+      "protein": 19.5,
+      "carbs": 31.5,
+      "fats": 21.8
+    },
+    "medium": {
+      "calories": 540,
+      "protein": 26.0,
+      "carbs": 42.0,
+      "fats": 29.0
+    },
+    "large": {
+      "calories": 730,
+      "protein": 35.1,
+      "carbs": 56.7,
+      "fats": 39.2
+    }
+  },
+  {
+    "label": "Cup Cakes",
+    "small": {
+      "calories": 315,
+      "protein": 4.5,
+      "carbs": 39.0,
+      "fats": 15.8
+    },
+    "medium": {
+      "calories": 420,
+      "protein": 6.0,
+      "carbs": 52.0,
+      "fats": 21.0
+    },
+    "large": {
+      "calories": 565,
+      "protein": 8.1,
+      "carbs": 70.2,
+      "fats": 28.4
+    }
+  },
+  {
+    "label": "Deviled Eggs",
+    "small": {
+      "calories": 190,
+      "protein": 5.2,
+      "carbs": 18.0,
+      "fats": 9.0
+    },
+    "medium": {
+      "calories": 250,
+      "protein": 7.0,
+      "carbs": 24.0,
+      "fats": 12.0
+    },
+    "large": {
+      "calories": 340,
+      "protein": 9.5,
+      "carbs": 32.4,
+      "fats": 16.2
+    }
+  },
+  {
+    "label": "Donuts",
+    "small": {
+      "calories": 315,
+      "protein": 4.5,
+      "carbs": 39.0,
+      "fats": 15.8
+    },
+    "medium": {
+      "calories": 420,
+      "protein": 6.0,
+      "carbs": 52.0,
+      "fats": 21.0
+    },
+    "large": {
+      "calories": 565,
+      "protein": 8.1,
+      "carbs": 70.2,
+      "fats": 28.4
+    }
+  },
+  {
+    "label": "Dumplings",
+    "small": {
+      "calories": 255,
+      "protein": 10.5,
+      "carbs": 30.0,
+      "fats": 9.8
+    },
+    "medium": {
+      "calories": 340,
+      "protein": 14.0,
+      "carbs": 40.0,
+      "fats": 13.0
+    },
+    "large": {
+      "calories": 460,
+      "protein": 18.9,
+      "carbs": 54.0,
+      "fats": 17.6
+    }
+  },
+  {
+    "label": "Edamame",
+    "small": {
+      "calories": 140,
+      "protein": 12.8,
+      "carbs": 10.5,
+      "fats": 6.0
+    },
+    "medium": {
+      "calories": 190,
+      "protein": 17.0,
+      "carbs": 14.0,
+      "fats": 8.0
+    },
+    "large": {
+      "calories": 255,
+      "protein": 23.0,
+      "carbs": 18.9,
+      "fats": 10.8
+    }
+  },
+  {
+    "label": "Eggs Benedict",
+    "small": {
+      "calories": 360,
+      "protein": 14.2,
+      "carbs": 28.5,
+      "fats": 19.5
+    },
+    "medium": {
+      "calories": 480,
+      "protein": 19.0,
+      "carbs": 38.0,
+      "fats": 26.0
+    },
+    "large": {
+      "calories": 650,
+      "protein": 25.7,
+      "carbs": 51.3,
+      "fats": 35.1
+    }
+  },
+  {
+    "label": "Escargots",
+    "small": {
+      "calories": 190,
+      "protein": 5.2,
+      "carbs": 18.0,
+      "fats": 9.0
+    },
+    "medium": {
+      "calories": 250,
+      "protein": 7.0,
+      "carbs": 24.0,
+      "fats": 12.0
+    },
+    "large": {
+      "calories": 340,
+      "protein": 9.5,
+      "carbs": 32.4,
+      "fats": 16.2
+    }
+  },
+  {
+    "label": "Falafel",
+    "small": {
+      "calories": 250,
+      "protein": 9.0,
+      "carbs": 22.5,
+      "fats": 12.0
+    },
+    "medium": {
+      "calories": 330,
+      "protein": 12.0,
+      "carbs": 30.0,
+      "fats": 16.0
+    },
+    "large": {
+      "calories": 445,
+      "protein": 16.2,
+      "carbs": 40.5,
+      "fats": 21.6
+    }
+  },
+  {
+    "label": "Filet Mignon",
+    "small": {
+      "calories": 315,
+      "protein": 25.5,
+      "carbs": 7.5,
+      "fats": 20.2
+    },
+    "medium": {
+      "calories": 420,
+      "protein": 34.0,
+      "carbs": 10.0,
+      "fats": 27.0
+    },
+    "large": {
+      "calories": 565,
+      "protein": 45.9,
+      "carbs": 13.5,
+      "fats": 36.5
+    }
+  },
+  {
+    "label": "Fish And Chips",
+    "small": {
+      "calories": 285,
+      "protein": 6.0,
+      "carbs": 27.0,
+      "fats": 16.5
+    },
+    "medium": {
+      "calories": 380,
+      "protein": 8.0,
+      "carbs": 36.0,
+      "fats": 22.0
+    },
+    "large": {
+      "calories": 515,
+      "protein": 10.8,
+      "carbs": 48.6,
+      "fats": 29.7
+    }
+  },
+  {
+    "label": "Foie Gras",
+    "small": {
+      "calories": 315,
+      "protein": 25.5,
+      "carbs": 7.5,
+      "fats": 20.2
+    },
+    "medium": {
+      "calories": 420,
+      "protein": 34.0,
+      "carbs": 10.0,
+      "fats": 27.0
+    },
+    "large": {
+      "calories": 565,
+      "protein": 45.9,
+      "carbs": 13.5,
+      "fats": 36.5
+    }
+  },
+  {
+    "label": "French Fries",
+    "small": {
+      "calories": 275,
+      "protein": 3.0,
+      "carbs": 36.0,
+      "fats": 12.8
+    },
+    "medium": {
+      "calories": 365,
+      "protein": 4.0,
+      "carbs": 48.0,
+      "fats": 17.0
+    },
+    "large": {
+      "calories": 495,
+      "protein": 5.4,
+      "carbs": 64.8,
+      "fats": 23.0
+    }
+  },
+  {
+    "label": "French Onion Soup",
+    "small": {
+      "calories": 140,
+      "protein": 7.5,
+      "carbs": 12.0,
+      "fats": 6.8
+    },
+    "medium": {
+      "calories": 190,
+      "protein": 10.0,
+      "carbs": 16.0,
+      "fats": 9.0
+    },
+    "large": {
+      "calories": 255,
+      "protein": 13.5,
+      "carbs": 21.6,
+      "fats": 12.2
+    }
+  },
+  {
+    "label": "French Toast",
+    "small": {
+      "calories": 360,
+      "protein": 14.2,
+      "carbs": 28.5,
+      "fats": 19.5
+    },
+    "medium": {
+      "calories": 480,
+      "protein": 19.0,
+      "carbs": 38.0,
+      "fats": 26.0
+    },
+    "large": {
+      "calories": 650,
+      "protein": 25.7,
+      "carbs": 51.3,
+      "fats": 35.1
+    }
+  },
+  {
+    "label": "Fried Calamari",
+    "small": {
+      "calories": 285,
+      "protein": 6.0,
+      "carbs": 27.0,
+      "fats": 16.5
+    },
+    "medium": {
+      "calories": 380,
+      "protein": 8.0,
+      "carbs": 36.0,
+      "fats": 22.0
+    },
+    "large": {
+      "calories": 515,
+      "protein": 10.8,
+      "carbs": 48.6,
+      "fats": 29.7
+    }
+  },
+  {
+    "label": "Fried Rice",
+    "small": {
+      "calories": 390,
+      "protein": 14.2,
+      "carbs": 43.5,
+      "fats": 16.5
+    },
+    "medium": {
+      "calories": 520,
+      "protein": 19.0,
+      "carbs": 58.0,
+      "fats": 22.0
+    },
+    "large": {
+      "calories": 700,
+      "protein": 25.7,
+      "carbs": 78.3,
+      "fats": 29.7
+    }
+  },
+  {
+    "label": "Frozen Yogurt",
+    "small": {
+      "calories": 195,
+      "protein": 3.8,
+      "carbs": 24.8,
+      "fats": 8.2
+    },
+    "medium": {
+      "calories": 260,
+      "protein": 5.0,
+      "carbs": 33.0,
+      "fats": 11.0
+    },
+    "large": {
+      "calories": 350,
+      "protein": 6.8,
+      "carbs": 44.6,
+      "fats": 14.9
+    }
+  },
+  {
+    "label": "Garlic Bread",
+    "small": {
+      "calories": 195,
+      "protein": 4.5,
+      "carbs": 21.0,
+      "fats": 9.8
+    },
+    "medium": {
+      "calories": 260,
+      "protein": 6.0,
+      "carbs": 28.0,
+      "fats": 13.0
+    },
+    "large": {
+      "calories": 350,
+      "protein": 8.1,
+      "carbs": 37.8,
+      "fats": 17.6
+    }
+  },
+  {
+    "label": "Gnocchi",
+    "small": {
+      "calories": 420,
+      "protein": 16.5,
+      "carbs": 43.5,
+      "fats": 18.0
+    },
+    "medium": {
+      "calories": 560,
+      "protein": 22.0,
+      "carbs": 58.0,
+      "fats": 24.0
+    },
+    "large": {
+      "calories": 755,
+      "protein": 29.7,
+      "carbs": 78.3,
+      "fats": 32.4
+    }
+  },
+  {
+    "label": "Greek Salad",
+    "small": {
+      "calories": 170,
+      "protein": 5.2,
+      "carbs": 8.2,
+      "fats": 12.8
+    },
+    "medium": {
+      "calories": 230,
+      "protein": 7.0,
+      "carbs": 11.0,
+      "fats": 17.0
+    },
+    "large": {
+      "calories": 310,
+      "protein": 9.5,
+      "carbs": 14.9,
+      "fats": 23.0
+    }
+  },
+  {
+    "label": "Grilled Cheese Sandwich",
+    "small": {
+      "calories": 405,
+      "protein": 19.5,
+      "carbs": 31.5,
+      "fats": 21.8
+    },
+    "medium": {
+      "calories": 540,
+      "protein": 26.0,
+      "carbs": 42.0,
+      "fats": 29.0
+    },
+    "large": {
+      "calories": 730,
+      "protein": 35.1,
+      "carbs": 56.7,
+      "fats": 39.2
+    }
+  },
+  {
+    "label": "Grilled Salmon",
+    "small": {
+      "calories": 290,
+      "protein": 21.0,
+      "carbs": 16.5,
+      "fats": 15.0
+    },
+    "medium": {
+      "calories": 390,
+      "protein": 28.0,
+      "carbs": 22.0,
+      "fats": 20.0
+    },
+    "large": {
+      "calories": 525,
+      "protein": 37.8,
+      "carbs": 29.7,
+      "fats": 27.0
+    }
+  },
+  {
+    "label": "Guacamole",
+    "small": {
+      "calories": 170,
+      "protein": 2.2,
+      "carbs": 9.0,
+      "fats": 15.0
+    },
+    "medium": {
+      "calories": 230,
+      "protein": 3.0,
+      "carbs": 12.0,
+      "fats": 20.0
+    },
+    "large": {
+      "calories": 310,
+      "protein": 4.1,
+      "carbs": 16.2,
+      "fats": 27.0
+    }
+  },
+  {
+    "label": "Gyoza",
+    "small": {
+      "calories": 285,
+      "protein": 6.0,
+      "carbs": 27.0,
+      "fats": 16.5
+    },
+    "medium": {
+      "calories": 380,
+      "protein": 8.0,
+      "carbs": 36.0,
+      "fats": 22.0
+    },
+    "large": {
+      "calories": 515,
+      "protein": 10.8,
+      "carbs": 48.6,
+      "fats": 29.7
+    }
+  },
+  {
+    "label": "Hamburger",
+    "small": {
+      "calories": 405,
+      "protein": 19.5,
+      "carbs": 31.5,
+      "fats": 21.8
+    },
+    "medium": {
+      "calories": 540,
+      "protein": 26.0,
+      "carbs": 42.0,
+      "fats": 29.0
+    },
+    "large": {
+      "calories": 730,
+      "protein": 35.1,
+      "carbs": 56.7,
+      "fats": 39.2
+    }
+  },
+  {
+    "label": "Hot And Sour Soup",
+    "small": {
+      "calories": 140,
+      "protein": 7.5,
+      "carbs": 12.0,
+      "fats": 6.8
+    },
+    "medium": {
+      "calories": 190,
+      "protein": 10.0,
+      "carbs": 16.0,
+      "fats": 9.0
+    },
+    "large": {
+      "calories": 255,
+      "protein": 13.5,
+      "carbs": 21.6,
+      "fats": 12.2
+    }
+  },
+  {
+    "label": "Hot Dog",
+    "small": {
+      "calories": 405,
+      "protein": 19.5,
+      "carbs": 31.5,
+      "fats": 21.8
+    },
+    "medium": {
+      "calories": 540,
+      "protein": 26.0,
+      "carbs": 42.0,
+      "fats": 29.0
+    },
+    "large": {
+      "calories": 730,
+      "protein": 35.1,
+      "carbs": 56.7,
+      "fats": 39.2
+    }
+  },
+  {
+    "label": "Huevos Rancheros",
+    "small": {
+      "calories": 360,
+      "protein": 14.2,
+      "carbs": 28.5,
+      "fats": 19.5
+    },
+    "medium": {
+      "calories": 480,
+      "protein": 19.0,
+      "carbs": 38.0,
+      "fats": 26.0
+    },
+    "large": {
+      "calories": 650,
+      "protein": 25.7,
+      "carbs": 51.3,
+      "fats": 35.1
+    }
+  },
+  {
+    "label": "Hummus",
+    "small": {
+      "calories": 190,
+      "protein": 5.2,
+      "carbs": 18.0,
+      "fats": 9.0
+    },
+    "medium": {
+      "calories": 250,
+      "protein": 7.0,
+      "carbs": 24.0,
+      "fats": 12.0
+    },
+    "large": {
+      "calories": 340,
+      "protein": 9.5,
+      "carbs": 32.4,
+      "fats": 16.2
+    }
+  },
+  {
+    "label": "Ice Cream",
+    "small": {
+      "calories": 195,
+      "protein": 3.8,
+      "carbs": 24.8,
+      "fats": 8.2
+    },
+    "medium": {
+      "calories": 260,
+      "protein": 5.0,
+      "carbs": 33.0,
+      "fats": 11.0
+    },
+    "large": {
+      "calories": 350,
+      "protein": 6.8,
+      "carbs": 44.6,
+      "fats": 14.9
+    }
+  },
+  {
+    "label": "Lasagna",
+    "small": {
+      "calories": 420,
+      "protein": 16.5,
+      "carbs": 43.5,
+      "fats": 18.0
+    },
+    "medium": {
+      "calories": 560,
+      "protein": 22.0,
+      "carbs": 58.0,
+      "fats": 24.0
+    },
+    "large": {
+      "calories": 755,
+      "protein": 29.7,
+      "carbs": 78.3,
+      "fats": 32.4
+    }
+  },
+  {
+    "label": "Lobster Bisque",
+    "small": {
+      "calories": 140,
+      "protein": 7.5,
+      "carbs": 12.0,
+      "fats": 6.8
+    },
+    "medium": {
+      "calories": 190,
+      "protein": 10.0,
+      "carbs": 16.0,
+      "fats": 9.0
+    },
+    "large": {
+      "calories": 255,
+      "protein": 13.5,
+      "carbs": 21.6,
+      "fats": 12.2
+    }
+  },
+  {
+    "label": "Lobster Roll Sandwich",
+    "small": {
+      "calories": 350,
+      "protein": 18.0,
+      "carbs": 22.5,
+      "fats": 20.2
+    },
+    "medium": {
+      "calories": 470,
+      "protein": 24.0,
+      "carbs": 30.0,
+      "fats": 27.0
+    },
+    "large": {
+      "calories": 635,
+      "protein": 32.4,
+      "carbs": 40.5,
+      "fats": 36.5
+    }
+  },
+  {
+    "label": "Macaroni And Cheese",
+    "small": {
+      "calories": 420,
+      "protein": 16.5,
+      "carbs": 43.5,
+      "fats": 18.0
+    },
+    "medium": {
+      "calories": 560,
+      "protein": 22.0,
+      "carbs": 58.0,
+      "fats": 24.0
+    },
+    "large": {
+      "calories": 755,
+      "protein": 29.7,
+      "carbs": 78.3,
+      "fats": 32.4
+    }
+  },
+  {
+    "label": "Macarons",
+    "small": {
+      "calories": 315,
+      "protein": 4.5,
+      "carbs": 39.0,
+      "fats": 15.8
+    },
+    "medium": {
+      "calories": 420,
+      "protein": 6.0,
+      "carbs": 52.0,
+      "fats": 21.0
+    },
+    "large": {
+      "calories": 565,
+      "protein": 8.1,
+      "carbs": 70.2,
+      "fats": 28.4
+    }
+  },
+  {
+    "label": "Miso Soup",
+    "small": {
+      "calories": 140,
+      "protein": 7.5,
+      "carbs": 12.0,
+      "fats": 6.8
+    },
+    "medium": {
+      "calories": 190,
+      "protein": 10.0,
+      "carbs": 16.0,
+      "fats": 9.0
+    },
+    "large": {
+      "calories": 255,
+      "protein": 13.5,
+      "carbs": 21.6,
+      "fats": 12.2
+    }
+  },
+  {
+    "label": "Mussels",
+    "small": {
+      "calories": 190,
+      "protein": 5.2,
+      "carbs": 18.0,
+      "fats": 9.0
+    },
+    "medium": {
+      "calories": 250,
+      "protein": 7.0,
+      "carbs": 24.0,
+      "fats": 12.0
+    },
+    "large": {
+      "calories": 340,
+      "protein": 9.5,
+      "carbs": 32.4,
+      "fats": 16.2
+    }
+  },
+  {
+    "label": "Nachos",
+    "small": {
+      "calories": 405,
+      "protein": 19.5,
+      "carbs": 31.5,
+      "fats": 21.8
+    },
+    "medium": {
+      "calories": 540,
+      "protein": 26.0,
+      "carbs": 42.0,
+      "fats": 29.0
+    },
+    "large": {
+      "calories": 730,
+      "protein": 35.1,
+      "carbs": 56.7,
+      "fats": 39.2
+    }
+  },
+  {
+    "label": "Omelette",
+    "small": {
+      "calories": 360,
+      "protein": 14.2,
+      "carbs": 28.5,
+      "fats": 19.5
+    },
+    "medium": {
+      "calories": 480,
+      "protein": 19.0,
+      "carbs": 38.0,
+      "fats": 26.0
+    },
+    "large": {
+      "calories": 650,
+      "protein": 25.7,
+      "carbs": 51.3,
+      "fats": 35.1
+    }
+  },
+  {
+    "label": "Onion Rings",
+    "small": {
+      "calories": 285,
+      "protein": 6.0,
+      "carbs": 27.0,
+      "fats": 16.5
+    },
+    "medium": {
+      "calories": 380,
+      "protein": 8.0,
+      "carbs": 36.0,
+      "fats": 22.0
+    },
+    "large": {
+      "calories": 515,
+      "protein": 10.8,
+      "carbs": 48.6,
+      "fats": 29.7
+    }
+  },
+  {
+    "label": "Oysters",
+    "small": {
+      "calories": 190,
+      "protein": 5.2,
+      "carbs": 18.0,
+      "fats": 9.0
+    },
+    "medium": {
+      "calories": 250,
+      "protein": 7.0,
+      "carbs": 24.0,
+      "fats": 12.0
+    },
+    "large": {
+      "calories": 340,
+      "protein": 9.5,
+      "carbs": 32.4,
+      "fats": 16.2
+    }
+  },
+  {
+    "label": "Pad Thai",
+    "small": {
+      "calories": 390,
+      "protein": 14.2,
+      "carbs": 43.5,
+      "fats": 16.5
+    },
+    "medium": {
+      "calories": 520,
+      "protein": 19.0,
+      "carbs": 58.0,
+      "fats": 22.0
+    },
+    "large": {
+      "calories": 700,
+      "protein": 25.7,
+      "carbs": 78.3,
+      "fats": 29.7
+    }
+  },
+  {
+    "label": "Paella",
+    "small": {
+      "calories": 390,
+      "protein": 14.2,
+      "carbs": 43.5,
+      "fats": 16.5
+    },
+    "medium": {
+      "calories": 520,
+      "protein": 19.0,
+      "carbs": 58.0,
+      "fats": 22.0
+    },
+    "large": {
+      "calories": 700,
+      "protein": 25.7,
+      "carbs": 78.3,
+      "fats": 29.7
+    }
+  },
+  {
+    "label": "Pancakes",
+    "small": {
+      "calories": 320,
+      "protein": 6.8,
+      "carbs": 42.8,
+      "fats": 13.5
+    },
+    "medium": {
+      "calories": 430,
+      "protein": 9.0,
+      "carbs": 57.0,
+      "fats": 18.0
+    },
+    "large": {
+      "calories": 580,
+      "protein": 12.2,
+      "carbs": 77.0,
+      "fats": 24.3
+    }
+  },
+  {
+    "label": "Panna Cotta",
+    "small": {
+      "calories": 315,
+      "protein": 4.5,
+      "carbs": 39.0,
+      "fats": 15.8
+    },
+    "medium": {
+      "calories": 420,
+      "protein": 6.0,
+      "carbs": 52.0,
+      "fats": 21.0
+    },
+    "large": {
+      "calories": 565,
+      "protein": 8.1,
+      "carbs": 70.2,
+      "fats": 28.4
+    }
+  },
+  {
+    "label": "Peking Duck",
+    "small": {
+      "calories": 250,
+      "protein": 9.0,
+      "carbs": 24.0,
+      "fats": 12.0
+    },
+    "medium": {
+      "calories": 330,
+      "protein": 12.0,
+      "carbs": 32.0,
+      "fats": 16.0
+    },
+    "large": {
+      "calories": 445,
+      "protein": 16.2,
+      "carbs": 43.2,
+      "fats": 21.6
+    }
+  },
+  {
+    "label": "Pho",
+    "small": {
+      "calories": 315,
+      "protein": 18.0,
+      "carbs": 31.5,
+      "fats": 10.5
+    },
+    "medium": {
+      "calories": 420,
+      "protein": 24.0,
+      "carbs": 42.0,
+      "fats": 14.0
+    },
+    "large": {
+      "calories": 565,
+      "protein": 32.4,
+      "carbs": 56.7,
+      "fats": 18.9
+    }
+  },
+  {
+    "label": "Pizza",
+    "small": {
+      "calories": 400,
+      "protein": 17.2,
+      "carbs": 39.0,
+      "fats": 18.0
+    },
+    "medium": {
+      "calories": 530,
+      "protein": 23.0,
+      "carbs": 52.0,
+      "fats": 24.0
+    },
+    "large": {
+      "calories": 715,
+      "protein": 31.1,
+      "carbs": 70.2,
+      "fats": 32.4
+    }
+  },
+  {
+    "label": "Pork Chop",
+    "small": {
+      "calories": 315,
+      "protein": 25.5,
+      "carbs": 7.5,
+      "fats": 20.2
+    },
+    "medium": {
+      "calories": 420,
+      "protein": 34.0,
+      "carbs": 10.0,
+      "fats": 27.0
+    },
+    "large": {
+      "calories": 565,
+      "protein": 45.9,
+      "carbs": 13.5,
+      "fats": 36.5
+    }
+  },
+  {
+    "label": "Poutine",
+    "small": {
+      "calories": 285,
+      "protein": 6.0,
+      "carbs": 27.0,
+      "fats": 16.5
+    },
+    "medium": {
+      "calories": 380,
+      "protein": 8.0,
+      "carbs": 36.0,
+      "fats": 22.0
+    },
+    "large": {
+      "calories": 515,
+      "protein": 10.8,
+      "carbs": 48.6,
+      "fats": 29.7
+    }
+  },
+  {
+    "label": "Prime Rib",
+    "small": {
+      "calories": 315,
+      "protein": 25.5,
+      "carbs": 7.5,
+      "fats": 20.2
+    },
+    "medium": {
+      "calories": 420,
+      "protein": 34.0,
+      "carbs": 10.0,
+      "fats": 27.0
+    },
+    "large": {
+      "calories": 565,
+      "protein": 45.9,
+      "carbs": 13.5,
+      "fats": 36.5
+    }
+  },
+  {
+    "label": "Pulled Pork Sandwich",
+    "small": {
+      "calories": 405,
+      "protein": 19.5,
+      "carbs": 31.5,
+      "fats": 21.8
+    },
+    "medium": {
+      "calories": 540,
+      "protein": 26.0,
+      "carbs": 42.0,
+      "fats": 29.0
+    },
+    "large": {
+      "calories": 730,
+      "protein": 35.1,
+      "carbs": 56.7,
+      "fats": 39.2
+    }
+  },
+  {
+    "label": "Ramen",
+    "small": {
+      "calories": 410,
+      "protein": 16.5,
+      "carbs": 43.5,
+      "fats": 18.0
+    },
+    "medium": {
+      "calories": 550,
+      "protein": 22.0,
+      "carbs": 58.0,
+      "fats": 24.0
+    },
+    "large": {
+      "calories": 740,
+      "protein": 29.7,
+      "carbs": 78.3,
+      "fats": 32.4
+    }
+  },
+  {
+    "label": "Ravioli",
+    "small": {
+      "calories": 420,
+      "protein": 16.5,
+      "carbs": 43.5,
+      "fats": 18.0
+    },
+    "medium": {
+      "calories": 560,
+      "protein": 22.0,
+      "carbs": 58.0,
+      "fats": 24.0
+    },
+    "large": {
+      "calories": 755,
+      "protein": 29.7,
+      "carbs": 78.3,
+      "fats": 32.4
+    }
+  },
+  {
+    "label": "Red Velvet Cake",
+    "small": {
+      "calories": 315,
+      "protein": 4.5,
+      "carbs": 39.0,
+      "fats": 15.8
+    },
+    "medium": {
+      "calories": 420,
+      "protein": 6.0,
+      "carbs": 52.0,
+      "fats": 21.0
+    },
+    "large": {
+      "calories": 565,
+      "protein": 8.1,
+      "carbs": 70.2,
+      "fats": 28.4
+    }
+  },
+  {
+    "label": "Risotto",
+    "small": {
+      "calories": 420,
+      "protein": 16.5,
+      "carbs": 43.5,
+      "fats": 18.0
+    },
+    "medium": {
+      "calories": 560,
+      "protein": 22.0,
+      "carbs": 58.0,
+      "fats": 24.0
+    },
+    "large": {
+      "calories": 755,
+      "protein": 29.7,
+      "carbs": 78.3,
+      "fats": 32.4
+    }
+  },
+  {
+    "label": "Samosa",
+    "small": {
+      "calories": 210,
+      "protein": 4.5,
+      "carbs": 21.0,
+      "fats": 11.2
+    },
+    "medium": {
+      "calories": 280,
+      "protein": 6.0,
+      "carbs": 28.0,
+      "fats": 15.0
+    },
+    "large": {
+      "calories": 380,
+      "protein": 8.1,
+      "carbs": 37.8,
+      "fats": 20.2
+    }
+  },
+  {
+    "label": "Sashimi",
+    "small": {
+      "calories": 160,
+      "protein": 19.5,
+      "carbs": 3.0,
+      "fats": 6.8
+    },
+    "medium": {
+      "calories": 210,
+      "protein": 26.0,
+      "carbs": 4.0,
+      "fats": 9.0
+    },
+    "large": {
+      "calories": 285,
+      "protein": 35.1,
+      "carbs": 5.4,
+      "fats": 12.2
+    }
+  },
+  {
+    "label": "Scallops",
+    "small": {
+      "calories": 160,
+      "protein": 19.5,
+      "carbs": 3.0,
+      "fats": 6.8
+    },
+    "medium": {
+      "calories": 210,
+      "protein": 26.0,
+      "carbs": 4.0,
+      "fats": 9.0
+    },
+    "large": {
+      "calories": 285,
+      "protein": 35.1,
+      "carbs": 5.4,
+      "fats": 12.2
+    }
+  },
+  {
+    "label": "Seaweed Salad",
+    "small": {
+      "calories": 90,
+      "protein": 2.2,
+      "carbs": 10.5,
+      "fats": 3.8
+    },
+    "medium": {
+      "calories": 120,
+      "protein": 3.0,
+      "carbs": 14.0,
+      "fats": 5.0
+    },
+    "large": {
+      "calories": 160,
+      "protein": 4.1,
+      "carbs": 18.9,
+      "fats": 6.8
+    }
+  },
+  {
+    "label": "Shrimp And Grits",
+    "small": {
+      "calories": 290,
+      "protein": 21.0,
+      "carbs": 16.5,
+      "fats": 15.0
+    },
+    "medium": {
+      "calories": 390,
+      "protein": 28.0,
+      "carbs": 22.0,
+      "fats": 20.0
+    },
+    "large": {
+      "calories": 525,
+      "protein": 37.8,
+      "carbs": 29.7,
+      "fats": 27.0
+    }
+  },
+  {
+    "label": "Spaghetti Bolognese",
+    "small": {
+      "calories": 420,
+      "protein": 16.5,
+      "carbs": 43.5,
+      "fats": 18.0
+    },
+    "medium": {
+      "calories": 560,
+      "protein": 22.0,
+      "carbs": 58.0,
+      "fats": 24.0
+    },
+    "large": {
+      "calories": 755,
+      "protein": 29.7,
+      "carbs": 78.3,
+      "fats": 32.4
+    }
+  },
+  {
+    "label": "Spaghetti Carbonara",
+    "small": {
+      "calories": 420,
+      "protein": 16.5,
+      "carbs": 43.5,
+      "fats": 18.0
+    },
+    "medium": {
+      "calories": 560,
+      "protein": 22.0,
+      "carbs": 58.0,
+      "fats": 24.0
+    },
+    "large": {
+      "calories": 755,
+      "protein": 29.7,
+      "carbs": 78.3,
+      "fats": 32.4
+    }
+  },
+  {
+    "label": "Spring Rolls",
+    "small": {
+      "calories": 285,
+      "protein": 6.0,
+      "carbs": 27.0,
+      "fats": 16.5
+    },
+    "medium": {
+      "calories": 380,
+      "protein": 8.0,
+      "carbs": 36.0,
+      "fats": 22.0
+    },
+    "large": {
+      "calories": 515,
+      "protein": 10.8,
+      "carbs": 48.6,
+      "fats": 29.7
+    }
+  },
+  {
+    "label": "Steak",
+    "small": {
+      "calories": 315,
+      "protein": 25.5,
+      "carbs": 7.5,
+      "fats": 20.2
+    },
+    "medium": {
+      "calories": 420,
+      "protein": 34.0,
+      "carbs": 10.0,
+      "fats": 27.0
+    },
+    "large": {
+      "calories": 565,
+      "protein": 45.9,
+      "carbs": 13.5,
+      "fats": 36.5
+    }
+  },
+  {
+    "label": "Strawberry Shortcake",
+    "small": {
+      "calories": 315,
+      "protein": 4.5,
+      "carbs": 39.0,
+      "fats": 15.8
+    },
+    "medium": {
+      "calories": 420,
+      "protein": 6.0,
+      "carbs": 52.0,
+      "fats": 21.0
+    },
+    "large": {
+      "calories": 565,
+      "protein": 8.1,
+      "carbs": 70.2,
+      "fats": 28.4
+    }
+  },
+  {
+    "label": "Sushi",
+    "small": {
+      "calories": 240,
+      "protein": 10.5,
+      "carbs": 36.0,
+      "fats": 5.2
+    },
+    "medium": {
+      "calories": 320,
+      "protein": 14.0,
+      "carbs": 48.0,
+      "fats": 7.0
+    },
+    "large": {
+      "calories": 430,
+      "protein": 18.9,
+      "carbs": 64.8,
+      "fats": 9.5
+    }
+  },
+  {
+    "label": "Tacos",
+    "small": {
+      "calories": 405,
+      "protein": 19.5,
+      "carbs": 31.5,
+      "fats": 21.8
+    },
+    "medium": {
+      "calories": 540,
+      "protein": 26.0,
+      "carbs": 42.0,
+      "fats": 29.0
+    },
+    "large": {
+      "calories": 730,
+      "protein": 35.1,
+      "carbs": 56.7,
+      "fats": 39.2
+    }
+  },
+  {
+    "label": "Takoyaki",
+    "small": {
+      "calories": 405,
+      "protein": 19.5,
+      "carbs": 31.5,
+      "fats": 21.8
+    },
+    "medium": {
+      "calories": 540,
+      "protein": 26.0,
+      "carbs": 42.0,
+      "fats": 29.0
+    },
+    "large": {
+      "calories": 730,
+      "protein": 35.1,
+      "carbs": 56.7,
+      "fats": 39.2
+    }
+  },
+  {
+    "label": "Tiramisu",
+    "small": {
+      "calories": 315,
+      "protein": 4.5,
+      "carbs": 39.0,
+      "fats": 15.8
+    },
+    "medium": {
+      "calories": 420,
+      "protein": 6.0,
+      "carbs": 52.0,
+      "fats": 21.0
+    },
+    "large": {
+      "calories": 565,
+      "protein": 8.1,
+      "carbs": 70.2,
+      "fats": 28.4
+    }
+  },
+  {
+    "label": "Tuna Tartare",
+    "small": {
+      "calories": 160,
+      "protein": 19.5,
+      "carbs": 3.0,
+      "fats": 6.8
+    },
+    "medium": {
+      "calories": 210,
+      "protein": 26.0,
+      "carbs": 4.0,
+      "fats": 9.0
+    },
+    "large": {
+      "calories": 285,
+      "protein": 35.1,
+      "carbs": 5.4,
+      "fats": 12.2
+    }
+  },
+  {
+    "label": "Waffles",
+    "small": {
+      "calories": 310,
+      "protein": 6.0,
+      "carbs": 39.0,
+      "fats": 12.8
+    },
+    "medium": {
+      "calories": 410,
+      "protein": 8.0,
+      "carbs": 52.0,
+      "fats": 17.0
+    },
+    "large": {
+      "calories": 555,
+      "protein": 10.8,
+      "carbs": 70.2,
+      "fats": 23.0
+    }
+  }
+]
