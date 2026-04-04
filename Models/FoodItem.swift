@@ -4,8 +4,6 @@ struct FoodItem: Identifiable, Hashable {
     let id: UUID
     var name: String
     var calories: Int
-
-
     var protein: Double
     var carbs: Double
     var fats: Double

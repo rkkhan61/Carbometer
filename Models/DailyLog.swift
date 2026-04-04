@@ -9,7 +9,6 @@ struct DailyLog: Identifiable {
         items.reduce(0) { $0 + $1.calories }
     }
 
-    // macro totals
     var totalProtein: Double {
         items.reduce(0) { $0 + $1.protein }
     }

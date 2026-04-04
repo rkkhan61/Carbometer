@@ -22,7 +22,6 @@ final class LogViewModel: ObservableObject {
             carbs: carbs,
             fats: fats
         )
-
         appState.log.items.insert(item, at: 0)
     }
 

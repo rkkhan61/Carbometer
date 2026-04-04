@@ -3,11 +3,23 @@ import PhotosUI
 import UIKit
 
 struct LogView: View {
+    private enum ManualField: Hashable {
+        case name
+        case calories
+        case protein
+        case carbs
+        case fats
+    }
+
     @EnvironmentObject private var appState: AppState
     @StateObject private var vm: LogViewModel
+    @FocusState private var focusedManualField: ManualField?
 
     @State private var foodName: String = ""
     @State private var caloriesText: String = ""
+    @State private var proteinText: String = ""
+    @State private var carbsText: String = ""
+    @State private var fatsText: String = ""
 
     // Photo library picker
     @State private var selectedPhotoItem: PhotosPickerItem? = nil
@@ -60,6 +72,18 @@ struct LogView: View {
                 .padding()
             }
             .navigationTitle("Log")
+            .scrollDismissesKeyboard(.interactively)
+            .onTapGesture {
+                hideKeyboard()
+            }
+            .toolbar {
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button("Done") {
+                        hideKeyboard()
+                    }
+                }
+            }
             .onAppear {
                 vm.appState = appState
             }
@@ -213,9 +237,33 @@ struct LogView: View {
         VStack(alignment: .leading, spacing: 10) {
             TextField("Food name", text: $foodName)
                 .textInputAutocapitalization(.words)
+                .submitLabel(.next)
+                .focused($focusedManualField, equals: .name)
+                .onSubmit {
+                    focusedManualField = .calories
+                }
 
             TextField("Calories", text: $caloriesText)
                 .keyboardType(.numberPad)
+                .focused($focusedManualField, equals: .calories)
+
+            HStack(spacing: 10) {
+                TextField("Protein 💪", text: $proteinText)
+                    .keyboardType(.decimalPad)
+                    .focused($focusedManualField, equals: .protein)
+
+                TextField("Carbs 🍞", text: $carbsText)
+                    .keyboardType(.decimalPad)
+                    .focused($focusedManualField, equals: .carbs)
+
+                TextField("Fats 🥑", text: $fatsText)
+                    .keyboardType(.decimalPad)
+                    .focused($focusedManualField, equals: .fats)
+            }
+
+            Text("Macros are optional — leave blank to save as 0g.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
 
             Button {
                 addTapped()
@@ -680,19 +728,27 @@ struct LogView: View {
             } else {
                 VStack(spacing: 10) {
                     ForEach(appState.log.items) { item in
-                        HStack {
-                            Text(item.name)
-                                .font(.system(size: 16, weight: .semibold))
+                        VStack(alignment: .leading, spacing: 6) {
+                            HStack {
+                                Text(item.name)
+                                    .font(.system(size: 16, weight: .semibold))
 
-                            Spacer()
+                                Spacer()
 
-                            Text("\(item.calories) kcal")
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 6)
-                                .background(Color.blue.opacity(0.10))
-                                .clipShape(Capsule())
+                                Text("\(item.calories) kcal")
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                                    .padding(.horizontal, 10)
+                                    .padding(.vertical, 6)
+                                    .background(Color.blue.opacity(0.10))
+                                    .clipShape(Capsule())
+                            }
+
+                            if item.protein > 0 || item.carbs > 0 || item.fats > 0 {
+                                Text("💪 \(macroString(item.protein))g   🍞 \(macroString(item.carbs))g   🥑 \(macroString(item.fats))g")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
                         }
                         .padding(.vertical, 2)
                         .contentShape(Rectangle())
@@ -746,10 +802,26 @@ struct LogView: View {
 
     private func addTapped() {
         guard let calories = Int(caloriesText) else { return }
-        vm.addFood(name: foodName, calories: calories)
+
+        let protein = Double(proteinText) ?? 0
+        let carbs = Double(carbsText) ?? 0
+        let fats = Double(fatsText) ?? 0
+
+        vm.addFood(
+            name: foodName.trimmingCharacters(in: .whitespacesAndNewlines),
+            calories: calories,
+            protein: protein,
+            carbs: carbs,
+            fats: fats
+        )
+
         successHaptic()
         foodName = ""
         caloriesText = ""
+        proteinText = ""
+        carbsText = ""
+        fatsText = ""
+        hideKeyboard()
     }
 
     private func deleteItem(_ item: FoodItem) {
@@ -761,6 +833,17 @@ struct LogView: View {
     private func successHaptic() {
         let generator = UINotificationFeedbackGenerator()
         generator.notificationOccurred(.success)
+    }
+
+    private func hideKeyboard() {
+        focusedManualField = nil
+    }
+
+    private func macroString(_ value: Double) -> String {
+        if value.rounded(.towardZero) == value {
+            return String(Int(value))
+        }
+        return String(format: "%.1f", value)
     }
 
     private func resetMLState() {
