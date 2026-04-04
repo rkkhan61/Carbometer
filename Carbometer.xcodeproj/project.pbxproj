@@ -10,6 +10,7 @@
 		760F98762F3C900700DE2314 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 760F98752F3C900700DE2314 /* DashboardView.swift */; };
 		760F98782F3C901700DE2314 /* LogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 760F98772F3C901700DE2314 /* LogView.swift */; };
 		760F987A2F3C902C00DE2314 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 760F98792F3C902C00DE2314 /* SettingsView.swift */; };
+		7658BEC62F81C7C9008AE401 /* Food101Service.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7658BEC52F81C7C9008AE401 /* Food101Service.swift */; };
 		766874F72F49084700ACF6FA /* LogViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 766874F62F49084700ACF6FA /* LogViewModel.swift */; };
 		766874F92F49115700ACF6FA /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 766874F82F49115700ACF6FA /* AppState.swift */; };
 		766E91CB2F75F03200F7E3BA /* MLService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 766E91CA2F75F03200F7E3BA /* MLService.swift */; };
@@ -49,6 +50,7 @@
 		760F98752F3C900700DE2314 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
 		760F98772F3C901700DE2314 /* LogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogView.swift; sourceTree = "<group>"; };
 		760F98792F3C902C00DE2314 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		7658BEC52F81C7C9008AE401 /* Food101Service.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Food101Service.swift; sourceTree = "<group>"; };
 		766874F62F49084700ACF6FA /* LogViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogViewModel.swift; sourceTree = "<group>"; };
 		766874F82F49115700ACF6FA /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
 		766E91CA2F75F03200F7E3BA /* MLService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MLService.swift; sourceTree = "<group>"; };
@@ -176,6 +178,7 @@
 		76FE86162F296BB000B1463C /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				7658BEC52F81C7C9008AE401 /* Food101Service.swift */,
 				76F63F702F5840C8008FFAB5 /* ImagePicker.swift */,
 				76F63F722F584417008FFAB5 /* BarcodeScannerView.swift */,
 				76FA89C22F58EB56001E615F /* OpenFoodFactsServices.swift */,
@@ -335,6 +338,7 @@
 				76FA89C12F58EB35001E615F /* OpenFoodFactsModels.swift in Sources */,
 				76FA89C72F590D2F001E615F /* WelcomeView.swift in Sources */,
 				766874F92F49115700ACF6FA /* AppState.swift in Sources */,
+				7658BEC62F81C7C9008AE401 /* Food101Service.swift in Sources */,
 				760F98762F3C900700DE2314 /* DashboardView.swift in Sources */,
 				766E91D62F81973D00F7E3BA /* ResNet50Food101.mlmodel in Sources */,
 				766E91D72F81973D00F7E3BA /* MobileNetV2Food101.mlmodel in Sources */,

@@ -21,6 +21,11 @@ struct LogView: View {
     @State private var carbsText: String = ""
     @State private var fatsText: String = ""
 
+    // Food-101 autocomplete
+    @State private var suggestions: [Food101Entry] = []
+    @State private var selectedFood101: Food101Entry? = nil
+    @State private var selectedPortion: PortionSize = .medium
+
     // Photo library picker
     @State private var selectedPhotoItem: PhotosPickerItem? = nil
     @State private var isLoadingPhoto: Bool = false
@@ -235,13 +240,85 @@ struct LogView: View {
 
     private var manualEntryContent: some View {
         VStack(alignment: .leading, spacing: 10) {
-            TextField("Food name", text: $foodName)
-                .textInputAutocapitalization(.words)
-                .submitLabel(.next)
-                .focused($focusedManualField, equals: .name)
-                .onSubmit {
-                    focusedManualField = .calories
+
+            // Food name field + autocomplete suggestions
+            VStack(alignment: .leading, spacing: 0) {
+                TextField("Food name", text: $foodName)
+                    .textInputAutocapitalization(.words)
+                    .submitLabel(.next)
+                    .focused($focusedManualField, equals: .name)
+                    .onSubmit {
+                        focusedManualField = .calories
+                    }
+                    .onChange(of: foodName) { _, newValue in
+                        let trimmed = newValue.trimmingCharacters(in: .whitespacesAndNewlines)
+                        // Clear selection if the user has edited away from the chosen label
+                        if let sel = selectedFood101, sel.label != trimmed {
+                            selectedFood101 = nil
+                        }
+                        suggestions = selectedFood101 == nil
+                            ? Food101Service.shared.search(query: trimmed)
+                            : []
+                    }
+
+                if !suggestions.isEmpty {
+                    VStack(alignment: .leading, spacing: 0) {
+                        ForEach(Array(suggestions.enumerated()), id: \.element.id) { index, entry in
+                            Button {
+                                applySuggestion(entry)
+                            } label: {
+                                Text(entry.label)
+                                    .font(.subheadline)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .padding(.horizontal, 12)
+                                    .padding(.vertical, 9)
+                                    .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .foregroundStyle(.primary)
+
+                            if index < suggestions.count - 1 {
+                                Divider().padding(.leading, 12)
+                            }
+                        }
+                    }
+                    .background(.regularMaterial)
+                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                    .shadow(color: .black.opacity(0.08), radius: 6, y: 3)
+                    .padding(.top, 4)
                 }
+            }
+
+            // Portion selector — only shown when a Food-101 item is selected
+            if let food = selectedFood101 {
+                VStack(alignment: .leading, spacing: 5) {
+                    HStack {
+                        Text("Portion — \(food.label)")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        Spacer()
+                        Button {
+                            selectedFood101 = nil
+                            suggestions = []
+                        } label: {
+                            Text("Clear")
+                                .font(.caption)
+                                .foregroundStyle(.blue)
+                        }
+                        .buttonStyle(.plain)
+                    }
+
+                    Picker("Portion", selection: $selectedPortion) {
+                        ForEach(PortionSize.allCases) { portion in
+                            Text(portion.rawValue).tag(portion)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    .onChange(of: selectedPortion) { _, newPortion in
+                        applyNutrition(from: food, portion: newPortion)
+                    }
+                }
+            }
 
             TextField("Calories", text: $caloriesText)
                 .keyboardType(.numberPad)
@@ -279,6 +356,23 @@ struct LogView: View {
             .buttonStyle(.borderedProminent)
             .disabled(!canAdd)
         }
+    }
+
+    private func applySuggestion(_ entry: Food101Entry) {
+        selectedFood101 = entry
+        selectedPortion = .medium
+        foodName = entry.label
+        suggestions = []
+        applyNutrition(from: entry, portion: .medium)
+        focusedManualField = nil
+    }
+
+    private func applyNutrition(from entry: Food101Entry, portion: PortionSize) {
+        let n = entry.nutrition(for: portion)
+        caloriesText = "\(n.calories)"
+        proteinText  = macroString(n.protein)
+        carbsText    = macroString(n.carbs)
+        fatsText     = macroString(n.fats)
     }
 
     private var smartLoggingContent: some View {
@@ -742,6 +836,16 @@ struct LogView: View {
                                     .padding(.vertical, 6)
                                     .background(Color.blue.opacity(0.10))
                                     .clipShape(Capsule())
+
+                                Button(role: .destructive) {
+                                    deleteItem(item)
+                                } label: {
+                                    Image(systemName: "trash")
+                                        .font(.system(size: 14, weight: .semibold))
+                                        .foregroundStyle(.red.opacity(0.75))
+                                        .padding(.leading, 6)
+                                }
+                                .buttonStyle(.plain)
                             }
 
                             if item.protein > 0 || item.carbs > 0 || item.fats > 0 {
@@ -751,19 +855,7 @@ struct LogView: View {
                             }
                         }
                         .padding(.vertical, 2)
-                        .contentShape(Rectangle())
-                        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-                            Button(role: .destructive) {
-                                deleteItem(item)
-                            } label: {
-                                Label("Delete", systemImage: "trash")
-                            }
-                        }
                     }
-
-                    Text("Tip: Swipe left on an item to delete 🗑️")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
                 }
             }
         }
@@ -821,6 +913,8 @@ struct LogView: View {
         proteinText = ""
         carbsText = ""
         fatsText = ""
+        selectedFood101 = nil
+        suggestions = []
         hideKeyboard()
     }
 
