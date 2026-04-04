@@ -118,6 +118,11 @@ struct DashboardView: View {
         VStack(spacing: 12) {
             infoCard(title: "Goal", value: "\(appState.goals.dailyCalorieGoal) kcal", systemImage: "target")
             infoCard(title: "Consumed", value: "\(appState.log.totalCalories) kcal", systemImage: "flame.fill")
+
+            // NEW: macros
+            infoCard(title: "Protein 💪", value: "\(Int(appState.log.totalProtein)) g", systemImage: "bolt.fill")
+            infoCard(title: "Carbs 🍞", value: "\(Int(appState.log.totalCarbs)) g", systemImage: "leaf.fill")
+            infoCard(title: "Fats 🥑", value: "\(Int(appState.log.totalFats)) g", systemImage: "drop.fill")
         }
     }
 
