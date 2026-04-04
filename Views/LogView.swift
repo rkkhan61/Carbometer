@@ -14,11 +14,15 @@ struct LogView: View {
     @State private var isLoadingPhoto: Bool = false
     @State private var photoErrorMessage: String? = nil
 
-    // ML state
+    // Single-model ML state
     @State private var selectedModel: MLModelType = .mobilenet
     @State private var isClassifyingImage: Bool = false
     @State private var mlResult: MLResult? = nil
     @State private var mlErrorMessage: String? = nil
+
+    // Comparison state
+    @State private var isComparingModels: Bool = false
+    @State private var comparisonResult: MLComparisonResult? = nil
 
     // Sheets
     @State private var showCamera: Bool = false
@@ -34,7 +38,6 @@ struct LogView: View {
 
     init() {
         _vm = StateObject(wrappedValue: LogViewModel(appState: AppState()))
-        // Temporary placeholder; replaced onAppear with the real environment AppState.
     }
 
     var body: some View {
@@ -231,7 +234,6 @@ struct LogView: View {
 
     private var smartLoggingContent: some View {
         VStack(alignment: .leading, spacing: 10) {
-
             Button {
                 barcodeStatusMessage = nil
                 showScanner = true
@@ -262,7 +264,7 @@ struct LogView: View {
 
             Divider().opacity(0.25)
 
-            Text("ML Model")
+            Text("Single Model Prediction")
                 .font(.subheadline)
                 .fontWeight(.semibold)
 
@@ -341,13 +343,17 @@ struct LogView: View {
                                 .fontWeight(.semibold)
 
                             resultRow(title: "Label", value: result.label)
-                            resultRow(title: "Confidence", value: "\(String(format: "%.2f", result.confidence * 100))%")
-                            resultRow(title: "Inference Time", value: "\(String(format: "%.3f", result.inferenceTime)) s")
+                            resultRow(title: "Confidence", value: percentString(result.confidence))
+                            resultRow(title: "Inference Time", value: timeString(result.inferenceTime))
                             resultRow(title: "Model", value: selectedModel.displayName)
                         }
                         .padding(12)
                         .background(Color.blue.opacity(0.08))
                         .clipShape(RoundedRectangle(cornerRadius: 14))
+                    }
+
+                    if let comparison = comparisonResult {
+                        comparisonSection(comparison)
                     }
 
                     if let error = mlErrorMessage {
@@ -359,14 +365,30 @@ struct LogView: View {
 
                 Button {
                     Task {
+                        await compareCurrentImage()
+                    }
+                } label: {
+                    HStack {
+                        if isComparingModels {
+                            ProgressView()
+                        }
+                        Label("Compare both models", systemImage: "chart.bar.xaxis")
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                }
+                .buttonStyle(.borderedProminent)
+                .disabled(isClassifyingImage || isComparingModels)
+
+                Button {
+                    Task {
                         await classifyCurrentImage()
                     }
                 } label: {
-                    Label("Run classification again", systemImage: "brain")
+                    Label("Run selected model again", systemImage: "brain")
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .buttonStyle(.bordered)
-                .disabled(isClassifyingImage)
+                .disabled(isClassifyingImage || isComparingModels)
 
                 Button(role: .destructive) {
                     appState.selectedFoodImageData = nil
@@ -383,6 +405,123 @@ struct LogView: View {
                     .font(.subheadline)
             }
         }
+    }
+
+    @ViewBuilder
+    private func comparisonSection(_ comparison: MLComparisonResult) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Model Comparison")
+                .font(.headline)
+
+            Text(comparisonSummary(comparison))
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+
+            VStack(spacing: 10) {
+                if let mobilenet = comparison.mobilenetResult {
+                    comparisonModelCard(
+                        model: .mobilenet,
+                        result: mobilenet,
+                        isFastest: comparison.fastestModel == .mobilenet,
+                        isMostConfident: comparison.mostConfidentModel == .mobilenet
+                    )
+                }
+
+                if let resnet = comparison.resnetResult {
+                    comparisonModelCard(
+                        model: .resnet,
+                        result: resnet,
+                        isFastest: comparison.fastestModel == .resnet,
+                        isMostConfident: comparison.mostConfidentModel == .resnet
+                    )
+                }
+            }
+
+            HStack(spacing: 8) {
+                comparisonBadge(
+                    title: comparison.modelsAgree ? "Same label" : "Different labels",
+                    systemImage: comparison.modelsAgree ? "checkmark.circle.fill" : "exclamationmark.triangle.fill",
+                    tint: comparison.modelsAgree ? .green : .orange
+                )
+
+                if let fastest = comparison.fastestModel {
+                    comparisonBadge(
+                        title: "Fastest: \(fastest.displayName)",
+                        systemImage: "bolt.fill",
+                        tint: .blue
+                    )
+                }
+
+                if let mostConfident = comparison.mostConfidentModel {
+                    comparisonBadge(
+                        title: "Highest confidence: \(mostConfident.displayName)",
+                        systemImage: "star.fill",
+                        tint: .purple
+                    )
+                }
+            }
+            .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(12)
+        .background(Color.orange.opacity(0.08))
+        .clipShape(RoundedRectangle(cornerRadius: 14))
+    }
+
+    private func comparisonModelCard(
+        model: MLModelType,
+        result: MLResult,
+        isFastest: Bool,
+        isMostConfident: Bool
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text(model.displayName)
+                    .font(.subheadline)
+                    .fontWeight(.bold)
+
+                Spacer()
+
+                HStack(spacing: 6) {
+                    if isFastest {
+                        miniBadge(title: "Fastest", tint: .blue)
+                    }
+                    if isMostConfident {
+                        miniBadge(title: "Highest confidence", tint: .purple)
+                    }
+                }
+            }
+
+            resultRow(title: "Label", value: result.label)
+            resultRow(title: "Confidence", value: percentString(result.confidence))
+            resultRow(title: "Inference Time", value: timeString(result.inferenceTime))
+        }
+        .padding(12)
+        .background(Color.white.opacity(0.65))
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+    }
+
+    private func comparisonBadge(title: String, systemImage: String, tint: Color) -> some View {
+        HStack(spacing: 6) {
+            Image(systemName: systemImage)
+            Text(title)
+        }
+        .font(.caption)
+        .padding(.horizontal, 10)
+        .padding(.vertical, 6)
+        .background(tint.opacity(0.14))
+        .foregroundStyle(tint)
+        .clipShape(Capsule())
+    }
+
+    private func miniBadge(title: String, tint: Color) -> some View {
+        Text(title)
+            .font(.caption2)
+            .fontWeight(.semibold)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 5)
+            .background(tint.opacity(0.12))
+            .foregroundStyle(tint)
+            .clipShape(Capsule())
     }
 
     private func resultRow(title: String, value: String) -> some View {
@@ -506,7 +645,30 @@ struct LogView: View {
     private func resetMLState() {
         mlResult = nil
         mlErrorMessage = nil
+        comparisonResult = nil
         isClassifyingImage = false
+        isComparingModels = false
+    }
+
+    private func percentString(_ value: Double) -> String {
+        "\(String(format: "%.2f", value * 100))%"
+    }
+
+    private func timeString(_ value: Double) -> String {
+        "\(String(format: "%.3f", value)) s"
+    }
+
+    private func comparisonSummary(_ comparison: MLComparisonResult) -> String {
+        let agreementText = comparison.modelsAgree
+            ? "Both models predicted the same label."
+            : "The models predicted different labels."
+
+        let fastestText = comparison.fastestModel.map { "\($0.displayName) was faster." } ?? ""
+        let confidenceText = comparison.mostConfidentModel.map { "\($0.displayName) had the highest confidence." } ?? ""
+
+        return [agreementText, fastestText, confidenceText]
+            .filter { !$0.isEmpty }
+            .joined(separator: " ")
     }
 
     @MainActor
@@ -524,11 +686,33 @@ struct LogView: View {
         defer { isClassifyingImage = false }
 
         do {
-            let result = try await MLService.shared.classify(
+            let result = try MLService.shared.classify(
                 image: image,
                 modelType: selectedModel
             )
             mlResult = result
+        } catch {
+            mlErrorMessage = error.localizedDescription
+        }
+    }
+
+    @MainActor
+    private func compareCurrentImage() async {
+        mlErrorMessage = nil
+        comparisonResult = nil
+
+        guard let data = appState.selectedFoodImageData,
+              let image = UIImage(data: data) else {
+            mlErrorMessage = "No valid image available for comparison."
+            return
+        }
+
+        isComparingModels = true
+        defer { isComparingModels = false }
+
+        do {
+            let result = try MLService.shared.compareModels(image: image)
+            comparisonResult = result
         } catch {
             mlErrorMessage = error.localizedDescription
         }
@@ -556,6 +740,7 @@ struct LogView: View {
         photoErrorMessage = nil
         mlErrorMessage = nil
         mlResult = nil
+        comparisonResult = nil
 
         guard let item else { return }
 

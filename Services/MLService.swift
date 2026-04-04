@@ -16,6 +16,32 @@ struct MLResult {
     let inferenceTime: Double
 }
 
+struct MLComparisonResult {
+    let results: [MLModelType: MLResult]
+
+    var mobilenetResult: MLResult? { results[.mobilenet] }
+    var resnetResult: MLResult? { results[.resnet] }
+
+    var fastestModel: MLModelType? {
+        results.min { $0.value.inferenceTime < $1.value.inferenceTime }?.key
+    }
+
+    var mostConfidentModel: MLModelType? {
+        results.max { $0.value.confidence < $1.value.confidence }?.key
+    }
+
+    var modelsAgree: Bool {
+        guard
+            let mobilenetLabel = mobilenetResult?.label,
+            let resnetLabel = resnetResult?.label
+        else {
+            return false
+        }
+
+        return mobilenetLabel.caseInsensitiveCompare(resnetLabel) == .orderedSame
+    }
+}
+
 final class MLService {
 
     static let shared = MLService()
@@ -65,6 +91,17 @@ final class MLService {
             confidence: parsed.confidence,
             inferenceTime: time
         )
+    }
+
+    func compareModels(image: UIImage) throws -> MLComparisonResult {
+        var comparisonResults: [MLModelType: MLResult] = [:]
+
+        for modelType in MLModelType.allCases {
+            let result = try classify(image: image, modelType: modelType)
+            comparisonResults[modelType] = result
+        }
+
+        return MLComparisonResult(results: comparisonResults)
     }
 
     private func loadModel(for modelType: MLModelType) throws -> MLModel {
