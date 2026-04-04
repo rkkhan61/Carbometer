@@ -23,6 +23,7 @@ struct LogView: View {
     // Comparison state
     @State private var isComparingModels: Bool = false
     @State private var comparisonResult: MLComparisonResult? = nil
+    @State private var isComparisonExpanded: Bool = false
 
     // Sheets
     @State private var showCamera: Bool = false
@@ -337,23 +338,7 @@ struct LogView: View {
                     }
 
                     if let result = mlResult {
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text("Prediction Result")
-                                .font(.subheadline)
-                                .fontWeight(.semibold)
-
-                            resultRow(title: "Label", value: result.label)
-                            resultRow(title: "Confidence", value: percentString(result.confidence))
-                            resultRow(title: "Inference Time", value: timeString(result.inferenceTime))
-                            resultRow(title: "Model", value: selectedModel.displayName)
-                        }
-                        .padding(12)
-                        .background(Color.blue.opacity(0.08))
-                        .clipShape(RoundedRectangle(cornerRadius: 14))
-                    }
-
-                    if let comparison = comparisonResult {
-                        comparisonSection(comparison)
+                        singlePredictionCard(result)
                     }
 
                     if let error = mlErrorMessage {
@@ -363,28 +348,23 @@ struct LogView: View {
                     }
                 }
 
-                Button {
-                    Task {
-                        await compareCurrentImage()
-                    }
-                } label: {
-                    HStack {
-                        if isComparingModels {
-                            ProgressView()
-                        }
-                        Label("Compare both models", systemImage: "chart.bar.xaxis")
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                    }
+                modelComparisonToggleButton
+
+                if isComparisonExpanded, let comparison = comparisonResult {
+                    comparisonSection(comparison)
+                        .padding(.top, 6)
+                        .transition(.asymmetric(
+                            insertion: .opacity.combined(with: .scale(scale: 0.98, anchor: .top)),
+                            removal: .opacity
+                        ))
                 }
-                .buttonStyle(.borderedProminent)
-                .disabled(isClassifyingImage || isComparingModels)
 
                 Button {
                     Task {
                         await classifyCurrentImage()
                     }
                 } label: {
-                    Label("Run selected model again", systemImage: "brain")
+                    Label("Run AI prediction again", systemImage: "brain")
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .buttonStyle(.bordered)
@@ -405,6 +385,99 @@ struct LogView: View {
                     .font(.subheadline)
             }
         }
+        .animation(.easeInOut(duration: 0.22), value: isComparisonExpanded)
+    }
+
+    private var modelComparisonToggleButton: some View {
+        Button {
+            Task {
+                await toggleComparison()
+            }
+        } label: {
+            HStack(spacing: 10) {
+                if isComparingModels {
+                    ProgressView()
+                        .controlSize(.small)
+                } else {
+                    Image(systemName: "chart.bar.xaxis")
+                        .font(.system(size: 15, weight: .semibold))
+                }
+
+                Text("Model comparison")
+                    .fontWeight(.semibold)
+
+                Spacer()
+
+                Image(systemName: "chevron.down")
+                    .font(.system(size: 13, weight: .semibold))
+                    .rotationEffect(.degrees(isComparisonExpanded ? 180 : 0))
+                    .animation(.easeInOut(duration: 0.22), value: isComparisonExpanded)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .buttonStyle(.borderedProminent)
+        .disabled(isClassifyingImage || isComparingModels)
+    }
+
+    private func singlePredictionCard(_ result: MLResult) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .top) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Prediction Result")
+                        .font(.subheadline)
+                        .fontWeight(.semibold)
+                        .foregroundStyle(.secondary)
+
+                    Text(result.label)
+                        .font(.system(size: 26, weight: .bold, design: .rounded))
+                        .foregroundStyle(.primary)
+                }
+
+                Spacer()
+
+                confidenceBadge(for: result.confidence)
+            }
+
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
+                    Text("Confidence")
+                        .font(.subheadline)
+                        .fontWeight(.semibold)
+
+                    Spacer()
+
+                    Text(percentString(result.confidence))
+                        .font(.subheadline)
+                        .fontWeight(.bold)
+                }
+
+                ProgressView(value: result.confidence)
+                    .tint(confidenceTint(for: result.confidence))
+            }
+
+            if let warning = lowConfidenceMessage(for: result.confidence) {
+                HStack(alignment: .top, spacing: 10) {
+                    Image(systemName: "exclamationmark.triangle.fill")
+                        .foregroundStyle(.orange)
+
+                    Text(warning)
+                        .font(.subheadline)
+                        .foregroundStyle(.primary)
+                }
+                .padding(10)
+                .background(Color.orange.opacity(0.12))
+                .clipShape(RoundedRectangle(cornerRadius: 12))
+            }
+
+            VStack(spacing: 8) {
+                resultRow(title: "Model:", value: selectedModel.displayName)
+                resultRow(title: "Confidence Level:", value: confidenceLabel(for: result.confidence))
+                resultRow(title: "Inference Time:", value: timeString(result.inferenceTime))
+            }
+        }
+        .padding(14)
+        .background(Color.blue.opacity(0.08))
+        .clipShape(RoundedRectangle(cornerRadius: 16))
     }
 
     @ViewBuilder
@@ -474,10 +547,16 @@ struct LogView: View {
         isMostConfident: Bool
     ) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                Text(model.displayName)
-                    .font(.subheadline)
-                    .fontWeight(.bold)
+            HStack(alignment: .top) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(model.displayName)
+                        .font(.subheadline)
+                        .fontWeight(.bold)
+
+                    Text(result.label)
+                        .font(.title3)
+                        .fontWeight(.semibold)
+                }
 
                 Spacer()
 
@@ -491,13 +570,55 @@ struct LogView: View {
                 }
             }
 
-            resultRow(title: "Label", value: result.label)
-            resultRow(title: "Confidence", value: percentString(result.confidence))
-            resultRow(title: "Inference Time", value: timeString(result.inferenceTime))
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
+                    Text("Confidence")
+                        .font(.subheadline)
+                        .fontWeight(.semibold)
+
+                    Spacer()
+
+                    Text(percentString(result.confidence))
+                        .font(.subheadline)
+                        .fontWeight(.bold)
+                }
+
+                ProgressView(value: result.confidence)
+                    .tint(confidenceTint(for: result.confidence))
+            }
+
+            VStack(spacing: 8) {
+                resultRow(title: "Confidence Level:", value: confidenceLabel(for: result.confidence))
+                resultRow(title: "Inference Time:", value: timeString(result.inferenceTime))
+            }
+
+            if let warning = lowConfidenceMessage(for: result.confidence) {
+                HStack(alignment: .top, spacing: 8) {
+                    Image(systemName: "exclamationmark.triangle.fill")
+                        .foregroundStyle(.orange)
+
+                    Text(warning)
+                        .font(.caption)
+                }
+                .padding(8)
+                .background(Color.orange.opacity(0.10))
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+            }
         }
         .padding(12)
         .background(Color.white.opacity(0.65))
         .clipShape(RoundedRectangle(cornerRadius: 12))
+    }
+
+    private func confidenceBadge(for confidence: Double) -> some View {
+        Text(confidenceLabel(for: confidence))
+            .font(.caption)
+            .fontWeight(.bold)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 6)
+            .background(confidenceTint(for: confidence).opacity(0.14))
+            .foregroundStyle(confidenceTint(for: confidence))
+            .clipShape(Capsule())
     }
 
     private func comparisonBadge(title: String, systemImage: String, tint: Color) -> some View {
@@ -648,6 +769,7 @@ struct LogView: View {
         comparisonResult = nil
         isClassifyingImage = false
         isComparingModels = false
+        isComparisonExpanded = false
     }
 
     private func percentString(_ value: Double) -> String {
@@ -656,6 +778,33 @@ struct LogView: View {
 
     private func timeString(_ value: Double) -> String {
         "\(String(format: "%.3f", value)) s"
+    }
+
+    private func confidenceLabel(for confidence: Double) -> String {
+        switch confidence {
+        case 0.85...:
+            return "🟢 High"
+        case 0.50..<0.85:
+            return "🟡 Moderate"
+        default:
+            return "🔴 Low"
+        }
+    }
+
+    private func confidenceTint(for confidence: Double) -> Color {
+        switch confidence {
+        case 0.85...:
+            return .green
+        case 0.60..<0.85:
+            return .orange
+        default:
+            return .red
+        }
+    }
+
+    private func lowConfidenceMessage(for confidence: Double) -> String? {
+        guard confidence < 0.60 else { return nil }
+        return "This prediction is uncertain. Try another photo with better lighting, framing, or a clearer view of the food."
     }
 
     private func comparisonSummary(_ comparison: MLComparisonResult) -> String {
@@ -697,9 +846,27 @@ struct LogView: View {
     }
 
     @MainActor
+    private func toggleComparison() async {
+        if isComparisonExpanded {
+            withAnimation(.easeInOut(duration: 0.22)) {
+                isComparisonExpanded = false
+            }
+            return
+        }
+
+        if comparisonResult != nil {
+            withAnimation(.easeInOut(duration: 0.22)) {
+                isComparisonExpanded = true
+            }
+            return
+        }
+
+        await compareCurrentImage()
+    }
+
+    @MainActor
     private func compareCurrentImage() async {
         mlErrorMessage = nil
-        comparisonResult = nil
 
         guard let data = appState.selectedFoodImageData,
               let image = UIImage(data: data) else {
@@ -713,6 +880,9 @@ struct LogView: View {
         do {
             let result = try MLService.shared.compareModels(image: image)
             comparisonResult = result
+            withAnimation(.easeInOut(duration: 0.22)) {
+                isComparisonExpanded = true
+            }
         } catch {
             mlErrorMessage = error.localizedDescription
         }
@@ -741,6 +911,7 @@ struct LogView: View {
         mlErrorMessage = nil
         mlResult = nil
         comparisonResult = nil
+        isComparisonExpanded = false
 
         guard let item else { return }
 
