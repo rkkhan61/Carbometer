@@ -57,7 +57,7 @@ struct ManualLogView: View {
 
     private var foodNameSection: some View {
         VStack(alignment: .leading, spacing: 6) {
-            sectionLabel("Food Name")
+            sectionLabel("Food Name 🍛")
 
             VStack(alignment: .leading, spacing: 0) {
                 styledTextField(

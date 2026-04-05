@@ -33,7 +33,7 @@ struct ContentView: View {
             NavigationStack {
                 DashboardView()
             }
-            .tabItem { Label("Dashboard", systemImage: "chart.pie.fill") }
+            .tabItem { Label("Home", systemImage: "house.fill") }
             .tag(0)
 
             // This tab never shows a screen — tapping it triggers the add sheet

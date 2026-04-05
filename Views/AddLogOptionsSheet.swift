@@ -8,7 +8,7 @@ struct AddLogOptionsSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 14) {
-                    Text("How would you like to log food?")
+                    Text("How would you like to log food? 🍽️")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -19,7 +19,7 @@ struct AddLogOptionsSheet: View {
                     } label: {
                         optionCard(
                             emoji: "✍️",
-                            title: "Manual Log",
+                            title: "Log Food",
                             subtitle: "Type food name, calories & macros",
                             tint: .blue
                         )
@@ -30,8 +30,8 @@ struct AddLogOptionsSheet: View {
                         BarcodeScanView(vm: vm)
                     } label: {
                         optionCard(
-                            emoji: "📦",
-                            title: "Scan Barcode",
+                            emoji: "🔎",
+                            title: "Barcode Scan",
                             subtitle: "Scan a product barcode to auto-fill nutrition",
                             tint: .green
                         )
