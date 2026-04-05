@@ -42,7 +42,12 @@ final class LocalLogStore {
     // Replaces the full items list for a date key and writes to disk.
     // Called automatically by AppState's autosave whenever `log` changes.
     func save(items: [FoodItem], for dateKey: String) {
-        store[dateKey] = items
+        // Don't store empty-day entries — keeps the JSON file clean
+        if items.isEmpty {
+            store.removeValue(forKey: dateKey)
+        } else {
+            store[dateKey] = items
+        }
         pruneOldLogs()
         saveToDisk()
     }

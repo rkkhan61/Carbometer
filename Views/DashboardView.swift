@@ -4,7 +4,11 @@ struct DashboardView: View {
     @EnvironmentObject private var appState: AppState
 
     var body: some View {
-        NavigationStack {
+        VStack(spacing: 0) {
+            dateStrip
+                .padding(.horizontal)
+                .padding(.vertical, 4)
+
             ScrollView {
                 VStack(spacing: 16) {
                     heroProgressCard
@@ -13,8 +17,9 @@ struct DashboardView: View {
                 }
                 .padding()
             }
-            .navigationTitle("Dashboard")
         }
+        .navigationTitle("Dashboard")
+        .navigationBarTitleDisplayMode(.inline)
     }
 
     // MARK: - Hero Card
@@ -85,7 +90,7 @@ struct DashboardView: View {
                 .frame(width: 150, height: 150)
 
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("Today")
+                    Text(selectedDateLabel)
                         .font(.system(size: 16, weight: .semibold, design: .rounded))
                         .foregroundStyle(Color.white.opacity(0.85))
 
@@ -149,7 +154,65 @@ struct DashboardView: View {
         .clipShape(RoundedRectangle(cornerRadius: 18))
     }
 
+    // MARK: - Date Strip
+
+    /// Minimal functional date strip — 7 tappable day buttons, no heavy styling.
+    /// Tapping any day sets appState.selectedDate which loads that day's log.
+    private var dateStrip: some View {
+        HStack(spacing: 0) {
+            ForEach(WeeklyLogService.last7Days(), id: \.dateString) { day in
+                Button {
+                    appState.selectedDate = Calendar.current.startOfDay(for: day.date)
+                } label: {
+                    VStack(spacing: 2) {
+                        Text(Self.weekdayFormatter.string(from: day.date))
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                        Text(Self.dayNumberFormatter.string(from: day.date))
+                            .font(.caption)
+                            .fontWeight(isSelectedDay(day.date) ? .bold : .regular)
+                            .foregroundStyle(isSelectedDay(day.date) ? .primary : .secondary)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 6)
+                    .background(isSelectedDay(day.date) ? Color.accentColor.opacity(0.15) : Color.clear)
+                    .clipShape(RoundedRectangle(cornerRadius: 6))
+                   .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+
+    private func isSelectedDay(_ date: Date) -> Bool {
+        Calendar.current.isDate(date, inSameDayAs: appState.selectedDate)
+    }
+
+    private static let weekdayFormatter: DateFormatter = {
+        let f = DateFormatter()
+        f.dateFormat = "EEE"
+        return f
+    }()
+
+    private static let dayNumberFormatter: DateFormatter = {
+        let f = DateFormatter()
+        f.dateFormat = "d"
+        return f
+    }()
+
+    private static let displayDateFormatter: DateFormatter = {
+        let f = DateFormatter()
+        f.dateFormat = "MMM d"
+        return f
+    }()
+
     // MARK: - Computed
+
+    private var selectedDateLabel: String {
+        Calendar.current.isDateInToday(appState.selectedDate)
+            ? "Today"
+            : Self.displayDateFormatter.string(from: appState.selectedDate)
+    }
 
     private var caloriesRemaining: Int {
         max(appState.goals.dailyCalorieGoal - appState.log.totalCalories, 0)

@@ -30,18 +30,22 @@ struct ContentView: View {
 
     private var mainTabs: some View {
         TabView(selection: $selectedTab) {
-            DashboardView()
-                .tabItem { Label("Dashboard", systemImage: "chart.pie.fill") }
-                .tag(0)
+            NavigationStack {
+                DashboardView()
+            }
+            .tabItem { Label("Dashboard", systemImage: "chart.pie.fill") }
+            .tag(0)
 
             // This tab never shows a screen — tapping it triggers the add sheet
             Color.clear
                 .tabItem { Label("Add", systemImage: "plus.circle.fill") }
                 .tag(1)
 
-            SettingsView()
-                .tabItem { Label("Settings", systemImage: "gearshape.fill") }
-                .tag(2)
+            NavigationStack {
+                SettingsView()
+            }
+            .tabItem { Label("Settings", systemImage: "gearshape.fill") }
+            .tag(2)
         }
         .onChange(of: selectedTab) { _, newTab in
             if newTab == 1 {

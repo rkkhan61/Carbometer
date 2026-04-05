@@ -14,6 +14,7 @@
 		76345FC62F81D11A005F453F /* BarcodeScanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76345FC52F81D11A005F453F /* BarcodeScanView.swift */; };
 		76345FC82F81D124005F453F /* ImageScanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76345FC72F81D124005F453F /* ImageScanView.swift */; };
 		76345FCA2F81E26B005F453F /* LocalLogStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76345FC92F81E26B005F453F /* LocalLogStore.swift */; };
+		76345FCC2F81E68C005F453F /* WeeklyLogService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76345FCB2F81E68C005F453F /* WeeklyLogService.swift */; };
 		7658BEC62F81C7C9008AE401 /* Food101Service.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7658BEC52F81C7C9008AE401 /* Food101Service.swift */; };
 		766874F72F49084700ACF6FA /* LogViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 766874F62F49084700ACF6FA /* LogViewModel.swift */; };
 		766874F92F49115700ACF6FA /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 766874F82F49115700ACF6FA /* AppState.swift */; };
@@ -58,6 +59,7 @@
 		76345FC52F81D11A005F453F /* BarcodeScanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarcodeScanView.swift; sourceTree = "<group>"; };
 		76345FC72F81D124005F453F /* ImageScanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageScanView.swift; sourceTree = "<group>"; };
 		76345FC92F81E26B005F453F /* LocalLogStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalLogStore.swift; sourceTree = "<group>"; };
+		76345FCB2F81E68C005F453F /* WeeklyLogService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklyLogService.swift; sourceTree = "<group>"; };
 		7658BEC52F81C7C9008AE401 /* Food101Service.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Food101Service.swift; sourceTree = "<group>"; };
 		766874F62F49084700ACF6FA /* LogViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogViewModel.swift; sourceTree = "<group>"; };
 		766874F82F49115700ACF6FA /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
@@ -195,6 +197,7 @@
 				76FA89C22F58EB56001E615F /* OpenFoodFactsServices.swift */,
 				766E91CA2F75F03200F7E3BA /* MLService.swift */,
 				76345FC92F81E26B005F453F /* LocalLogStore.swift */,
+				76345FCB2F81E68C005F453F /* WeeklyLogService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -345,6 +348,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				76F63F732F584417008FFAB5 /* BarcodeScannerView.swift in Sources */,
+				76345FCC2F81E68C005F453F /* WeeklyLogService.swift in Sources */,
 				76345FC62F81D11A005F453F /* BarcodeScanView.swift in Sources */,
 				766E91CB2F75F03200F7E3BA /* MLService.swift in Sources */,
 				760F987A2F3C902C00DE2314 /* SettingsView.swift in Sources */,

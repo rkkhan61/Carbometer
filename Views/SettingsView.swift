@@ -8,74 +8,72 @@ struct SettingsView: View {
     @FocusState private var goalFieldFocused: Bool
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(spacing: 14) {
-                    headerCard
+        ScrollView {
+            VStack(spacing: 14) {
+                headerCard
 
-                    settingsCard(title: "Daily Goal 🎯", systemImage: "target") {
-                        VStack(alignment: .leading, spacing: 10) {
-                            Text("Set your daily calorie target.")
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
+                settingsCard(title: "Daily Goal 🎯", systemImage: "target") {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("Set your daily calorie target.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
 
-                            HStack(spacing: 10) {
-                                TextField("e.g. 2000", text: $goalText)
-                                    .keyboardType(.numberPad)
-                                    .focused($goalFieldFocused)
-                                    .textFieldStyle(.roundedBorder)
+                        HStack(spacing: 10) {
+                            TextField("e.g. 2000", text: $goalText)
+                                .keyboardType(.numberPad)
+                                .focused($goalFieldFocused)
+                                .textFieldStyle(.roundedBorder)
 
-                                Text("kcal")
-                                    .foregroundStyle(.secondary)
-                            }
-
-                            Button {
-                                saveGoalTapped()
-                            } label: {
-                                HStack {
-                                    Spacer()
-                                    Text("Save ✅")
-                                        .font(.system(size: 16, weight: .bold, design: .rounded))
-                                    Spacer()
-                                }
-                                .padding(.vertical, 6)
-                            }
-                            .buttonStyle(.borderedProminent)
-                            .disabled(!canSave)
-
-                            if showSavedMessage {
-                                Text("Saved ✅")
-                                    .font(.subheadline)
-                                    .foregroundStyle(.secondary)
-                                    .transition(.opacity)
-                            }
-                        }
-                    }
-
-                    settingsCard(title: "About ℹ️", systemImage: "info.circle") {
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text("Carbometer")
-                                .font(.headline)
-
-                            Text("Local-only calorie tracking with smart logging (barcode + on-device AI).")
-                                .font(.subheadline)
+                            Text("kcal")
                                 .foregroundStyle(.secondary)
                         }
-                    }
 
-                    Spacer(minLength: 10)
+                        Button {
+                            saveGoalTapped()
+                        } label: {
+                            HStack {
+                                Spacer()
+                                Text("Save ✅")
+                                    .font(.system(size: 16, weight: .bold, design: .rounded))
+                                Spacer()
+                            }
+                            .padding(.vertical, 6)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .disabled(!canSave)
+
+                        if showSavedMessage {
+                            Text("Saved ✅")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                                .transition(.opacity)
+                        }
+                    }
                 }
-                .padding()
-            }
-            .navigationTitle("Settings")
-            .onAppear {
-                goalText = "\(appState.goals.dailyCalorieGoal)"
-            }
-            .toolbar {
-                ToolbarItemGroup(placement: .keyboard) {
-                    Spacer()
-                    Button("Done") { goalFieldFocused = false }
+
+                settingsCard(title: "About ℹ️", systemImage: "info.circle") {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Carbometer")
+                            .font(.headline)
+
+                        Text("Local-only calorie tracking with smart logging (barcode + on-device AI).")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
                 }
+
+                Spacer(minLength: 10)
+            }
+            .padding()
+        }
+        .navigationTitle("Settings")
+        .onAppear {
+            goalText = "\(appState.goals.dailyCalorieGoal)"
+        }
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("Done") { goalFieldFocused = false }
             }
         }
     }
