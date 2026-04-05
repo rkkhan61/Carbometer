@@ -1,6 +1,6 @@
 import Foundation
 
-struct FoodItem: Identifiable, Hashable {
+struct FoodItem: Identifiable, Hashable, Codable {
     let id: UUID
     var name: String
     var calories: Int
