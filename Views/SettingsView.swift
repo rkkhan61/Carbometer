@@ -2,161 +2,235 @@ import SwiftUI
 
 struct SettingsView: View {
     @EnvironmentObject private var appState: AppState
-
-    @State private var goalText: String = ""
-    @State private var showSavedMessage: Bool = false
-    @FocusState private var goalFieldFocused: Bool
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 14) {
-                headerCard
+        VStack(spacing: 0) {
+            settingsHeader
+                .padding(.horizontal, 20)
+                .padding(.top, 6)
+                .padding(.bottom, 10)
 
-                settingsCard(title: "Daily Goal 🎯", systemImage: "target") {
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text("Set your daily calorie target.")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
+            Divider().opacity(0.3)
 
-                        HStack(spacing: 10) {
-                            TextField("e.g. 2000", text: $goalText)
-                                .keyboardType(.numberPad)
-                                .focused($goalFieldFocused)
-                                .textFieldStyle(.roundedBorder)
-
-                            Text("kcal")
-                                .foregroundStyle(.secondary)
-                        }
-
-                        Button {
-                            saveGoalTapped()
-                        } label: {
-                            HStack {
-                                Spacer()
-                                Text("Save ✅")
-                                    .font(.system(size: 16, weight: .bold, design: .rounded))
-                                Spacer()
-                            }
-                            .padding(.vertical, 6)
-                        }
-                        .buttonStyle(.borderedProminent)
-                        .disabled(!canSave)
-
-                        if showSavedMessage {
-                            Text("Saved ✅")
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
-                                .transition(.opacity)
-                        }
-                    }
+            ScrollView(showsIndicators: false) {
+                VStack(spacing: 22) {
+                    heroCard
+                    goalsSection
+                    dataSection
                 }
-
-                settingsCard(title: "About ℹ️", systemImage: "info.circle") {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("Carbometer")
-                            .font(.headline)
-
-                        Text("Local-only calorie tracking with smart logging (barcode + on-device AI).")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                    }
-                }
-
-                Spacer(minLength: 10)
+                .padding(.horizontal, 16)
+                .padding(.top, 16)
+                .padding(.bottom, 36)
             }
-            .padding()
         }
-        .navigationTitle("Settings")
-        .onAppear {
-            goalText = "\(appState.goals.dailyCalorieGoal)"
-        }
-        .toolbar {
-            ToolbarItemGroup(placement: .keyboard) {
-                Spacer()
-                Button("Done") { goalFieldFocused = false }
-            }
+        .background(pageBackground)
+        .toolbar(.hidden, for: .navigationBar)
+    }
+
+    // MARK: - Background
+
+    private var pageBackground: Color {
+        colorScheme == .dark
+            ? Color(red: 0.09, green: 0.09, blue: 0.10)
+            : Color(uiColor: .systemGroupedBackground)
+    }
+
+    // MARK: - Header
+
+    private var settingsHeader: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "gearshape.fill")
+                .font(.system(size: 26, weight: .semibold))
+                .foregroundStyle(.tertiary)
+
+            Text("Settings")
+                .font(.system(size: 22, weight: .bold, design: .rounded))
+                .foregroundStyle(.primary)
+
+            Spacer()
         }
     }
 
-    private var headerCard: some View {
+    // MARK: - Hero Card
+
+    private var heroCard: some View {
         ZStack {
-            LinearGradient(
-                colors: [
-                    Color.blue.opacity(0.9),
-                    Color.blue.opacity(0.5),
-                    Color.blue.opacity(0.25)
-                ],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
+            RoundedRectangle(cornerRadius: 22)
+                .fill(
+                    LinearGradient(
+                        colors: [Color.blue.opacity(0.88), Color.blue.opacity(0.50)],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+                .shadow(color: Color.blue.opacity(0.30), radius: 14, y: 6)
+
+            HStack(spacing: 0) {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Daily Calorie Goal")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(Color.white.opacity(0.80))
+
+                    Text("\(appState.goals.dailyCalorieGoal) kcal")
+                        .font(.system(size: 34, weight: .bold, design: .rounded))
+                        .foregroundStyle(.white)
+                        .contentTransition(.numericText())
+
+                    Text("Tap Nutrition Goals to update")
+                        .font(.caption)
+                        .foregroundStyle(Color.white.opacity(0.65))
+                }
+
+                Spacer()
+
+                Image(systemName: "flame.fill")
+                    .font(.system(size: 50, weight: .ultraLight))
+                    .foregroundStyle(Color.white.opacity(0.18))
+            }
+            .padding(20)
+        }
+    }
+
+    // MARK: - Section: Goals & Tracking
+
+    private var goalsSection: some View {
+        SettingsSectionGroup(title: "Goals & Tracking") {
+            SettingsNavRow(
+                icon: "target",
+                iconColor: .orange,
+                title: "Nutrition Goals",
+                subtitle: "Daily calories & macro targets",
+                destination: GoalsSettingsView()
             )
 
-            VStack(alignment: .leading, spacing: 10) {
-                Text("Your goal 🎯")
-                    .font(.system(size: 16, weight: .semibold, design: .rounded))
-                    .foregroundStyle(Color.white.opacity(0.9))
+            Divider()
+                .padding(.leading, 16 + 36 + 14)
+                .opacity(0.38)
 
-                Text("\(appState.goals.dailyCalorieGoal) kcal")
-                    .font(.system(size: 30, weight: .bold, design: .rounded))
-                    .foregroundStyle(.white)
-                    .contentTransition(.numericText())
-
-                Text("Adjust your daily target any time.")
-                    .font(.subheadline)
-                    .foregroundStyle(Color.white.opacity(0.85))
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(16)
+            SettingsNavRow(
+                icon: "figure.stand",
+                iconColor: Color(red: 0.25, green: 0.52, blue: 0.90),
+                title: "Body Metrics",
+                subtitle: "Height, weight & BMI",
+                destination: ProfileSettingsView()
+            )
         }
-        .clipShape(RoundedRectangle(cornerRadius: 22))
-        .shadow(radius: 10, y: 6)
     }
 
-    private func settingsCard<Content: View>(
-        title: String,
-        systemImage: String,
-        @ViewBuilder content: () -> Content
-    ) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 10) {
-                Image(systemName: systemImage)
-                    .font(.system(size: 18, weight: .semibold))
-                    .foregroundStyle(.blue)
+    // MARK: - Section: Data & App
 
-                Text(title)
-                    .font(.headline)
-
-                Spacer()
-            }
-
-            content()
+    private var dataSection: some View {
+        SettingsSectionGroup(title: "Data & App") {
+            SettingsNavRow(
+                icon: "externaldrive.fill",
+                iconColor: .purple,
+                title: "Data Management",
+                subtitle: "Export, clear & manage logs",
+                destination: DataManagementView()
+            )
         }
-        .padding(14)
-        .background(.ultraThinMaterial)
-        .clipShape(RoundedRectangle(cornerRadius: 18))
     }
+}
 
-    private var canSave: Bool {
-        guard let value = Int(goalText) else { return false }
-        return value > 0 && value <= 10000
-    }
+// MARK: - Section Group
 
-    private func saveGoalTapped() {
-        guard let value = Int(goalText) else { return }
+private struct SettingsSectionGroup<Content: View>: View {
+    let title: String
+    @ViewBuilder let content: () -> Content
+    @Environment(\.colorScheme) private var cs
 
-        appState.goals.dailyCalorieGoal = value
-        showSavedMessage = true
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(title.uppercased())
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(.secondary)
+                .tracking(0.5)
+                .padding(.horizontal, 4)
 
-        let generator = UINotificationFeedbackGenerator()
-        generator.notificationOccurred(.success)
+            ZStack {
+                RoundedRectangle(cornerRadius: 20)
+                    .fill(cs == .dark ? Color(white: 0.14) : Color.white)
+                    .shadow(
+                        color: cs == .dark ? .black.opacity(0.40) : .black.opacity(0.06),
+                        radius: cs == .dark ? 10 : 12,
+                        y: cs == .dark ? 3 : 4
+                    )
 
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
-            withAnimation(.easeInOut(duration: 0.2)) {
-                showSavedMessage = false
+                VStack(spacing: 0) {
+                    content()
+                }
+                .padding(.vertical, 4)
             }
         }
     }
 }
 
+// MARK: - Navigation Row
+
+private struct SettingsNavRow<D: View>: View {
+    let icon: String
+    let iconColor: Color
+    let title: String
+    let subtitle: String?
+    let destination: D
+
+    init(
+        icon: String,
+        iconColor: Color,
+        title: String,
+        subtitle: String? = nil,
+        destination: D
+    ) {
+        self.icon = icon
+        self.iconColor = iconColor
+        self.title = title
+        self.subtitle = subtitle
+        self.destination = destination
+    }
+
+    var body: some View {
+        NavigationLink(destination: destination) {
+            HStack(spacing: 14) {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 9)
+                        .fill(iconColor.opacity(0.12))
+                        .frame(width: 36, height: 36)
+                    Image(systemName: icon)
+                        .font(.system(size: 15, weight: .medium))
+                        .foregroundStyle(iconColor)
+                }
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title)
+                        .font(.system(size: 15, weight: .medium))
+                        .foregroundStyle(.primary)
+                    if let subtitle {
+                        Text(subtitle)
+                            .font(.system(size: 12))
+                            .foregroundStyle(.secondary)
+                    }
+                }
+
+                Spacer()
+
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(Color.secondary.opacity(0.40))
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 13)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+// MARK: - Preview
+
 #Preview {
-    ContentView()
+    NavigationStack {
+        SettingsView()
+    }
+    .environmentObject(AppState())
 }
