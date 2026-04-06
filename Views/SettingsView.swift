@@ -16,8 +16,8 @@ struct SettingsView: View {
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 22) {
                     heroCard
-                    goalsSection
-                    dataSection
+                    trackingSection
+                    appSection
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 16)
@@ -94,11 +94,10 @@ struct SettingsView: View {
 
     // MARK: - Section: Goals & Tracking
 
-    private var goalsSection: some View {
+    private var trackingSection: some View {
         SettingsSectionGroup(title: "Goals & Tracking") {
             SettingsNavRow(
-                icon: "target",
-                iconColor: .orange,
+                emoji: "🎯",
                 title: "Nutrition Goals",
                 subtitle: "Daily calories & macro targets",
                 destination: GoalsSettingsView()
@@ -109,22 +108,31 @@ struct SettingsView: View {
                 .opacity(0.38)
 
             SettingsNavRow(
-                icon: "figure.stand",
-                iconColor: Color(red: 0.25, green: 0.52, blue: 0.90),
+                emoji: "⚖️",
                 title: "Body Metrics",
-                subtitle: "Height, weight & BMI",
+                subtitle: "Height, weight, age & sex",
                 destination: ProfileSettingsView()
             )
         }
     }
 
-    // MARK: - Section: Data & App
+    // MARK: - Section: App
 
-    private var dataSection: some View {
-        SettingsSectionGroup(title: "Data & App") {
+    private var appSection: some View {
+        SettingsSectionGroup(title: "App") {
             SettingsNavRow(
-                icon: "externaldrive.fill",
-                iconColor: .purple,
+                emoji: "🪞",
+                title: "Appearance",
+                subtitle: "Light, dark, or system theme",
+                destination: AppearanceSettingsView()
+            )
+
+            Divider()
+                .padding(.leading, 16 + 36 + 14)
+                .opacity(0.38)
+
+            SettingsNavRow(
+                emoji: "💾",
                 title: "Data Management",
                 subtitle: "Export, clear & manage logs",
                 destination: DataManagementView()
@@ -169,21 +177,18 @@ private struct SettingsSectionGroup<Content: View>: View {
 // MARK: - Navigation Row
 
 private struct SettingsNavRow<D: View>: View {
-    let icon: String
-    let iconColor: Color
+    let emoji: String
     let title: String
     let subtitle: String?
     let destination: D
 
     init(
-        icon: String,
-        iconColor: Color,
+        emoji: String,
         title: String,
         subtitle: String? = nil,
         destination: D
     ) {
-        self.icon = icon
-        self.iconColor = iconColor
+        self.emoji = emoji
         self.title = title
         self.subtitle = subtitle
         self.destination = destination
@@ -192,14 +197,9 @@ private struct SettingsNavRow<D: View>: View {
     var body: some View {
         NavigationLink(destination: destination) {
             HStack(spacing: 14) {
-                ZStack {
-                    RoundedRectangle(cornerRadius: 9)
-                        .fill(iconColor.opacity(0.12))
-                        .frame(width: 36, height: 36)
-                    Image(systemName: icon)
-                        .font(.system(size: 15, weight: .medium))
-                        .foregroundStyle(iconColor)
-                }
+                Text(emoji)
+                    .font(.system(size: 20))
+                    .frame(width: 36, height: 36)
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title)

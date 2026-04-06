@@ -30,7 +30,7 @@ struct SubpageHeaderView: View {
 
             Spacer()
 
-            // Mirror of back button to optically center the title
+            // Mirror of back button — keeps title optically centred
             HStack(spacing: 5) {
                 Image(systemName: "chevron.left").font(.system(size: 15))
                 Text("Settings").font(.system(size: 16))
@@ -62,9 +62,19 @@ struct GoalsSettingsView: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dismiss) private var dismiss
 
+    // Calorie goal
     @State private var goalText = ""
-    @State private var showSavedBadge = false
-    @FocusState private var goalFieldFocused: Bool
+    @State private var showCalorieSavedBadge = false
+
+    // Macro goals
+    @State private var useManualMacros = false
+    @State private var proteinText = ""
+    @State private var carbsText   = ""
+    @State private var fatText     = ""
+    @State private var showMacroSavedBadge = false
+
+    @FocusState private var focusedField: GoalsField?
+    private enum GoalsField { case calories, protein, carbs, fat }
 
     private var pageBackground: Color {
         colorScheme == .dark
@@ -84,7 +94,7 @@ struct GoalsSettingsView: View {
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 20) {
                     calorieGoalCard
-                    macroBreakdownCard
+                    macroTargetsCard
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 16)
@@ -93,11 +103,11 @@ struct GoalsSettingsView: View {
         }
         .background(pageBackground)
         .toolbar(.hidden, for: .navigationBar)
-        .onAppear { goalText = "\(appState.goals.dailyCalorieGoal)" }
+        .onAppear { loadFromStore() }
         .toolbar {
             ToolbarItemGroup(placement: .keyboard) {
                 Spacer()
-                Button("Done") { goalFieldFocused = false }
+                Button("Done") { focusedField = nil }
             }
         }
     }
@@ -110,14 +120,7 @@ struct GoalsSettingsView: View {
 
             VStack(alignment: .leading, spacing: 16) {
                 HStack(spacing: 10) {
-                    ZStack {
-                        RoundedRectangle(cornerRadius: 9)
-                            .fill(Color.orange.opacity(0.12))
-                            .frame(width: 36, height: 36)
-                        Image(systemName: "target")
-                            .font(.system(size: 16, weight: .medium))
-                            .foregroundStyle(.orange)
-                    }
+                    iconBadge("target", color: .orange)
 
                     VStack(alignment: .leading, spacing: 1) {
                         Text("Daily Calories")
@@ -129,17 +132,7 @@ struct GoalsSettingsView: View {
 
                     Spacer()
 
-                    if showSavedBadge {
-                        HStack(spacing: 4) {
-                            Image(systemName: "checkmark.circle.fill")
-                                .foregroundStyle(.green)
-                                .font(.system(size: 13))
-                            Text("Saved")
-                                .font(.system(size: 13, weight: .medium))
-                                .foregroundStyle(.green)
-                        }
-                        .transition(.scale.combined(with: .opacity))
-                    }
+                    savedBadge(show: showCalorieSavedBadge)
                 }
 
                 Divider().opacity(0.4)
@@ -147,7 +140,7 @@ struct GoalsSettingsView: View {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     TextField("2000", text: $goalText)
                         .keyboardType(.numberPad)
-                        .focused($goalFieldFocused)
+                        .focused($focusedField, equals: .calories)
                         .font(.system(size: 36, weight: .bold, design: .rounded))
                         .foregroundStyle(.primary)
                         .frame(maxWidth: 130)
@@ -160,86 +153,102 @@ struct GoalsSettingsView: View {
                     Spacer()
                 }
 
-                Button(action: saveGoal) {
-                    Text("Save Goal")
-                        .font(.system(size: 15, weight: .semibold))
-                        .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 13)
-                        .background(
-                            canSave
-                                ? Color.blue
-                                : Color.secondary.opacity(0.25)
-                        )
-                        .clipShape(RoundedRectangle(cornerRadius: 13))
-                        .animation(.easeInOut(duration: 0.18), value: canSave)
+                saveButton(label: "Save Goal", enabled: canSaveCalories) {
+                    saveCalorieGoal()
                 }
-                .disabled(!canSave)
-                .buttonStyle(.plain)
+
+                if let v = Int(goalText), (v < 500 || v > 6_000) {
+                    Text("Enter a value between 500 and 6,000 kcal.")
+                        .font(.caption2)
+                        .foregroundStyle(Color.red.opacity(0.65))
+                }
             }
             .padding(18)
         }
     }
 
-    // MARK: - Macro Breakdown Card
+    // MARK: - Macro Targets Card
 
-    private var macroBreakdownCard: some View {
+    private var macroTargetsCard: some View {
         ZStack(alignment: .topLeading) {
             SubpageCardSurface()
 
             VStack(alignment: .leading, spacing: 14) {
+                // Card header
                 HStack(spacing: 10) {
-                    ZStack {
-                        RoundedRectangle(cornerRadius: 9)
-                            .fill(Color.green.opacity(0.12))
-                            .frame(width: 36, height: 36)
-                        Image(systemName: "chart.pie.fill")
-                            .font(.system(size: 14, weight: .medium))
-                            .foregroundStyle(.green)
-                    }
+                    iconBadge("chart.pie.fill", color: .green)
 
                     VStack(alignment: .leading, spacing: 1) {
                         Text("Macro Targets")
                             .font(.system(size: 15, weight: .semibold))
-                        Text("Derived from your calorie goal")
+                        Text(useManualMacros ? "Custom goals" : "Derived from calorie goal")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
+
+                    Spacer()
+
+                    savedBadge(show: showMacroSavedBadge)
                 }
 
                 Divider().opacity(0.4)
 
-                VStack(spacing: 0) {
-                    macroRow(
-                        emoji: "🥩", name: "Protein",
-                        value: proteinGoal, unit: "g",
-                        color: Color(red: 0.88, green: 0.27, blue: 0.27)
-                    )
-                    Divider().padding(.leading, 38).opacity(0.30)
-                    macroRow(
-                        emoji: "🍞", name: "Carbs",
-                        value: carbsGoal, unit: "g",
-                        color: Color(red: 0.94, green: 0.55, blue: 0.15)
-                    )
-                    Divider().padding(.leading, 38).opacity(0.30)
-                    macroRow(
-                        emoji: "🥑", name: "Fat",
-                        value: fatsGoal, unit: "g",
-                        color: Color(red: 0.25, green: 0.52, blue: 0.90)
-                    )
+                // Mode toggle
+                Picker("Mode", selection: $useManualMacros) {
+                    Text("Auto").tag(false)
+                    Text("Manual").tag(true)
+                }
+                .pickerStyle(.segmented)
+                .onChange(of: useManualMacros) { _, manual in
+                    if !manual {
+                        // Switching to Auto — reset fields to derived values and clear stored manual goals
+                        UserSettingsStore.shared.useManualMacros = false
+                        syncManualFieldsToDerived()
+                    }
                 }
 
-                Text("Split: 30% protein · 45% carbs · 25% fat")
-                    .font(.caption2)
-                    .foregroundStyle(Color.secondary.opacity(0.65))
-                    .padding(.top, 2)
+                // Macro rows
+                VStack(spacing: 0) {
+                    macroRow(emoji: "🥩", name: "Protein", field: .protein,
+                             text: $proteinText,
+                             color: Color(red: 0.88, green: 0.27, blue: 0.27))
+                    Divider().padding(.leading, 38).opacity(0.28)
+                    macroRow(emoji: "🍞", name: "Carbs", field: .carbs,
+                             text: $carbsText,
+                             color: Color(red: 0.94, green: 0.55, blue: 0.15))
+                    Divider().padding(.leading, 38).opacity(0.28)
+                    macroRow(emoji: "🥑", name: "Fat", field: .fat,
+                             text: $fatText,
+                             color: Color(red: 0.25, green: 0.52, blue: 0.90))
+                }
+
+                // Save button — only visible in Manual mode
+                if useManualMacros {
+                    saveButton(label: "Save Macros", enabled: canSaveMacros) {
+                        saveMacroGoals()
+                    }
+                    .transition(.opacity.combined(with: .move(edge: .top)))
+                }
+
+                if !useManualMacros {
+                    Text("Split: 30% protein · 45% carbs · 25% fat")
+                        .font(.caption2)
+                        .foregroundStyle(Color.secondary.opacity(0.60))
+                }
             }
             .padding(18)
+            .animation(.easeInOut(duration: 0.2), value: useManualMacros)
         }
     }
 
     @ViewBuilder
-    private func macroRow(emoji: String, name: String, value: Int, unit: String, color: Color) -> some View {
+    private func macroRow(
+        emoji: String,
+        name: String,
+        field: GoalsField,
+        text: Binding<String>,
+        color: Color
+    ) -> some View {
         HStack(spacing: 10) {
             Text(emoji)
                 .font(.system(size: 19))
@@ -251,38 +260,143 @@ struct GoalsSettingsView: View {
 
             Spacer()
 
-            Text("\(value)\(unit)")
-                .font(.system(size: 14, weight: .semibold, design: .rounded))
-                .foregroundStyle(color)
+            if useManualMacros {
+                HStack(spacing: 4) {
+                    TextField("0", text: text)
+                        .keyboardType(.numberPad)
+                        .focused($focusedField, equals: field)
+                        .multilineTextAlignment(.trailing)
+                        .font(.system(size: 14, weight: .semibold, design: .rounded))
+                        .foregroundStyle(color)
+                        .frame(width: 52)
+
+                    Text("g")
+                        .font(.system(size: 13))
+                        .foregroundStyle(.secondary)
+                        .frame(width: 14, alignment: .leading)
+                }
+            } else {
+                Text("\(Int(text.wrappedValue) ?? 0)g")
+                    .font(.system(size: 14, weight: .semibold, design: .rounded))
+                    .foregroundStyle(color)
+            }
         }
         .padding(.vertical, 10)
     }
 
-    // MARK: - Logic
+    // MARK: - Shared Subviews
 
-    private var canSave: Bool {
-        guard let v = Int(goalText) else { return false }
-        return v > 0 && v <= 10_000
+    @ViewBuilder
+    private func iconBadge(_ systemName: String, color: Color) -> some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 9)
+                .fill(color.opacity(0.12))
+                .frame(width: 36, height: 36)
+            Image(systemName: systemName)
+                .font(.system(size: 15, weight: .medium))
+                .foregroundStyle(color)
+        }
     }
 
-    private var cal: Int { appState.goals.dailyCalorieGoal }
-    private var proteinGoal: Int { max(Int(Double(cal) * 0.30 / 4), 1) }
-    private var carbsGoal:   Int { max(Int(Double(cal) * 0.45 / 4), 1) }
-    private var fatsGoal:    Int { max(Int(Double(cal) * 0.25 / 9), 1) }
+    @ViewBuilder
+    private func savedBadge(show: Bool) -> some View {
+        if show {
+            HStack(spacing: 4) {
+                Image(systemName: "checkmark.circle.fill")
+                    .foregroundStyle(.green)
+                    .font(.system(size: 13))
+                Text("Saved")
+                    .font(.system(size: 13, weight: .medium))
+                    .foregroundStyle(.green)
+            }
+            .transition(.scale.combined(with: .opacity))
+        }
+    }
 
-    private func saveGoal() {
+    @ViewBuilder
+    private func saveButton(label: String, enabled: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(label)
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 13)
+                .background(enabled ? Color.blue : Color.secondary.opacity(0.25))
+                .clipShape(RoundedRectangle(cornerRadius: 13))
+                .animation(.easeInOut(duration: 0.18), value: enabled)
+        }
+        .disabled(!enabled)
+        .buttonStyle(.plain)
+    }
+
+    // MARK: - Logic
+
+    private var cal: Int { appState.goals.dailyCalorieGoal }
+    private var derivedProtein: Int { max(Int(Double(cal) * 0.30 / 4), 1) }
+    private var derivedCarbs:   Int { max(Int(Double(cal) * 0.45 / 4), 1) }
+    private var derivedFat:     Int { max(Int(Double(cal) * 0.25 / 9), 1) }
+
+    private var canSaveCalories: Bool {
+        guard let v = Int(goalText) else { return false }
+        return v >= 500 && v <= 6_000
+    }
+
+    private var canSaveMacros: Bool {
+        guard let p = Int(proteinText), let c = Int(carbsText), let f = Int(fatText) else { return false }
+        return p >= 0 && c >= 0 && f >= 0
+    }
+
+    private func loadFromStore() {
+        let store = UserSettingsStore.shared
+        goalText = "\(appState.goals.dailyCalorieGoal)"
+        useManualMacros = store.useManualMacros
+        if store.useManualMacros {
+            proteinText = store.proteinGoal > 0 ? "\(store.proteinGoal)" : "\(derivedProtein)"
+            carbsText   = store.carbsGoal   > 0 ? "\(store.carbsGoal)"   : "\(derivedCarbs)"
+            fatText     = store.fatGoal     > 0 ? "\(store.fatGoal)"     : "\(derivedFat)"
+        } else {
+            syncManualFieldsToDerived()
+        }
+    }
+
+    private func syncManualFieldsToDerived() {
+        proteinText = "\(derivedProtein)"
+        carbsText   = "\(derivedCarbs)"
+        fatText     = "\(derivedFat)"
+    }
+
+    private func saveCalorieGoal() {
         guard let v = Int(goalText) else { return }
         appState.goals.dailyCalorieGoal = v
 
+        // If in auto mode, refresh derived macro display
+        if !useManualMacros {
+            syncManualFieldsToDerived()
+        }
+
         withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
-            showSavedBadge = true
+            showCalorieSavedBadge = true
         }
         UINotificationFeedbackGenerator().notificationOccurred(.success)
-
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.8) {
-            withAnimation(.easeOut(duration: 0.25)) {
-                showSavedBadge = false
-            }
+            withAnimation(.easeOut(duration: 0.25)) { showCalorieSavedBadge = false }
+        }
+    }
+
+    private func saveMacroGoals() {
+        guard let p = Int(proteinText), let c = Int(carbsText), let f = Int(fatText) else { return }
+        let store = UserSettingsStore.shared
+        store.useManualMacros = true
+        store.proteinGoal = p
+        store.carbsGoal   = c
+        store.fatGoal     = f
+
+        withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
+            showMacroSavedBadge = true
+        }
+        UINotificationFeedbackGenerator().notificationOccurred(.success)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.8) {
+            withAnimation(.easeOut(duration: 0.25)) { showMacroSavedBadge = false }
         }
     }
 }

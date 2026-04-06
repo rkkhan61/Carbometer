@@ -11,6 +11,7 @@ import CoreMotion
 // in both light and dark mode.
 
 struct WellnessCarouselSection: View {
+    @EnvironmentObject private var appState: AppState
     @StateObject private var pedometer = PedometerService()
     @State private var page = 0
     // Bumped after any write to LocalWeightStore so BMI card re-reads fresh data
@@ -39,6 +40,10 @@ struct WellnessCarouselSection: View {
             // Custom pagination dots — outside the card, below the carousel
             WellnessPageDots(count: 4, current: page)
                 .frame(maxWidth: .infinity)
+        }
+        .onChange(of: appState.resetVersion) { _, _ in
+            // Re-seed cards so they reflect the cleared stores
+            dataVersion += 1
         }
     }
 }
@@ -242,6 +247,8 @@ private struct WeightCard: View {
             editKg = w
         } else if let w = store.latestEntry()?.kilograms {
             editKg = w
+        } else {
+            editKg = 70.0   // default when no history exists (fresh install or after reset)
         }
     }
 }

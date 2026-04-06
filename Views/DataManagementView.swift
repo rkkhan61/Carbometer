@@ -6,6 +6,7 @@ struct DataManagementView: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var showClearConfirm = false
+    @State private var showResetDone = false
 
     private var pageBackground: Color {
         colorScheme == .dark
@@ -35,16 +36,16 @@ struct DataManagementView: View {
         .background(pageBackground)
         .toolbar(.hidden, for: .navigationBar)
         .confirmationDialog(
-            "Clear all logged data?",
+            "Clear all data?",
             isPresented: $showClearConfirm,
             titleVisibility: .visible
         ) {
             Button("Clear All Data", role: .destructive) {
-                // Placeholder — implement when persistence layer exposes a clearAll API
+                performFullReset()
             }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("This removes all food logs. This action cannot be undone.")
+            Text("This removes all food logs, weight history, body metrics, and saved settings. This action cannot be undone.")
         }
     }
 
@@ -56,9 +57,23 @@ struct DataManagementView: View {
 
             VStack(alignment: .leading, spacing: 0) {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("Manage Your Data")
-                        .font(.system(size: 15, weight: .semibold))
-                    Text("Export or reset your food log")
+                    HStack {
+                        Text("Manage Your Data")
+                            .font(.system(size: 15, weight: .semibold))
+                        Spacer()
+                        if showResetDone {
+                            HStack(spacing: 4) {
+                                Image(systemName: "checkmark.circle.fill")
+                                    .foregroundStyle(.green)
+                                    .font(.system(size: 13))
+                                Text("Reset complete")
+                                    .font(.system(size: 13, weight: .medium))
+                                    .foregroundStyle(.green)
+                            }
+                            .transition(.scale.combined(with: .opacity))
+                        }
+                    }
+                    Text("Export or reset all local app data")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -69,14 +84,7 @@ struct DataManagementView: View {
 
                 // Export — coming soon (dimmed)
                 HStack(spacing: 14) {
-                    ZStack {
-                        RoundedRectangle(cornerRadius: 9)
-                            .fill(Color.green.opacity(0.12))
-                            .frame(width: 36, height: 36)
-                        Image(systemName: "square.and.arrow.up.fill")
-                            .font(.system(size: 14, weight: .medium))
-                            .foregroundStyle(.green)
-                    }
+                    actionIcon("square.and.arrow.up.fill", color: .green)
 
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Export Data")
@@ -101,23 +109,21 @@ struct DataManagementView: View {
                     .padding(.leading, 16 + 36 + 14)
                     .opacity(0.30)
 
-                // Clear data
+                // Clear all data
                 Button {
                     showClearConfirm = true
                 } label: {
                     HStack(spacing: 14) {
-                        ZStack {
-                            RoundedRectangle(cornerRadius: 9)
-                                .fill(Color.red.opacity(0.10))
-                                .frame(width: 36, height: 36)
-                            Image(systemName: "trash.fill")
-                                .font(.system(size: 13, weight: .medium))
-                                .foregroundStyle(.red)
-                        }
+                        actionIcon("trash.fill", color: .red)
 
-                        Text("Clear All Data")
-                            .font(.system(size: 15, weight: .medium))
-                            .foregroundStyle(.red)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Clear All Data")
+                                .font(.system(size: 15, weight: .medium))
+                                .foregroundStyle(.red)
+                            Text("Food logs, weight, metrics & settings")
+                                .font(.caption)
+                                .foregroundStyle(Color.red.opacity(0.65))
+                        }
 
                         Spacer()
                     }
@@ -163,12 +169,26 @@ struct DataManagementView: View {
                     aboutRow(label: "Account required", value: "No")
                 }
 
-                Text("All your data stays on your device. No sign-in or internet connection needed.")
+                Text("All data stays on your device. No sign-in or internet required.")
                     .font(.caption2)
                     .foregroundStyle(Color.secondary.opacity(0.65))
                     .padding(.top, 2)
             }
             .padding(18)
+        }
+    }
+
+    // MARK: - Shared Subviews
+
+    @ViewBuilder
+    private func actionIcon(_ systemName: String, color: Color) -> some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 9)
+                .fill(color.opacity(0.10))
+                .frame(width: 36, height: 36)
+            Image(systemName: systemName)
+                .font(.system(size: 14, weight: .medium))
+                .foregroundStyle(color)
         }
     }
 
@@ -184,6 +204,35 @@ struct DataManagementView: View {
                 .foregroundStyle(.primary)
         }
         .padding(.vertical, 10)
+    }
+
+    // MARK: - Full Reset
+
+    private func performFullReset() {
+        // 1. Clear all time-series data on disk
+        LocalLogStore.shared.clearAllLogs()
+        LocalWeightStore.shared.clearAll()
+        LocalWaterStore.shared.clearAll()
+
+        // 2. Reset live AppState (triggers AppState's $goals / $log sinks,
+        //    which re-save defaults — UserSettingsStore.clearAll() below overrides them)
+        appState.goals = UserGoals()
+        appState.log   = DailyLog()
+
+        // 3. Wipe all scalar settings last (so defaults written by step 2 are removed)
+        UserSettingsStore.shared.clearAll()
+
+        // 4. Signal all observing views to re-read their data from the now-empty stores
+        appState.resetVersion += 1
+
+        UINotificationFeedbackGenerator().notificationOccurred(.success)
+
+        withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
+            showResetDone = true
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
+            withAnimation(.easeOut(duration: 0.3)) { showResetDone = false }
+        }
     }
 }
 

@@ -7,6 +7,8 @@ final class AppState: ObservableObject {
     @Published var log = DailyLog()
     @Published var selectedDate: Date = Calendar.current.startOfDay(for: Date())
     @Published var selectedFoodImageData: Data? = nil
+    /// Incremented on full data reset so child views can react without direct coupling.
+    @Published var resetVersion: Int = 0
 
     private var cancellables = Set<AnyCancellable>()
 
@@ -20,6 +22,9 @@ final class AppState: ObservableObject {
     private var isSwitchingDate = false
 
     init() {
+        // ── 0. Restore persisted calorie goal ────────────────────────────────
+        goals.dailyCalorieGoal = UserSettingsStore.shared.dailyCalorieGoal
+
         // ── 1. Load today's items from disk on launch ────────────────────────
         let stored = LocalLogStore.shared.loadItems(for: LocalLogStore.shared.todayKey)
         if !stored.isEmpty {
@@ -42,7 +47,15 @@ final class AppState: ObservableObject {
             }
             .store(in: &cancellables)
 
-        // ── 3. Date switching ────────────────────────────────────────────────
+        // ── 3. Persist calorie goal ──────────────────────────────────────────
+        $goals
+            .dropFirst()
+            .sink { newGoals in
+                UserSettingsStore.shared.dailyCalorieGoal = newGoals.dailyCalorieGoal
+            }
+            .store(in: &cancellables)
+
+        // ── 4. Date switching ────────────────────────────────────────────────
         // Uses the newDate parameter directly — never self.selectedDate —
         // because self.selectedDate is stale (willSet has not stored it yet).
         $selectedDate

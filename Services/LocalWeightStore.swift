@@ -102,6 +102,18 @@ final class LocalWeightStore {
         saveToDisk()
     }
 
+    // MARK: - Clear All
+
+    /// Wipes all weight entries and height/target-weight preferences.
+    /// Call as part of a full app reset.
+    func clearAll() {
+        entries = []
+        try? FileManager.default.removeItem(at: fileURL)
+        [Key.heightCm, Key.targetWeightKg, Key.heightWasSet].forEach {
+            UserDefaults.standard.removeObject(forKey: $0)
+        }
+    }
+
     // MARK: - Private helpers
 
     private func dayKey(for date: Date) -> String {

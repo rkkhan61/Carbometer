@@ -364,6 +364,7 @@ private struct MacroCardView: View {
 // MARK: - Swipe Cards Section
 
 private struct SwipeCardsSectionView: View {
+    @EnvironmentObject private var appState: AppState
     @State private var waterGlasses = 0
 
     var body: some View {
@@ -383,6 +384,16 @@ private struct SwipeCardsSectionView: View {
             .tabViewStyle(.page(indexDisplayMode: .always))
             .frame(height: 104)
         }
+        .onAppear { loadWater() }
+        .onChange(of: appState.selectedDate) { _, _ in loadWater() }
+        .onChange(of: appState.resetVersion) { _, _ in loadWater() }
+        .onChange(of: waterGlasses) { _, newValue in
+            LocalWaterStore.shared.setGlasses(newValue, for: appState.selectedDate)
+        }
+    }
+
+    private func loadWater() {
+        waterGlasses = LocalWaterStore.shared.glasses(for: appState.selectedDate)
     }
 }
 

@@ -31,6 +31,9 @@
 		76AAB0022FA000CC00000001 /* GoalsSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76AAB0012FA000CC00000001 /* GoalsSettingsView.swift */; };
 		76AAB0042FA000CC00000002 /* ProfileSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76AAB0032FA000CC00000002 /* ProfileSettingsView.swift */; };
 		76AAB0062FA000CC00000003 /* DataManagementView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76AAB0052FA000CC00000003 /* DataManagementView.swift */; };
+		76AAB0082FA000CC00000004 /* UserSettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76AAB0072FA000CC00000004 /* UserSettingsStore.swift */; };
+		76AAB0092FA000CC00000005 /* AppearanceSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76AAB00A2FA000CC00000005 /* AppearanceSettingsView.swift */; };
+		76AAB00B2FA000CC00000006 /* LocalWaterStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76AAB00C2FA000CC00000006 /* LocalWaterStore.swift */; };
 		76F63F712F5840C8008FFAB5 /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76F63F702F5840C8008FFAB5 /* ImagePicker.swift */; };
 		76F63F732F584417008FFAB5 /* BarcodeScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76F63F722F584417008FFAB5 /* BarcodeScannerView.swift */; };
 		76FA89C12F58EB35001E615F /* OpenFoodFactsModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76FA89C02F58EB35001E615F /* OpenFoodFactsModels.swift */; };
@@ -72,6 +75,7 @@
 		76345FCD2F834872005F453F /* ProgressAnalyticsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressAnalyticsService.swift; sourceTree = "<group>"; };
 		76345FCF2F83488F005F453F /* ProgressScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressScreenView.swift; sourceTree = "<group>"; };
 		76345FD12F8352EC005F453F /* LocalWeightStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalWeightStore.swift; sourceTree = "<group>"; };
+		76AAB00C2FA000CC00000006 /* LocalWaterStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalWaterStore.swift; sourceTree = "<group>"; };
 		76345FD32F835300005F453F /* PedometerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PedometerService.swift; sourceTree = "<group>"; };
 		76345FD52F835313005F453F /* WeightEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeightEntry.swift; sourceTree = "<group>"; };
 		76345FD72F835322005F453F /* WellnessCarousel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WellnessCarousel.swift; sourceTree = "<group>"; };
@@ -85,6 +89,7 @@
 		76AAB0012FA000CC00000001 /* GoalsSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalsSettingsView.swift; sourceTree = "<group>"; };
 		76AAB0032FA000CC00000002 /* ProfileSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileSettingsView.swift; sourceTree = "<group>"; };
 		76AAB0052FA000CC00000003 /* DataManagementView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataManagementView.swift; sourceTree = "<group>"; };
+		76AAB00A2FA000CC00000005 /* AppearanceSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceSettingsView.swift; sourceTree = "<group>"; };
 		76F63F702F5840C8008FFAB5 /* ImagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePicker.swift; sourceTree = "<group>"; };
 		76F63F722F584417008FFAB5 /* BarcodeScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarcodeScannerView.swift; sourceTree = "<group>"; };
 		76FA89C02F58EB35001E615F /* OpenFoodFactsModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenFoodFactsModels.swift; sourceTree = "<group>"; };
@@ -98,6 +103,7 @@
 		76FE86172F296C1800B1463C /* FoodItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodItem.swift; sourceTree = "<group>"; };
 		76FE86192F29709700B1463C /* DailyLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyLog.swift; sourceTree = "<group>"; };
 		76FE861B2F2970CC00B1463C /* UserGoals.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserGoals.swift; sourceTree = "<group>"; };
+		76AAB0072FA000CC00000004 /* UserSettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserSettingsStore.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -199,6 +205,7 @@
 				76AAB0012FA000CC00000001 /* GoalsSettingsView.swift */,
 				76AAB0032FA000CC00000002 /* ProfileSettingsView.swift */,
 				76AAB0052FA000CC00000003 /* DataManagementView.swift */,
+				76AAB00A2FA000CC00000005 /* AppearanceSettingsView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -225,6 +232,8 @@
 				76345FCD2F834872005F453F /* ProgressAnalyticsService.swift */,
 				76345FD12F8352EC005F453F /* LocalWeightStore.swift */,
 				76345FD32F835300005F453F /* PedometerService.swift */,
+				76AAB0072FA000CC00000004 /* UserSettingsStore.swift */,
+				76AAB00C2FA000CC00000006 /* LocalWaterStore.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -407,6 +416,9 @@
 				76AAB0022FA000CC00000001 /* GoalsSettingsView.swift in Sources */,
 				76AAB0042FA000CC00000002 /* ProfileSettingsView.swift in Sources */,
 				76AAB0062FA000CC00000003 /* DataManagementView.swift in Sources */,
+				76AAB0082FA000CC00000004 /* UserSettingsStore.swift in Sources */,
+				76AAB0092FA000CC00000005 /* AppearanceSettingsView.swift in Sources */,
+				76AAB00B2FA000CC00000006 /* LocalWaterStore.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
