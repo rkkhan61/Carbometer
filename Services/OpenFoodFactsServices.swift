@@ -28,9 +28,18 @@ enum CalorieBasis: String {
 struct ScannedNutrition {
     let displayName: String
     let basis: CalorieBasis
-    let kcal: Double           // kcal per basis
-    let defaultQuantity: Double // default quantity user can edit
-    let quantityUnit: String   // "g/ml" or "serving"
+    let kcal: Double            // kcal per basis unit
+    let defaultQuantity: Double
+    let quantityUnit: String    // "g/ml" or "serving"
+    // Macros per basis unit
+    let protein: Double
+    let carbs: Double
+    let fat: Double
+    // Optional extras (available for per-100 basis only)
+    let fiber: Double?
+    let sugar: Double?
+    let saturatedFat: Double?
+    let sodium: Double?         // grams; multiply ×1000 for mg display
 }
 
 final class OpenFoodFactsService {
@@ -70,38 +79,53 @@ final class OpenFoodFactsService {
 
     func nutritionSummary(for product: OFFProduct) throws -> ScannedNutrition {
         let name = displayName(for: product)
+        let n = product.nutriments
 
-        // Prefer per-100 because it scales cleanly with grams/ml.
-        if let kcalPer100 = product.nutriments?.energyKcal100g {
+        // Prefer per-100 — scales cleanly with grams/ml and includes full extras.
+        if let kcalPer100 = n?.energyKcal100g {
             return ScannedNutrition(
                 displayName: name,
                 basis: .per100,
                 kcal: kcalPer100,
                 defaultQuantity: 100,
-                quantityUnit: "g/ml"
+                quantityUnit: "g/ml",
+                protein: n?.protein100g ?? 0,
+                carbs:   n?.carbs100g   ?? 0,
+                fat:     n?.fat100g     ?? 0,
+                fiber:        n?.fiber100g,
+                sugar:        n?.sugars100g,
+                saturatedFat: n?.saturatedFat100g,
+                sodium:       n?.sodium100g
             )
         }
 
-        // If per-100 not available, fall back to per-serving.
-        if let kcalServing = product.nutriments?.energyKcalServing {
-            // If OFF knows serving quantity, default to 1 serving, but show that info in UI
+        // Fall back to per-serving.
+        if let kcalServing = n?.energyKcalServing {
             return ScannedNutrition(
                 displayName: name,
                 basis: .perServing,
                 kcal: kcalServing,
                 defaultQuantity: 1,
-                quantityUnit: "serving"
+                quantityUnit: "serving",
+                protein: n?.proteinServing ?? 0,
+                carbs:   n?.carbsServing   ?? 0,
+                fat:     n?.fatServing     ?? 0,
+                fiber: nil, sugar: nil, saturatedFat: nil, sodium: nil
             )
         }
 
-        // Last fallback: energy-kcal (not always clearly defined)
-        if let kcal = product.nutriments?.energyKcal {
+        // Last fallback.
+        if let kcal = n?.energyKcal {
             return ScannedNutrition(
                 displayName: name,
                 basis: .perServing,
                 kcal: kcal,
                 defaultQuantity: 1,
-                quantityUnit: "serving"
+                quantityUnit: "serving",
+                protein: n?.proteinServing ?? 0,
+                carbs:   n?.carbsServing   ?? 0,
+                fat:     n?.fatServing     ?? 0,
+                fiber: nil, sugar: nil, saturatedFat: nil, sodium: nil
             )
         }
 

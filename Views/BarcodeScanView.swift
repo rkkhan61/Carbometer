@@ -85,8 +85,14 @@ struct BarcodeScanView: View {
             if let nutrition = pendingNutrition {
                 ConfirmScannedItemSheet(
                     nutrition: nutrition,
-                    onConfirm: { finalCalories in
-                        vm.addFood(name: nutrition.displayName, calories: finalCalories)
+                    onConfirm: { finalCalories, protein, carbs, fat in
+                        vm.addFood(
+                            name: nutrition.displayName,
+                            calories: finalCalories,
+                            protein: protein,
+                            carbs: carbs,
+                            fats: fat
+                        )
                         UINotificationFeedbackGenerator().notificationOccurred(.success)
                         statusMessage = "✅ Added: \(nutrition.displayName) (\(finalCalories) kcal)"
                         pendingNutrition = nil

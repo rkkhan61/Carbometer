@@ -4,40 +4,42 @@ import SwiftUI
 
 struct DashboardView: View {
     @EnvironmentObject private var appState: AppState
+    @Environment(\.colorScheme) private var cs
     /// false = show calories remaining, true = show calories eaten
     @State private var showConsumed = false
 
+    private var pageBackground: Color {
+        cs == .dark
+            ? Color(red: 0.09, green: 0.09, blue: 0.10)
+            : Color(uiColor: .systemGroupedBackground)
+    }
+
     var body: some View {
         VStack(spacing: 0) {
-            // Custom branded header — replaces the navigation bar title
             HomeHeaderView()
                 .padding(.horizontal, 20)
                 .padding(.top, 6)
                 .padding(.bottom, 10)
 
-            // Calendar strip is outside the ScrollView so its tap gestures
-            // are never intercepted by the scroll pan recognizer.
             CalendarStripView()
                 .padding(.horizontal, 16)
                 .padding(.bottom, 6)
 
-            Divider()
-                .opacity(0.35)
+            Divider().opacity(cs == .dark ? 0.18 : 0.35)
 
             ScrollView(showsIndicators: false) {
-                VStack(spacing: 14) {
+                VStack(spacing: 16) {
                     CalorieCardView(showConsumed: $showConsumed)
                     MacroRowView(showConsumed: showConsumed)
                     SwipeCardsSectionView()
                     LoggedItemsSectionView()
                 }
                 .padding(.horizontal, 16)
-                .padding(.top, 14)
+                .padding(.top, 16)
                 .padding(.bottom, 28)
             }
         }
-        .background(Color(uiColor: .systemGroupedBackground))
-        // Hide the NavigationStack bar — we use our own header instead
+        .background(pageBackground)
         .toolbar(.hidden, for: .navigationBar)
     }
 }
@@ -45,32 +47,38 @@ struct DashboardView: View {
 // MARK: - Home Header
 
 private struct HomeHeaderView: View {
+    @Environment(\.colorScheme) private var cs
+
     var body: some View {
         HStack(spacing: 10) {
-            Image(systemName: "fork.knife.circle.fill")
-                .font(.system(size: 28, weight: .semibold))
-                .foregroundStyle(.tertiary)
+            ZStack {
+                Circle()
+                    .fill(Color.blue.opacity(cs == .dark ? 0.18 : 0.10))
+                    .frame(width: 36, height: 36)
+                Text("🍴")
+                    .font(.system(size: 18))
+            }
 
-            Text("Carbometer")
-                .font(.system(size: 22, weight: .bold, design: .rounded))
-                .foregroundStyle(.primary)
+            VStack(alignment: .leading, spacing: 1) {
+                Text("Carbometer")
+                    .font(.system(size: 22, weight: .bold, design: .rounded))
+                    .foregroundStyle(.primary)
+                Text(greeting)
+                    .font(.system(size: 12))
+                    .foregroundStyle(.secondary)
+            }
 
             Spacer()
-
-            Text(greeting)
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
         }
     }
 
     private var greeting: String {
         let h = Calendar.current.component(.hour, from: Date())
-        if h >= 20 || h < 6 { return "Good night 😴🌙" } // 8 PM to 6 AM
-        if h < 12 { return "Good morning 🌅☕️" }       // 6 AM to 12 PM
-        if h < 17 { return "Good afternoon ☀️😎" }    // 12 PM to 5 PM
-        return "Good evening 🌆🍷"                     // 5 PM to 8 PM
+        if h >= 20 || h < 6 { return "Good night 😴" }
+        if h < 12             { return "Good morning ☕️" }
+        if h < 17             { return "Good afternoon ☀️" }
+        return                  "Good evening 🌆"
     }
-
 }
 
 // MARK: - Calendar Strip
@@ -132,7 +140,7 @@ private struct DayCellView: View {
                     Circle()
                         .trim(from: 0, to: ringProgress)
                         .stroke(
-                            isSelected ? Color.blue : Color.gray.opacity(0.5),
+                            isSelected ? Color.blue : Color.gray.opacity(0.45),
                             style: StrokeStyle(lineWidth: 2.5, lineCap: .round)
                         )
                         .rotationEffect(.degrees(-90))
@@ -156,6 +164,7 @@ private struct DayCellView: View {
 
 private struct CalorieCardView: View {
     @EnvironmentObject private var appState: AppState
+    @Environment(\.colorScheme) private var cs
     @Binding var showConsumed: Bool
 
     private var consumed: Int { appState.log.totalCalories }
@@ -164,24 +173,32 @@ private struct CalorieCardView: View {
     private var progress: Double { min(Double(consumed) / Double(max(goal, 1)), 1) }
     private var displayCalories: Int { showConsumed ? consumed : remaining }
 
+    private var cardSurface: some ShapeStyle {
+        cs == .dark
+            ? AnyShapeStyle(Color(white: 0.14))
+            : AnyShapeStyle(Color.white)
+    }
+
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 24)
-                .fill(Color.white)
-                .shadow(color: .black.opacity(0.07), radius: 14, y: 5)
+                .fill(cardSurface)
+                .shadow(
+                    color: cs == .dark ? .black.opacity(0.45) : .black.opacity(0.07),
+                    radius: cs == .dark ? 10 : 14,
+                    y: cs == .dark ? 3 : 5
+                )
 
             HStack(spacing: 20) {
-                // Tappable ring — tapping it toggles the display mode
+                // Tappable ring toggles display mode
                 Button {
                     withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
                         showConsumed.toggle()
                     }
                 } label: {
                     ZStack {
-                        // Track
                         Circle()
-                            .stroke(Color.gray.opacity(0.1), lineWidth: 15)
-                        // Filled progress
+                            .stroke(Color.gray.opacity(cs == .dark ? 0.18 : 0.10), lineWidth: 15)
                         Circle()
                             .trim(from: 0, to: progress)
                             .stroke(
@@ -190,7 +207,6 @@ private struct CalorieCardView: View {
                             )
                             .rotationEffect(.degrees(-90))
                             .animation(.easeInOut(duration: 0.4), value: progress)
-                        // Center label
                         VStack(spacing: 2) {
                             Text("\(displayCalories)")
                                 .font(.system(size: 26, weight: .bold, design: .rounded))
@@ -206,9 +222,9 @@ private struct CalorieCardView: View {
                     .frame(width: 128, height: 128)
                     .contentShape(Circle())
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(ScaleButtonStyle(scale: 0.97))
 
-                // Right side stats
+                // Right-side stats
                 VStack(alignment: .leading, spacing: 10) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(showConsumed ? "Calories Eaten" : "Calories Left")
@@ -219,11 +235,11 @@ private struct CalorieCardView: View {
                             .foregroundStyle(.secondary)
                     }
 
-                    Divider()
+                    Divider().opacity(cs == .dark ? 0.18 : 0.5)
 
                     HStack(spacing: 18) {
                         MiniStatView(label: "Eaten", value: "\(consumed)")
-                        MiniStatView(label: "Left", value: "\(remaining)")
+                        MiniStatView(label: "Left",  value: "\(remaining)")
                     }
 
                     Text(motivationalText)
@@ -240,10 +256,10 @@ private struct CalorieCardView: View {
     }
 
     private var motivationalText: String {
-        if remaining == 0 { return "Goal reached. Nice work 🎉🏆" }
-        if progress < 0.33 { return "Great start. Keep going 🌱💪" }
-        if progress < 0.75 { return "On track today 📈👍" }
-        return "Almost there. Finish strong 🚀🔥"
+        if remaining == 0  { return "Goal reached! 🎉" }
+        if progress < 0.33 { return "Great start 🌱" }
+        if progress < 0.75 { return "On track today 📈" }
+        return "Almost there 🚀"
     }
 }
 
@@ -280,30 +296,15 @@ private struct MacroRowView: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            MacroCardView(
-                name: "Protein",
-                icon: "🥩",
-                consumed: Int(appState.log.totalProtein),
-                goal: proteinGoal,
-                accent: proteinColor,
-                showConsumed: showConsumed
-            )
-            MacroCardView(
-                name: "Carbs",
-                icon: "🍞",
-                consumed: Int(appState.log.totalCarbs),
-                goal: carbsGoal,
-                accent: carbsColor,
-                showConsumed: showConsumed
-            )
-            MacroCardView(
-                name: "Fat",
-                icon: "🥑",
-                consumed: Int(appState.log.totalFats),
-                goal: fatsGoal,
-                accent: fatsColor,
-                showConsumed: showConsumed
-            )
+            MacroCardView(name: "Protein", icon: "🥩",
+                          consumed: Int(appState.log.totalProtein), goal: proteinGoal,
+                          accent: proteinColor, showConsumed: showConsumed)
+            MacroCardView(name: "Carbs",   icon: "🍞",
+                          consumed: Int(appState.log.totalCarbs),   goal: carbsGoal,
+                          accent: carbsColor,   showConsumed: showConsumed)
+            MacroCardView(name: "Fat",     icon: "🥑",
+                          consumed: Int(appState.log.totalFats),    goal: fatsGoal,
+                          accent: fatsColor,    showConsumed: showConsumed)
         }
     }
 }
@@ -315,6 +316,7 @@ private struct MacroCardView: View {
     let goal: Int
     let accent: Color
     let showConsumed: Bool
+    @Environment(\.colorScheme) private var cs
 
     private var displayValue: Int { showConsumed ? consumed : max(goal - consumed, 0) }
     private var progress: Double { min(Double(consumed) / Double(goal), 1) }
@@ -322,13 +324,17 @@ private struct MacroCardView: View {
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 18)
-                .fill(Color.white)
-                .shadow(color: .black.opacity(0.05), radius: 8, y: 3)
+                .fill(cs == .dark ? Color(white: 0.15) : Color.white)
+                .shadow(
+                    color: cs == .dark ? .black.opacity(0.40) : .black.opacity(0.05),
+                    radius: cs == .dark ? 8 : 10,
+                    y: cs == .dark ? 2 : 3
+                )
 
             VStack(spacing: 10) {
                 ZStack {
                     Circle()
-                        .stroke(accent.opacity(0.13), lineWidth: 5)
+                        .stroke(accent.opacity(cs == .dark ? 0.20 : 0.13), lineWidth: 5)
                     Circle()
                         .trim(from: 0, to: progress)
                         .stroke(accent, style: StrokeStyle(lineWidth: 5, lineCap: .round))
@@ -360,12 +366,12 @@ private struct MacroCardView: View {
     }
 }
 
-
 // MARK: - Swipe Cards Section
 
 private struct SwipeCardsSectionView: View {
     @EnvironmentObject private var appState: AppState
     @State private var waterGlasses = 0
+    @State private var carouselPage = 0
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -373,16 +379,17 @@ private struct SwipeCardsSectionView: View {
                 .font(.system(size: 15, weight: .semibold))
                 .padding(.horizontal, 2)
 
-            // TabView (.page) provides native horizontal swipe with dot indicators.
-            // Horizontal swipe does not conflict with the parent vertical ScrollView.
-            TabView {
+            TabView(selection: $carouselPage) {
                 WaterCardView(glasses: $waterGlasses)
-                    .padding(.bottom, 18)   // room for page dots
+                    .tag(0)
                 ComingSoonCardView()
-                    .padding(.bottom, 18)
+                    .tag(1)
             }
-            .tabViewStyle(.page(indexDisplayMode: .always))
-            .frame(height: 104)
+            .tabViewStyle(.page(indexDisplayMode: .never))
+            .frame(height: 86)
+
+            CarouselDotsView(count: 2, current: carouselPage)
+                .frame(maxWidth: .infinity)
         }
         .onAppear { loadWater() }
         .onChange(of: appState.selectedDate) { _, _ in loadWater() }
@@ -397,20 +404,47 @@ private struct SwipeCardsSectionView: View {
     }
 }
 
+private struct CarouselDotsView: View {
+    let count: Int
+    let current: Int
+    @Environment(\.colorScheme) private var cs
+
+    var body: some View {
+        HStack(spacing: 6) {
+            ForEach(0..<count, id: \.self) { i in
+                let active = i == current
+                Capsule()
+                    .fill(
+                        active
+                            ? Color.primary.opacity(cs == .dark ? 0.75 : 0.60)
+                            : Color.primary.opacity(cs == .dark ? 0.18 : 0.14)
+                    )
+                    .frame(width: active ? 18 : 6, height: 6)
+                    .animation(.spring(response: 0.30, dampingFraction: 0.70), value: active)
+            }
+        }
+    }
+}
+
 private struct WaterCardView: View {
     @Binding var glasses: Int
+    @Environment(\.colorScheme) private var cs
     private let glassGoal = 8
+    private let blue = Color(red: 0.25, green: 0.52, blue: 0.90)
 
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 18)
-                .fill(Color.white)
-                .shadow(color: .black.opacity(0.05), radius: 8, y: 3)
+                .fill(cs == .dark ? Color(white: 0.15) : Color.white)
+                .shadow(
+                    color: cs == .dark ? .black.opacity(0.40) : .black.opacity(0.05),
+                    radius: cs == .dark ? 8 : 10, y: cs == .dark ? 2 : 3
+                )
 
             HStack(spacing: 14) {
                 ZStack {
                     Circle()
-                        .fill(Color(red: 0.25, green: 0.52, blue: 0.90).opacity(0.10))
+                        .fill(blue.opacity(cs == .dark ? 0.18 : 0.10))
                         .frame(width: 50, height: 50)
                     Text("💧")
                         .font(.system(size: 24))
@@ -425,11 +459,12 @@ private struct WaterCardView: View {
 
                     GeometryReader { geo in
                         ZStack(alignment: .leading) {
-                            Capsule().fill(Color.gray.opacity(0.1))
                             Capsule()
-                                .fill(Color(red: 0.25, green: 0.52, blue: 0.90).opacity(0.65))
+                                .fill(Color.gray.opacity(cs == .dark ? 0.18 : 0.10))
+                            Capsule()
+                                .fill(blue.opacity(0.65))
                                 .frame(width: geo.size.width * min(Double(glasses) / Double(glassGoal), 1))
-                                .animation(.spring(), value: glasses)
+                                .animation(.spring(response: 0.35, dampingFraction: 0.75), value: glasses)
                         }
                     }
                     .frame(height: 4)
@@ -439,22 +474,26 @@ private struct WaterCardView: View {
 
                 HStack(spacing: 6) {
                     Button {
-                        if glasses > 0 { withAnimation(.spring()) { glasses -= 1 } }
+                        if glasses > 0 {
+                            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                            withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) { glasses -= 1 }
+                        }
                     } label: {
                         Image(systemName: "minus.circle.fill")
                             .font(.system(size: 30))
-                            .foregroundStyle(glasses > 0
-                                ? Color(red: 0.25, green: 0.52, blue: 0.90).opacity(0.55)
-                                : Color.gray.opacity(0.2))
+                            .foregroundStyle(glasses > 0 ? blue.opacity(0.55) : Color.gray.opacity(0.2))
                     }
                     .buttonStyle(.plain)
 
                     Button {
-                        if glasses < 20 { withAnimation(.spring()) { glasses += 1 } }
+                        if glasses < 20 {
+                            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                            withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) { glasses += 1 }
+                        }
                     } label: {
                         Image(systemName: "plus.circle.fill")
                             .font(.system(size: 30))
-                            .foregroundStyle(Color(red: 0.25, green: 0.52, blue: 0.90))
+                            .foregroundStyle(blue)
                     }
                     .buttonStyle(.plain)
                 }
@@ -467,16 +506,21 @@ private struct WaterCardView: View {
 }
 
 private struct ComingSoonCardView: View {
+    @Environment(\.colorScheme) private var cs
+
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 18)
-                .fill(Color.white)
-                .shadow(color: .black.opacity(0.05), radius: 8, y: 3)
+                .fill(cs == .dark ? Color(white: 0.15) : Color.white)
+                .shadow(
+                    color: cs == .dark ? .black.opacity(0.40) : .black.opacity(0.05),
+                    radius: cs == .dark ? 8 : 10, y: cs == .dark ? 2 : 3
+                )
 
             HStack(spacing: 14) {
                 ZStack {
                     Circle()
-                        .fill(Color.gray.opacity(0.07))
+                        .fill(Color.gray.opacity(cs == .dark ? 0.14 : 0.07))
                         .frame(width: 50, height: 50)
                     Text("✨")
                         .font(.system(size: 22))
@@ -546,24 +590,29 @@ private struct LoggedItemsSectionView: View {
 }
 
 private struct EmptyLogView: View {
+    @Environment(\.colorScheme) private var cs
+
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 18)
-                .fill(Color.white)
-                .shadow(color: .black.opacity(0.04), radius: 8, y: 2)
+                .fill(cs == .dark ? Color(white: 0.14) : Color.white)
+                .shadow(
+                    color: cs == .dark ? .black.opacity(0.35) : .black.opacity(0.04),
+                    radius: cs == .dark ? 8 : 10, y: cs == .dark ? 2 : 3
+                )
 
-            VStack(spacing: 8) {
-                Image(systemName: "fork.knife")
-                    .font(.system(size: 28))
-                    .foregroundStyle(Color.secondary.opacity(0.35))
-                Text("No food logged yet")
-                    .font(.subheadline)
+            VStack(spacing: 10) {
+                Text("🍽️")
+                    .font(.system(size: 34))
+                    .opacity(0.45)
+                Text("Nothing logged yet")
+                    .font(.system(size: 15, weight: .medium))
                     .foregroundStyle(.secondary)
                 Text("Tap ➕ to add your first item")
                     .font(.caption)
-                    .foregroundStyle(Color.secondary.opacity(0.6))
+                    .foregroundStyle(Color.secondary.opacity(0.55))
             }
-            .padding(28)
+            .padding(32)
         }
     }
 }
@@ -571,6 +620,7 @@ private struct EmptyLogView: View {
 private struct LoggedItemRowView: View {
     let item: FoodItem
     let onDelete: () -> Void
+    @Environment(\.colorScheme) private var cs
 
     private let proteinColor = Color(red: 0.88, green: 0.27, blue: 0.27)
     private let carbsColor   = Color(red: 0.94, green: 0.55, blue: 0.15)
@@ -579,16 +629,19 @@ private struct LoggedItemRowView: View {
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 14)
-                .fill(Color.white)
-                .shadow(color: .black.opacity(0.04), radius: 6, y: 2)
+                .fill(cs == .dark ? Color(white: 0.15) : Color.white)
+                .shadow(
+                    color: cs == .dark ? .black.opacity(0.35) : .black.opacity(0.04),
+                    radius: cs == .dark ? 6 : 8, y: cs == .dark ? 2 : 2
+                )
 
             HStack(spacing: 12) {
                 ZStack {
                     RoundedRectangle(cornerRadius: 10)
-                        .fill(Color.blue.opacity(0.07))
+                        .fill(Color.blue.opacity(cs == .dark ? 0.14 : 0.07))
                         .frame(width: 38, height: 38)
                     Text("🍴")
-                        .font(.system(size: 22))
+                        .font(.system(size: 20))
                 }
 
                 VStack(alignment: .leading, spacing: 2) {
@@ -619,12 +672,12 @@ private struct LoggedItemRowView: View {
                 Button(action: onDelete) {
                     Image(systemName: "trash")
                         .font(.system(size: 13))
-                        .foregroundStyle(Color.red.opacity(0.45))
+                        .foregroundStyle(Color.red.opacity(0.50))
                         .padding(8)
-                        .background(Color.red.opacity(0.06))
+                        .background(Color.red.opacity(cs == .dark ? 0.10 : 0.06))
                         .clipShape(Circle())
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(ScaleButtonStyle(scale: 0.88))
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 10)
