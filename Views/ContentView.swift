@@ -42,10 +42,16 @@ struct ContentView: View {
                 .tag(1)
 
             NavigationStack {
+                ProgressScreenView()
+            }
+            .tabItem { Label("Progress", systemImage: "chart.bar.fill") }
+            .tag(2)
+
+            NavigationStack {
                 SettingsView()
             }
             .tabItem { Label("Settings", systemImage: "gearshape.fill") }
-            .tag(2)
+            .tag(3)
         }
         .onChange(of: selectedTab) { _, newTab in
             if newTab == 1 {

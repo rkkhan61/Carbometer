@@ -3,12 +3,14 @@ import SwiftUI
 struct WelcomeView: View {
     let onGetStarted: () -> Void
 
-    private enum CTAState: Equatable { case idle, loading, success }
+    private enum CTAState: Equatable {
+        case idle, loading, success
+    }
 
-    @State private var animateIn   = false
-    @State private var float       = false
+    @State private var animateIn = false
+    @State private var float = false
     @State private var slideOffset: CGFloat = 0
-    @State private var ctaPhase    = CTAState.idle
+    @State private var ctaPhase = CTAState.idle
 
     @Environment(\.colorScheme) private var scheme
 
@@ -33,15 +35,10 @@ struct WelcomeView: View {
 
                 heroSection
 
-                // Two equal spacers flank the chips so they sit vertically
-                // centered in the open space between the hero and the slider.
-                // Without this, a single Spacer below the chips pulls them
-                // up against the hero and leaves a giant void below them.
-                Spacer(minLength: 32)
-
                 chips
+                    .padding(.top, 28)
 
-                Spacer(minLength: 32)
+                Spacer(minLength: 0)
 
                 slider
                     .padding(.bottom, 24)
@@ -55,6 +52,7 @@ struct WelcomeView: View {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.06) {
                 animateIn = true
             }
+
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.90) {
                 withAnimation(.easeInOut(duration: 2.8).repeatForever(autoreverses: true)) {
                     float.toggle()
@@ -63,7 +61,7 @@ struct WelcomeView: View {
         }
     }
 
-    // MARK: - Background (unchanged)
+    // MARK: - Background
 
     private var background: some View {
         ZStack {
@@ -85,7 +83,6 @@ struct WelcomeView: View {
     }
 
     // MARK: - Header
-    // FIX 2: Replaced SF Symbol with Image("carbometer_icon") asset.
 
     private var header: some View {
         HStack(spacing: 9) {
@@ -110,21 +107,21 @@ struct WelcomeView: View {
 
     private var heroSection: some View {
         ZStack(alignment: .topTrailing) {
-            // LEFT: headline — four intentional lines, each fits in 197pt column
             VStack(alignment: .leading, spacing: 2) {
                 headlineLine("Your Daily", delay: 0.10)
-                headlineLine("Guide to",  delay: 0.16)
+                headlineLine("Guide to", delay: 0.16)
 
-                // "Smarter" line with small inline badge icon
                 HStack(spacing: 7) {
                     ZStack {
                         Circle()
                             .fill(fatsColor)
                             .frame(width: 32, height: 32)
+
                         Image(systemName: "figure.run")
                             .font(.system(size: 13, weight: .semibold))
                             .foregroundStyle(.white)
                     }
+
                     Text("Smarter")
                         .font(.system(size: 34, weight: .black, design: .rounded))
                         .foregroundStyle(.primary)
@@ -139,11 +136,8 @@ struct WelcomeView: View {
                 headlineLine("Tracking.", delay: 0.28)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.trailing, 130)   // reserves 130pt for the 145pt image
+            .padding(.trailing, 130)
 
-            // RIGHT: hero image — no x-offset overflow, fully inside ZStack bounds.
-            // Float is driven by withAnimation repeatForever in .onAppear.
-            // No .animation(value: float) modifier — that was overriding repeatForever.
             Image("WelcomeHero")
                 .resizable()
                 .scaledToFit()
@@ -164,7 +158,7 @@ struct WelcomeView: View {
     @ViewBuilder
     private func headlineLine(_ text: String, delay: Double) -> some View {
         Text(text)
-            .font(.system(size: 34, weight: .black, design: .rounded))  // 38 → 34pt
+            .font(.system(size: 34, weight: .black, design: .rounded))
             .foregroundStyle(.primary)
             .opacity(animateIn ? 1 : 0)
             .offset(y: animateIn ? 0 : 14)
@@ -175,42 +169,35 @@ struct WelcomeView: View {
     }
 
     // MARK: - Macro Chips
-    // Flanked by two equal Spacers so they sit vertically centered between
-    // the hero and the slider — occupying the middle of the screen naturally.
-    //
-    // Animation fires AFTER headline + image settle (last headline delay 0.28s):
-    //   Protein → 0.36s   Carbs → 0.44s   Fat → 0.52s
-    // Each chip: fade 0→1 + rise 10pt→0 + scale 0.95→1.0.
-    // response 0.52 / dampingFraction 0.80 = smooth, tasteful, not bouncy.
 
     private var chips: some View {
-        HStack(spacing: 10) {
+        VStack(spacing: 14) {
             macroChip("42g Protein", accent: proteinColor, delay: 0.36)
-            macroChip("18g Carbs",   accent: carbsColor,   delay: 0.44)
-            macroChip("22g Fat",     accent: fatsColor,    delay: 0.52)
+            macroChip("18g Carbs", accent: carbsColor, delay: 0.44)
+            macroChip("22g Fat", accent: fatsColor, delay: 0.52)
         }
+        .frame(maxWidth: .infinity)
     }
 
     private func macroChip(_ label: String, accent: Color, delay: Double) -> some View {
-        HStack(spacing: 6) {
+        HStack(spacing: 8) {
             Circle()
                 .fill(accent)
-                .frame(width: 8, height: 8)
+                .frame(width: 10, height: 10)
 
             Text(label)
-                .font(.system(size: 13, weight: .semibold))
+                .font(.system(size: 14, weight: .semibold))
                 .foregroundStyle(.primary)
         }
-        .padding(.horizontal, 13)
-        .padding(.vertical, 8)
+        .padding(.horizontal, 18)
+        .padding(.vertical, 12)
         .background(.ultraThinMaterial)
         .clipShape(Capsule())
-        // Staggered entrance: fade + upward drift + very subtle scale
         .opacity(animateIn ? 1 : 0)
-        .offset(y: animateIn ? 0 : 10)
-        .scaleEffect(animateIn ? 1.0 : 0.95)
+        .offset(y: animateIn ? 0 : 25)
+        .scaleEffect(animateIn ? 1.0 : 0.90)
         .animation(
-            .spring(response: 0.52, dampingFraction: 0.80).delay(delay),
+            .spring(response: 0.50, dampingFraction: 0.75).delay(delay),
             value: animateIn
         )
     }
@@ -219,16 +206,18 @@ struct WelcomeView: View {
 
     private var slider: some View {
         GeometryReader { geo in
-            let fullW     = geo.size.width
+            let fullW = geo.size.width
             let knobD: CGFloat = 66
             let maxOffset = fullW - knobD
-            let progress  = maxOffset > 0 ? min(slideOffset / maxOffset, 1) : 0
+            let progress = maxOffset > 0 ? min(slideOffset / maxOffset, 1) : 0
 
             ZStack(alignment: .leading) {
                 Capsule()
-                    .fill(scheme == .dark
-                          ? Color.white.opacity(0.09)
-                          : Color.black.opacity(0.07))
+                    .fill(
+                        scheme == .dark
+                        ? Color.white.opacity(0.09)
+                        : Color.black.opacity(0.07)
+                    )
                     .frame(height: knobD)
 
                 Capsule()
@@ -246,16 +235,23 @@ struct WelcomeView: View {
 
                 HStack(spacing: 4) {
                     Spacer()
+
                     Text("Slide to Start")
                         .font(.system(size: 16, weight: .semibold, design: .rounded))
-                        .foregroundStyle(scheme == .dark
-                                         ? Color.white.opacity(0.58)
-                                         : Color.black.opacity(0.52))
+                        .foregroundStyle(
+                            scheme == .dark
+                            ? Color.white.opacity(0.58)
+                            : Color.black.opacity(0.52)
+                        )
+
                     Image(systemName: "chevron.right.2")
                         .font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(scheme == .dark
-                                         ? Color.white.opacity(0.30)
-                                         : Color.black.opacity(0.28))
+                        .foregroundStyle(
+                            scheme == .dark
+                            ? Color.white.opacity(0.30)
+                            : Color.black.opacity(0.28)
+                        )
+
                     Spacer(minLength: knobD + 10)
                 }
                 .opacity(1.0 - min(progress * 2.8, 1.0))
@@ -267,13 +263,14 @@ struct WelcomeView: View {
                         color: ctaPhase == .success
                             ? Color.green.opacity(0.50)
                             : fatsColor.opacity(0.42),
-                        radius: 14, y: 4
+                        radius: 14,
+                        y: 4
                     )
                     .gesture(
                         DragGesture()
-                            .onChanged { v in
+                            .onChanged { value in
                                 guard ctaPhase == .idle else { return }
-                                slideOffset = min(max(0, v.translation.width), maxOffset)
+                                slideOffset = min(max(0, value.translation.width), maxOffset)
                             }
                             .onEnded { _ in
                                 guard ctaPhase == .idle else { return }
@@ -309,11 +306,13 @@ struct WelcomeView: View {
                     .font(.system(size: 22, weight: .bold))
                     .foregroundStyle(.white)
                     .transition(.scale.combined(with: .opacity))
+
             case .loading:
                 ProgressView()
                     .tint(.white)
                     .scaleEffect(1.1)
                     .transition(.opacity)
+
             case .success:
                 Image(systemName: "checkmark")
                     .font(.system(size: 22, weight: .bold))
@@ -329,7 +328,7 @@ struct WelcomeView: View {
 
         withAnimation(.spring(response: 0.34, dampingFraction: 0.80)) {
             slideOffset = maxOffset
-            ctaPhase    = .loading
+            ctaPhase = .loading
         }
 
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.68) {
@@ -344,7 +343,7 @@ struct WelcomeView: View {
         }
     }
 
-    // MARK: - Footer (unchanged)
+    // MARK: - Footer
 
     private var footer: some View {
         Text("Private. Offline. Fast.")
