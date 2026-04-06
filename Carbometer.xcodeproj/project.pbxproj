@@ -17,6 +17,10 @@
 		76345FCC2F81E68C005F453F /* WeeklyLogService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76345FCB2F81E68C005F453F /* WeeklyLogService.swift */; };
 		76345FCE2F834872005F453F /* ProgressAnalyticsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76345FCD2F834872005F453F /* ProgressAnalyticsService.swift */; };
 		76345FD02F83488F005F453F /* ProgressScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76345FCF2F83488F005F453F /* ProgressScreenView.swift */; };
+		76345FD22F8352EC005F453F /* LocalWeightStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76345FD12F8352EC005F453F /* LocalWeightStore.swift */; };
+		76345FD42F835300005F453F /* PedometerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76345FD32F835300005F453F /* PedometerService.swift */; };
+		76345FD62F835313005F453F /* WeightEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76345FD52F835313005F453F /* WeightEntry.swift */; };
+		76345FD82F835322005F453F /* WellnessCarousel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76345FD72F835322005F453F /* WellnessCarousel.swift */; };
 		7658BEC62F81C7C9008AE401 /* Food101Service.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7658BEC52F81C7C9008AE401 /* Food101Service.swift */; };
 		766874F72F49084700ACF6FA /* LogViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 766874F62F49084700ACF6FA /* LogViewModel.swift */; };
 		766874F92F49115700ACF6FA /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 766874F82F49115700ACF6FA /* AppState.swift */; };
@@ -64,6 +68,10 @@
 		76345FCB2F81E68C005F453F /* WeeklyLogService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklyLogService.swift; sourceTree = "<group>"; };
 		76345FCD2F834872005F453F /* ProgressAnalyticsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressAnalyticsService.swift; sourceTree = "<group>"; };
 		76345FCF2F83488F005F453F /* ProgressScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressScreenView.swift; sourceTree = "<group>"; };
+		76345FD12F8352EC005F453F /* LocalWeightStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalWeightStore.swift; sourceTree = "<group>"; };
+		76345FD32F835300005F453F /* PedometerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PedometerService.swift; sourceTree = "<group>"; };
+		76345FD52F835313005F453F /* WeightEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeightEntry.swift; sourceTree = "<group>"; };
+		76345FD72F835322005F453F /* WellnessCarousel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WellnessCarousel.swift; sourceTree = "<group>"; };
 		7658BEC52F81C7C9008AE401 /* Food101Service.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Food101Service.swift; sourceTree = "<group>"; };
 		766874F62F49084700ACF6FA /* LogViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogViewModel.swift; sourceTree = "<group>"; };
 		766874F82F49115700ACF6FA /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
@@ -163,6 +171,7 @@
 				76FE86192F29709700B1463C /* DailyLog.swift */,
 				76FE861B2F2970CC00B1463C /* UserGoals.swift */,
 				76FA89C02F58EB35001E615F /* OpenFoodFactsModels.swift */,
+				76345FD52F835313005F453F /* WeightEntry.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -180,6 +189,7 @@
 				76FA89C42F58EE90001E615F /* ConfirmScannedItemSheet.swift */,
 				76FA89C62F590D2F001E615F /* WelcomeView.swift */,
 				76345FCF2F83488F005F453F /* ProgressScreenView.swift */,
+				76345FD72F835322005F453F /* WellnessCarousel.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -204,6 +214,8 @@
 				76345FC92F81E26B005F453F /* LocalLogStore.swift */,
 				76345FCB2F81E68C005F453F /* WeeklyLogService.swift */,
 				76345FCD2F834872005F453F /* ProgressAnalyticsService.swift */,
+				76345FD12F8352EC005F453F /* LocalWeightStore.swift */,
+				76345FD32F835300005F453F /* PedometerService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -367,14 +379,18 @@
 				76345FC82F81D124005F453F /* ImageScanView.swift in Sources */,
 				766E91D62F81973D00F7E3BA /* ResNet50Food101.mlmodel in Sources */,
 				76345FC42F81D10B005F453F /* ManualLogView.swift in Sources */,
+				76345FD82F835322005F453F /* WellnessCarousel.swift in Sources */,
 				766E91D72F81973D00F7E3BA /* MobileNetV2Food101.mlmodel in Sources */,
 				76FA89C52F58EE90001E615F /* ConfirmScannedItemSheet.swift in Sources */,
 				76345FC22F81D0F9005F453F /* AddLogOptionsSheet.swift in Sources */,
+				76345FD22F8352EC005F453F /* LocalWeightStore.swift in Sources */,
 				76FE85EC2F29689F00B1463C /* ContentView.swift in Sources */,
 				76FE86182F296C1800B1463C /* FoodItem.swift in Sources */,
 				76FE861A2F29709700B1463C /* DailyLog.swift in Sources */,
 				76FA89C32F58EB56001E615F /* OpenFoodFactsServices.swift in Sources */,
+				76345FD62F835313005F453F /* WeightEntry.swift in Sources */,
 				76F63F712F5840C8008FFAB5 /* ImagePicker.swift in Sources */,
+				76345FD42F835300005F453F /* PedometerService.swift in Sources */,
 				76FE861C2F2970CC00B1463C /* UserGoals.swift in Sources */,
 				766874F72F49084700ACF6FA /* LogViewModel.swift in Sources */,
 				76345FCE2F834872005F453F /* ProgressAnalyticsService.swift in Sources */,
@@ -543,6 +559,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Carbometer needs camera access to scan barcodes and take food photos.";
+				INFOPLIST_KEY_NSMotionUsageDescription = "Carbometer uses motion data to show your daily steps";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Carbometer needs photo library access to select food photos for logging.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -574,6 +591,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Carbometer needs camera access to scan barcodes and take food photos.";
+				INFOPLIST_KEY_NSMotionUsageDescription = "Carbometer uses motion data to show your daily steps";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Carbometer needs photo library access to select food photos for logging.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
