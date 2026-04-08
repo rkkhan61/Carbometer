@@ -1,0 +1,2116 @@
+[
+  {
+    "id": "apple_pie",
+    "description": "A comforting apple pie with a flaky crust and warmly spiced filling.",
+    "servings": 6,
+    "prepMinutes": 25,
+    "cookMinutes": 40,
+    "ingredients": [
+      "2 sheets pie dough",
+      "4 cups apples filling",
+      "1/3 cup sugar",
+      "1 tsp cinnamon",
+      "1 tbsp butter",
+      "1 egg for brushing"
+    ],
+    "steps": [
+      "Preheat the oven to 190°C and line a pie dish with one sheet of dough.",
+      "Toss the apples filling with sugar and cinnamon, then spoon it into the dish with small dots of butter.",
+      "Top with the second sheet of dough, seal the edges, and cut a few steam vents.",
+      "Brush with egg wash and bake until deeply golden and bubbling.",
+      "Cool slightly before slicing and serving."
+    ]
+  },
+  {
+    "id": "baby_back_ribs",
+    "description": "A restaurant-inspired baby back ribs prepared simply so the main ingredient stays the focus.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main cut or portion",
+      "salt and pepper",
+      "olive oil or butter",
+      "1 shallot or herb garnish",
+      "acid or finishing sauce",
+      "optional side"
+    ],
+    "steps": [
+      "Pat the main ingredient dry and season it generously.",
+      "Cook or assemble according to the classic style of the dish, keeping the center tender.",
+      "Rest briefly if seared or roasted so the juices settle.",
+      "Finish with butter, herbs, or a light sauce and serve immediately."
+    ]
+  },
+  {
+    "id": "baklava",
+    "description": "A dessert-style take on baklava with classic flavor and an easy home-kitchen method.",
+    "servings": 4,
+    "prepMinutes": 20,
+    "cookMinutes": 15,
+    "ingredients": [
+      "8 sheets filo pastry",
+      "150 g chopped mixed nuts",
+      "80 g melted butter",
+      "3 tbsp honey",
+      "2 tbsp sugar",
+      "1 tsp cinnamon"
+    ],
+    "steps": [
+      "Layer the filo sheets in a buttered pan, brushing each layer lightly with melted butter.",
+      "Scatter the chopped nuts mixed with sugar and cinnamon through the middle layers.",
+      "Cut into diamonds before baking so the layers stay neat.",
+      "Bake until crisp and deeply golden.",
+      "Finish with warm honey syrup and cool before serving."
+    ]
+  },
+  {
+    "id": "beef_carpaccio",
+    "description": "A restaurant-inspired beef carpaccio prepared simply so the main ingredient stays the focus.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main cut or portion",
+      "salt and pepper",
+      "olive oil or butter",
+      "1 shallot or herb garnish",
+      "acid or finishing sauce",
+      "optional side"
+    ],
+    "steps": [
+      "Pat the main ingredient dry and season it generously.",
+      "Cook or assemble according to the classic style of the dish, keeping the center tender.",
+      "Rest briefly if seared or roasted so the juices settle.",
+      "Finish with butter, herbs, or a light sauce and serve immediately."
+    ]
+  },
+  {
+    "id": "beef_tartare",
+    "description": "A restaurant-inspired beef tartare prepared simply so the main ingredient stays the focus.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main cut or portion",
+      "salt and pepper",
+      "olive oil or butter",
+      "1 shallot or herb garnish",
+      "acid or finishing sauce",
+      "optional side"
+    ],
+    "steps": [
+      "Pat the main ingredient dry and season it generously.",
+      "Cook or assemble according to the classic style of the dish, keeping the center tender.",
+      "Rest briefly if seared or roasted so the juices settle.",
+      "Finish with butter, herbs, or a light sauce and serve immediately."
+    ]
+  },
+  {
+    "id": "beet_salad",
+    "description": "A fresh, balanced beet salad built with simple ingredients and a bright dressing.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 0,
+    "ingredients": [
+      "2 cooked beets, sliced",
+      "handful of greens",
+      "50 g goat cheese",
+      "2 tbsp walnuts",
+      "2 tbsp olive oil",
+      "1 tbsp balsamic vinegar"
+    ],
+    "steps": [
+      "Arrange the main vegetables and greens in a large serving bowl or platter.",
+      "Add the cheese, protein, or crunchy toppings over the top.",
+      "Whisk together the dressing ingredients until balanced and glossy.",
+      "Dress just before serving and toss lightly so everything stays fresh."
+    ]
+  },
+  {
+    "id": "beignets",
+    "description": "A dessert-style take on beignets with classic flavor and an easy home-kitchen method.",
+    "servings": 4,
+    "prepMinutes": 20,
+    "cookMinutes": 15,
+    "ingredients": [
+      "Main components for beignets",
+      "sugar",
+      "butter or cream",
+      "vanilla",
+      "pinch of salt",
+      "optional garnish"
+    ],
+    "steps": [
+      "Prepare the base mixture for the beignets using the main components, sugar, and flavorings.",
+      "Cook, chill, or fry as needed until the texture is smooth or crisp, depending on style.",
+      "Portion into serving dishes or pastries and let the mixture fully set if needed.",
+      "Finish with a simple garnish for contrast and serve."
+    ]
+  },
+  {
+    "id": "bibimbap",
+    "description": "A hearty bibimbap with layered seasoning and an easy weeknight method.",
+    "servings": 4,
+    "prepMinutes": 20,
+    "cookMinutes": 25,
+    "ingredients": [
+      "1 tbsp oil",
+      "1 onion, sliced",
+      "2 cloves garlic",
+      "main protein or vegetables",
+      "base starch if needed",
+      "seasoning or sauce",
+      "fresh garnish"
+    ],
+    "steps": [
+      "Sauté the aromatics in oil until softened and fragrant.",
+      "Add the main protein or vegetables and cook until lightly colored.",
+      "Stir in the sauce, seasoning, and starch if the dish uses one.",
+      "Simmer or finish in the pan until everything is tender and well coated.",
+      "Top with fresh garnish and serve warm."
+    ]
+  },
+  {
+    "id": "bread_pudding",
+    "description": "A dessert-style take on bread pudding with classic flavor and an easy home-kitchen method.",
+    "servings": 4,
+    "prepMinutes": 20,
+    "cookMinutes": 0,
+    "ingredients": [
+      "Main components for bread pudding",
+      "sugar",
+      "butter or cream",
+      "vanilla",
+      "pinch of salt",
+      "optional garnish"
+    ],
+    "steps": [
+      "Prepare the base mixture for the bread pudding using the main components, sugar, and flavorings.",
+      "Cook, chill, or fry as needed until the texture is smooth or crisp, depending on style.",
+      "Portion into serving dishes or pastries and let the mixture fully set if needed.",
+      "Finish with a simple garnish for contrast and serve."
+    ]
+  },
+  {
+    "id": "breakfast_burrito",
+    "description": "A satisfying breakfast burrito layered for crisp edges, good texture, and balanced filling.",
+    "servings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 12,
+    "ingredients": [
+      "bread, wrap, or buns",
+      "main protein or filling",
+      "cheese if desired",
+      "fresh toppings",
+      "sauce or spread",
+      "butter or oil for cooking"
+    ],
+    "steps": [
+      "Prepare the filling and have all bread, buns, or wraps ready to assemble.",
+      "Layer the main filling with any cheese, vegetables, and sauce.",
+      "Toast, grill, or pan-cook until heated through and golden outside.",
+      "Slice and serve immediately while the texture is at its best."
+    ]
+  },
+  {
+    "id": "bruschetta",
+    "description": "A satisfying bruschetta layered for crisp edges, good texture, and balanced filling.",
+    "servings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 12,
+    "ingredients": [
+      "bread, wrap, or buns",
+      "main protein or filling",
+      "cheese if desired",
+      "fresh toppings",
+      "sauce or spread",
+      "butter or oil for cooking"
+    ],
+    "steps": [
+      "Prepare the filling and have all bread, buns, or wraps ready to assemble.",
+      "Layer the main filling with any cheese, vegetables, and sauce.",
+      "Toast, grill, or pan-cook until heated through and golden outside.",
+      "Slice and serve immediately while the texture is at its best."
+    ]
+  },
+  {
+    "id": "caesar_salad",
+    "description": "A fresh, balanced caesar salad built with simple ingredients and a bright dressing.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 0,
+    "ingredients": [
+      "4 cups romaine",
+      "1 cup key vegetables or toppings",
+      "1/2 cup protein or cheese",
+      "2 tbsp olive oil",
+      "1 tbsp lemon juice or vinegar",
+      "salt and pepper"
+    ],
+    "steps": [
+      "Arrange the main vegetables and greens in a large serving bowl or platter.",
+      "Add the cheese, protein, or crunchy toppings over the top.",
+      "Whisk together the dressing ingredients until balanced and glossy.",
+      "Dress just before serving and toss lightly so everything stays fresh."
+    ]
+  },
+  {
+    "id": "cannoli",
+    "description": "A dessert-style take on cannoli with classic flavor and an easy home-kitchen method.",
+    "servings": 4,
+    "prepMinutes": 20,
+    "cookMinutes": 0,
+    "ingredients": [
+      "Main components for cannoli",
+      "sugar",
+      "butter or cream",
+      "vanilla",
+      "pinch of salt",
+      "optional garnish"
+    ],
+    "steps": [
+      "Prepare the base mixture for the cannoli using the main components, sugar, and flavorings.",
+      "Cook, chill, or fry as needed until the texture is smooth or crisp, depending on style.",
+      "Portion into serving dishes or pastries and let the mixture fully set if needed.",
+      "Finish with a simple garnish for contrast and serve."
+    ]
+  },
+  {
+    "id": "caprese_salad",
+    "description": "A fresh, balanced caprese salad built with simple ingredients and a bright dressing.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 0,
+    "ingredients": [
+      "2 tomatoes, sliced",
+      "200 g fresh mozzarella",
+      "fresh basil leaves",
+      "2 tbsp olive oil",
+      "1 tbsp balsamic glaze",
+      "salt and pepper"
+    ],
+    "steps": [
+      "Arrange the main vegetables and greens in a large serving bowl or platter.",
+      "Add the cheese, protein, or crunchy toppings over the top.",
+      "Whisk together the dressing ingredients until balanced and glossy.",
+      "Dress just before serving and toss lightly so everything stays fresh."
+    ]
+  },
+  {
+    "id": "carrot_cake",
+    "description": "A bakery-style carrot cake made to be rich, tender, and easy to portion.",
+    "servings": 8,
+    "prepMinutes": 20,
+    "cookMinutes": 30,
+    "ingredients": [
+      "2 cups flour",
+      "3/4 cup sugar",
+      "2 eggs",
+      "1/2 cup butter or oil",
+      "1 tsp vanilla",
+      "1 tsp baking powder"
+    ],
+    "steps": [
+      "Preheat the oven and prepare a greased cake tin or lined muffin tray.",
+      "Whisk the wet ingredients until smooth, then fold in the dry ingredients.",
+      "Pour the batter or filling into the prepared tin.",
+      "Bake until set and lightly golden on top.",
+      "Cool completely before slicing or frosting as desired."
+    ]
+  },
+  {
+    "id": "ceviche",
+    "description": "A bright, seafood-focused ceviche recipe with clean flavor and simple finishing.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 10,
+    "ingredients": [
+      "main seafood",
+      "citrus or light sauce",
+      "olive oil or sesame oil",
+      "herbs or scallions",
+      "salt and pepper",
+      "optional side or garnish"
+    ],
+    "steps": [
+      "Prepare the seafood carefully and season lightly so it stays the star.",
+      "Cook briefly or marinate, depending on the traditional style of the dish.",
+      "Add the sauce, citrus, or aromatics to balance richness and freshness.",
+      "Finish with herbs and serve straight away."
+    ]
+  },
+  {
+    "id": "cheesecake",
+    "description": "A bakery-style cheesecake made to be rich, tender, and easy to portion.",
+    "servings": 8,
+    "prepMinutes": 20,
+    "cookMinutes": 30,
+    "ingredients": [
+      "450 g cream cheese",
+      "3/4 cup sugar",
+      "2 eggs",
+      "1/2 cup butter or oil",
+      "1 tsp vanilla",
+      "150 g biscuit crumbs"
+    ],
+    "steps": [
+      "Preheat the oven and prepare a greased cake tin or lined muffin tray.",
+      "Beat the cream cheese with sugar, then mix in eggs and vanilla until smooth.",
+      "Pour the batter or filling into the prepared tin.",
+      "Bake until set and lightly golden on top.",
+      "Cool completely before slicing or frosting as desired."
+    ]
+  },
+  {
+    "id": "cheese_plate",
+    "description": "A simple home-style version of cheese plate with approachable ingredients and balanced flavor.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredients for cheese plate",
+      "olive oil or butter",
+      "aromatics",
+      "seasoning",
+      "garnish"
+    ],
+    "steps": [
+      "Prepare the ingredients for the cheese plate and season them lightly.",
+      "Cook the aromatics first to build a flavor base.",
+      "Add the main ingredients and cook until balanced and well combined.",
+      "Finish with garnish and serve warm."
+    ]
+  },
+  {
+    "id": "chicken_curry",
+    "description": "A hearty chicken curry with layered seasoning and an easy weeknight method.",
+    "servings": 4,
+    "prepMinutes": 20,
+    "cookMinutes": 25,
+    "ingredients": [
+      "1 tbsp oil",
+      "1 onion, sliced",
+      "2 cloves garlic",
+      "main protein or vegetables",
+      "base starch if needed",
+      "seasoning or sauce",
+      "fresh garnish"
+    ],
+    "steps": [
+      "Sauté the aromatics in oil until softened and fragrant.",
+      "Add the main protein or vegetables and cook until lightly colored.",
+      "Stir in the sauce, seasoning, and starch if the dish uses one.",
+      "Simmer or finish in the pan until everything is tender and well coated.",
+      "Top with fresh garnish and serve warm."
+    ]
+  },
+  {
+    "id": "chicken_quesadilla",
+    "description": "A satisfying chicken quesadilla layered for crisp edges, good texture, and balanced filling.",
+    "servings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 12,
+    "ingredients": [
+      "bread, wrap, or buns",
+      "main protein or filling",
+      "cheese if desired",
+      "fresh toppings",
+      "sauce or spread",
+      "butter or oil for cooking"
+    ],
+    "steps": [
+      "Prepare the filling and have all bread, buns, or wraps ready to assemble.",
+      "Layer the main filling with any cheese, vegetables, and sauce.",
+      "Toast, grill, or pan-cook until heated through and golden outside.",
+      "Slice and serve immediately while the texture is at its best."
+    ]
+  },
+  {
+    "id": "chicken_wings",
+    "description": "A crowd-pleasing chicken wings recipe designed for crisp texture and easy serving.",
+    "servings": 4,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredient",
+      "seasoning",
+      "binder or coating if needed",
+      "oil or butter",
+      "fresh garnish",
+      "dipping sauce optional"
+    ],
+    "steps": [
+      "Prep the main ingredient for the chicken wings and season it well.",
+      "Form, coat, or arrange the pieces depending on the style of the dish.",
+      "Bake, pan-fry, steam, or roast until cooked through and lightly crisp.",
+      "Finish with garnish and serve with a simple sauce or dip."
+    ]
+  },
+  {
+    "id": "chocolate_cake",
+    "description": "A bakery-style chocolate cake made to be rich, tender, and easy to portion.",
+    "servings": 8,
+    "prepMinutes": 20,
+    "cookMinutes": 30,
+    "ingredients": [
+      "2 cups flour",
+      "3/4 cup sugar",
+      "2 eggs",
+      "1/2 cup butter or oil",
+      "1 tsp vanilla",
+      "1 tsp baking powder"
+    ],
+    "steps": [
+      "Preheat the oven and prepare a greased cake tin or lined muffin tray.",
+      "Whisk the wet ingredients until smooth, then fold in the dry ingredients.",
+      "Pour the batter or filling into the prepared tin.",
+      "Bake until set and lightly golden on top.",
+      "Cool completely before slicing or frosting as desired."
+    ]
+  },
+  {
+    "id": "chocolate_mousse",
+    "description": "A dessert-style take on chocolate mousse with classic flavor and an easy home-kitchen method.",
+    "servings": 4,
+    "prepMinutes": 20,
+    "cookMinutes": 0,
+    "ingredients": [
+      "Main components for chocolate mousse",
+      "sugar",
+      "butter or cream",
+      "vanilla",
+      "pinch of salt",
+      "optional garnish"
+    ],
+    "steps": [
+      "Prepare the base mixture for the chocolate mousse using the main components, sugar, and flavorings.",
+      "Cook, chill, or fry as needed until the texture is smooth or crisp, depending on style.",
+      "Portion into serving dishes or pastries and let the mixture fully set if needed.",
+      "Finish with a simple garnish for contrast and serve."
+    ]
+  },
+  {
+    "id": "churros",
+    "description": "A dessert-style take on churros with classic flavor and an easy home-kitchen method.",
+    "servings": 4,
+    "prepMinutes": 20,
+    "cookMinutes": 15,
+    "ingredients": [
+      "1 cup water",
+      "2 tbsp butter",
+      "1 cup flour",
+      "1 egg",
+      "oil for frying",
+      "cinnamon sugar"
+    ],
+    "steps": [
+      "Bring the water and butter to a simmer, then stir in the flour to form a smooth dough.",
+      "Cool the dough slightly, then beat in the egg until glossy.",
+      "Pipe strips into hot oil and fry until golden brown.",
+      "Drain well and toss in cinnamon sugar.",
+      "Serve warm with a dipping sauce if desired."
+    ]
+  },
+  {
+    "id": "clam_chowder",
+    "description": "A warming bowl of clam chowder with layered flavor and a smooth, comforting texture.",
+    "servings": 4,
+    "prepMinutes": 15,
+    "cookMinutes": 30,
+    "ingredients": [
+      "1 tbsp butter or oil",
+      "1 onion, diced",
+      "2 cloves garlic",
+      "4 cups stock",
+      "main soup ingredients",
+      "salt and pepper",
+      "cream or garnish if desired"
+    ],
+    "steps": [
+      "Sauté the onion and garlic in butter or oil until soft and fragrant.",
+      "Add the main soup ingredients and cook briefly to build flavor.",
+      "Pour in the stock and simmer until the ingredients are tender.",
+      "Blend part of the soup or finish with cream if a thicker texture is desired.",
+      "Season well and serve hot with a simple garnish."
+    ]
+  },
+  {
+    "id": "club_sandwich",
+    "description": "A satisfying club sandwich layered for crisp edges, good texture, and balanced filling.",
+    "servings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 12,
+    "ingredients": [
+      "bread, wrap, or buns",
+      "main protein or filling",
+      "cheese if desired",
+      "fresh toppings",
+      "sauce or spread",
+      "butter or oil for cooking"
+    ],
+    "steps": [
+      "Prepare the filling and have all bread, buns, or wraps ready to assemble.",
+      "Layer the main filling with any cheese, vegetables, and sauce.",
+      "Toast, grill, or pan-cook until heated through and golden outside.",
+      "Slice and serve immediately while the texture is at its best."
+    ]
+  },
+  {
+    "id": "crab_cakes",
+    "description": "A bakery-style crab cakes made to be rich, tender, and easy to portion.",
+    "servings": 8,
+    "prepMinutes": 20,
+    "cookMinutes": 30,
+    "ingredients": [
+      "2 cups flour",
+      "3/4 cup sugar",
+      "2 eggs",
+      "1/2 cup butter or oil",
+      "1 tsp vanilla",
+      "1 tsp baking powder"
+    ],
+    "steps": [
+      "Preheat the oven and prepare a greased cake tin or lined muffin tray.",
+      "Whisk the wet ingredients until smooth, then fold in the dry ingredients.",
+      "Pour the batter or filling into the prepared tin.",
+      "Bake until set and lightly golden on top.",
+      "Cool completely before slicing or frosting as desired."
+    ]
+  },
+  {
+    "id": "creme_brulee",
+    "description": "A dessert-style take on creme brulee with classic flavor and an easy home-kitchen method.",
+    "servings": 4,
+    "prepMinutes": 20,
+    "cookMinutes": 0,
+    "ingredients": [
+      "Main components for creme brulee",
+      "sugar",
+      "butter or cream",
+      "vanilla",
+      "pinch of salt",
+      "optional garnish"
+    ],
+    "steps": [
+      "Prepare the base mixture for the creme brulee using the main components, sugar, and flavorings.",
+      "Cook, chill, or fry as needed until the texture is smooth or crisp, depending on style.",
+      "Portion into serving dishes or pastries and let the mixture fully set if needed.",
+      "Finish with a simple garnish for contrast and serve."
+    ]
+  },
+  {
+    "id": "croque_madame",
+    "description": "A satisfying croque madame layered for crisp edges, good texture, and balanced filling.",
+    "servings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 12,
+    "ingredients": [
+      "bread, wrap, or buns",
+      "main protein or filling",
+      "cheese if desired",
+      "fresh toppings",
+      "sauce or spread",
+      "butter or oil for cooking"
+    ],
+    "steps": [
+      "Prepare the filling and have all bread, buns, or wraps ready to assemble.",
+      "Layer the main filling with any cheese, vegetables, and sauce.",
+      "Toast, grill, or pan-cook until heated through and golden outside.",
+      "Slice and serve immediately while the texture is at its best."
+    ]
+  },
+  {
+    "id": "cup_cakes",
+    "description": "A bakery-style cup cakes made to be rich, tender, and easy to portion.",
+    "servings": 8,
+    "prepMinutes": 20,
+    "cookMinutes": 30,
+    "ingredients": [
+      "2 cups flour",
+      "3/4 cup sugar",
+      "2 eggs",
+      "1/2 cup butter or oil",
+      "1 tsp vanilla",
+      "1 tsp baking powder"
+    ],
+    "steps": [
+      "Preheat the oven and prepare a greased cake tin or lined muffin tray.",
+      "Whisk the wet ingredients until smooth, then fold in the dry ingredients.",
+      "Pour the batter or filling into the prepared tin.",
+      "Bake until set and lightly golden on top.",
+      "Cool completely before slicing or frosting as desired."
+    ]
+  },
+  {
+    "id": "deviled_eggs",
+    "description": "A crowd-pleasing deviled eggs recipe designed for crisp texture and easy serving.",
+    "servings": 4,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredient",
+      "seasoning",
+      "binder or coating if needed",
+      "oil or butter",
+      "fresh garnish",
+      "dipping sauce optional"
+    ],
+    "steps": [
+      "Prep the main ingredient for the deviled eggs and season it well.",
+      "Form, coat, or arrange the pieces depending on the style of the dish.",
+      "Bake, pan-fry, steam, or roast until cooked through and lightly crisp.",
+      "Finish with garnish and serve with a simple sauce or dip."
+    ]
+  },
+  {
+    "id": "donuts",
+    "description": "A dessert-style take on donuts with classic flavor and an easy home-kitchen method.",
+    "servings": 4,
+    "prepMinutes": 20,
+    "cookMinutes": 15,
+    "ingredients": [
+      "Main components for donuts",
+      "sugar",
+      "butter or cream",
+      "vanilla",
+      "pinch of salt",
+      "optional garnish"
+    ],
+    "steps": [
+      "Prepare the base mixture for the donuts using the main components, sugar, and flavorings.",
+      "Cook, chill, or fry as needed until the texture is smooth or crisp, depending on style.",
+      "Portion into serving dishes or pastries and let the mixture fully set if needed.",
+      "Finish with a simple garnish for contrast and serve."
+    ]
+  },
+  {
+    "id": "dumplings",
+    "description": "A crowd-pleasing dumplings recipe designed for crisp texture and easy serving.",
+    "servings": 4,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredient",
+      "seasoning",
+      "binder or coating if needed",
+      "oil or butter",
+      "fresh garnish",
+      "dipping sauce optional"
+    ],
+    "steps": [
+      "Prep the main ingredient for the dumplings and season it well.",
+      "Form, coat, or arrange the pieces depending on the style of the dish.",
+      "Bake, pan-fry, steam, or roast until cooked through and lightly crisp.",
+      "Finish with garnish and serve with a simple sauce or dip."
+    ]
+  },
+  {
+    "id": "edamame",
+    "description": "A crowd-pleasing edamame recipe designed for crisp texture and easy serving.",
+    "servings": 4,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredient",
+      "seasoning",
+      "binder or coating if needed",
+      "oil or butter",
+      "fresh garnish",
+      "dipping sauce optional"
+    ],
+    "steps": [
+      "Prep the main ingredient for the edamame and season it well.",
+      "Form, coat, or arrange the pieces depending on the style of the dish.",
+      "Bake, pan-fry, steam, or roast until cooked through and lightly crisp.",
+      "Finish with garnish and serve with a simple sauce or dip."
+    ]
+  },
+  {
+    "id": "eggs_benedict",
+    "description": "A brunch-style eggs benedict that is rich, soft, and easy to serve fresh from the pan.",
+    "servings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 10,
+    "ingredients": [
+      "4 eggs",
+      "butter",
+      "main filling or topping",
+      "toasted bread or muffin if needed",
+      "seasoning",
+      "simple sauce optional"
+    ],
+    "steps": [
+      "Prepare the filling or toasted base first so the eggs can be served immediately.",
+      "Cook the eggs gently until just set and still soft.",
+      "Assemble with the toasted base, filling, and any sauce.",
+      "Serve hot while the texture is still delicate."
+    ]
+  },
+  {
+    "id": "escargots",
+    "description": "A crowd-pleasing escargots recipe designed for crisp texture and easy serving.",
+    "servings": 4,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredient",
+      "seasoning",
+      "binder or coating if needed",
+      "oil or butter",
+      "fresh garnish",
+      "dipping sauce optional"
+    ],
+    "steps": [
+      "Prep the main ingredient for the escargots and season it well.",
+      "Form, coat, or arrange the pieces depending on the style of the dish.",
+      "Bake, pan-fry, steam, or roast until cooked through and lightly crisp.",
+      "Finish with garnish and serve with a simple sauce or dip."
+    ]
+  },
+  {
+    "id": "falafel",
+    "description": "A crowd-pleasing falafel recipe designed for crisp texture and easy serving.",
+    "servings": 4,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredient",
+      "seasoning",
+      "binder or coating if needed",
+      "oil or butter",
+      "fresh garnish",
+      "dipping sauce optional"
+    ],
+    "steps": [
+      "Prep the main ingredient for the falafel and season it well.",
+      "Form, coat, or arrange the pieces depending on the style of the dish.",
+      "Bake, pan-fry, steam, or roast until cooked through and lightly crisp.",
+      "Finish with garnish and serve with a simple sauce or dip."
+    ]
+  },
+  {
+    "id": "filet_mignon",
+    "description": "A restaurant-inspired filet mignon prepared simply so the main ingredient stays the focus.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main cut or portion",
+      "salt and pepper",
+      "olive oil or butter",
+      "1 shallot or herb garnish",
+      "acid or finishing sauce",
+      "optional side"
+    ],
+    "steps": [
+      "Pat the main ingredient dry and season it generously.",
+      "Cook or assemble according to the classic style of the dish, keeping the center tender.",
+      "Rest briefly if seared or roasted so the juices settle.",
+      "Finish with butter, herbs, or a light sauce and serve immediately."
+    ]
+  },
+  {
+    "id": "fish_and_chips",
+    "description": "A simple home-style version of fish and chips with approachable ingredients and balanced flavor.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredients for fish and chips",
+      "olive oil or butter",
+      "aromatics",
+      "seasoning",
+      "garnish"
+    ],
+    "steps": [
+      "Prepare the ingredients for the fish and chips and season them lightly.",
+      "Cook the aromatics first to build a flavor base.",
+      "Add the main ingredients and cook until balanced and well combined.",
+      "Finish with garnish and serve warm."
+    ]
+  },
+  {
+    "id": "foie_gras",
+    "description": "A restaurant-inspired foie gras prepared simply so the main ingredient stays the focus.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main cut or portion",
+      "salt and pepper",
+      "olive oil or butter",
+      "1 shallot or herb garnish",
+      "acid or finishing sauce",
+      "optional side"
+    ],
+    "steps": [
+      "Pat the main ingredient dry and season it generously.",
+      "Cook or assemble according to the classic style of the dish, keeping the center tender.",
+      "Rest briefly if seared or roasted so the juices settle.",
+      "Finish with butter, herbs, or a light sauce and serve immediately."
+    ]
+  },
+  {
+    "id": "french_fries",
+    "description": "A crowd-pleasing french fries recipe designed for crisp texture and easy serving.",
+    "servings": 4,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredient",
+      "seasoning",
+      "binder or coating if needed",
+      "oil or butter",
+      "fresh garnish",
+      "dipping sauce optional"
+    ],
+    "steps": [
+      "Prep the main ingredient for the french fries and season it well.",
+      "Form, coat, or arrange the pieces depending on the style of the dish.",
+      "Bake, pan-fry, steam, or roast until cooked through and lightly crisp.",
+      "Finish with garnish and serve with a simple sauce or dip."
+    ]
+  },
+  {
+    "id": "french_onion_soup",
+    "description": "A warming bowl of french onion soup with layered flavor and a smooth, comforting texture.",
+    "servings": 4,
+    "prepMinutes": 15,
+    "cookMinutes": 30,
+    "ingredients": [
+      "1 tbsp butter or oil",
+      "1 onion, diced",
+      "2 cloves garlic",
+      "4 cups stock",
+      "main soup ingredients",
+      "salt and pepper",
+      "cream or garnish if desired"
+    ],
+    "steps": [
+      "Sauté the onion and garlic in butter or oil until soft and fragrant.",
+      "Add the main soup ingredients and cook briefly to build flavor.",
+      "Pour in the stock and simmer until the ingredients are tender.",
+      "Blend part of the soup or finish with cream if a thicker texture is desired.",
+      "Season well and serve hot with a simple garnish."
+    ]
+  },
+  {
+    "id": "french_toast",
+    "description": "A satisfying french toast layered for crisp edges, good texture, and balanced filling.",
+    "servings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 12,
+    "ingredients": [
+      "bread, wrap, or buns",
+      "main protein or filling",
+      "cheese if desired",
+      "fresh toppings",
+      "sauce or spread",
+      "butter or oil for cooking"
+    ],
+    "steps": [
+      "Prepare the filling and have all bread, buns, or wraps ready to assemble.",
+      "Layer the main filling with any cheese, vegetables, and sauce.",
+      "Toast, grill, or pan-cook until heated through and golden outside.",
+      "Slice and serve immediately while the texture is at its best."
+    ]
+  },
+  {
+    "id": "fried_calamari",
+    "description": "A crowd-pleasing fried calamari recipe designed for crisp texture and easy serving.",
+    "servings": 4,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredient",
+      "seasoning",
+      "binder or coating if needed",
+      "oil or butter",
+      "fresh garnish",
+      "dipping sauce optional"
+    ],
+    "steps": [
+      "Prep the main ingredient for the fried calamari and season it well.",
+      "Form, coat, or arrange the pieces depending on the style of the dish.",
+      "Bake, pan-fry, steam, or roast until cooked through and lightly crisp.",
+      "Finish with garnish and serve with a simple sauce or dip."
+    ]
+  },
+  {
+    "id": "fried_rice",
+    "description": "A hearty fried rice with layered seasoning and an easy weeknight method.",
+    "servings": 4,
+    "prepMinutes": 20,
+    "cookMinutes": 25,
+    "ingredients": [
+      "1 tbsp oil",
+      "1 onion, sliced",
+      "2 cloves garlic",
+      "main protein or vegetables",
+      "base starch if needed",
+      "seasoning or sauce",
+      "fresh garnish"
+    ],
+    "steps": [
+      "Sauté the aromatics in oil until softened and fragrant.",
+      "Add the main protein or vegetables and cook until lightly colored.",
+      "Stir in the sauce, seasoning, and starch if the dish uses one.",
+      "Simmer or finish in the pan until everything is tender and well coated.",
+      "Top with fresh garnish and serve warm."
+    ]
+  },
+  {
+    "id": "frozen_yogurt",
+    "description": "A dessert-style take on frozen yogurt with classic flavor and an easy home-kitchen method.",
+    "servings": 4,
+    "prepMinutes": 20,
+    "cookMinutes": 0,
+    "ingredients": [
+      "Main components for frozen yogurt",
+      "sugar",
+      "butter or cream",
+      "vanilla",
+      "pinch of salt",
+      "optional garnish"
+    ],
+    "steps": [
+      "Prepare the base mixture for the frozen yogurt using the main components, sugar, and flavorings.",
+      "Cook, chill, or fry as needed until the texture is smooth or crisp, depending on style.",
+      "Portion into serving dishes or pastries and let the mixture fully set if needed.",
+      "Finish with a simple garnish for contrast and serve."
+    ]
+  },
+  {
+    "id": "garlic_bread",
+    "description": "A crowd-pleasing garlic bread recipe designed for crisp texture and easy serving.",
+    "servings": 4,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredient",
+      "seasoning",
+      "binder or coating if needed",
+      "oil or butter",
+      "fresh garnish",
+      "dipping sauce optional"
+    ],
+    "steps": [
+      "Prep the main ingredient for the garlic bread and season it well.",
+      "Form, coat, or arrange the pieces depending on the style of the dish.",
+      "Bake, pan-fry, steam, or roast until cooked through and lightly crisp.",
+      "Finish with garnish and serve with a simple sauce or dip."
+    ]
+  },
+  {
+    "id": "gnocchi",
+    "description": "A hearty gnocchi with layered seasoning and an easy weeknight method.",
+    "servings": 4,
+    "prepMinutes": 20,
+    "cookMinutes": 25,
+    "ingredients": [
+      "1 tbsp oil",
+      "1 onion, sliced",
+      "2 cloves garlic",
+      "main protein or vegetables",
+      "base starch if needed",
+      "seasoning or sauce",
+      "fresh garnish"
+    ],
+    "steps": [
+      "Sauté the aromatics in oil until softened and fragrant.",
+      "Add the main protein or vegetables and cook until lightly colored.",
+      "Stir in the sauce, seasoning, and starch if the dish uses one.",
+      "Simmer or finish in the pan until everything is tender and well coated.",
+      "Top with fresh garnish and serve warm."
+    ]
+  },
+  {
+    "id": "greek_salad",
+    "description": "A fresh, balanced greek salad built with simple ingredients and a bright dressing.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 0,
+    "ingredients": [
+      "4 cups chopped cucumber and tomato",
+      "1/2 red onion, sliced",
+      "100 g feta",
+      "olives",
+      "2 tbsp olive oil",
+      "1 tbsp red wine vinegar"
+    ],
+    "steps": [
+      "Arrange the main vegetables and greens in a large serving bowl or platter.",
+      "Add the cheese, protein, or crunchy toppings over the top.",
+      "Whisk together the dressing ingredients until balanced and glossy.",
+      "Dress just before serving and toss lightly so everything stays fresh."
+    ]
+  },
+  {
+    "id": "grilled_cheese_sandwich",
+    "description": "A satisfying grilled cheese sandwich layered for crisp edges, good texture, and balanced filling.",
+    "servings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 12,
+    "ingredients": [
+      "bread, wrap, or buns",
+      "main protein or filling",
+      "cheese if desired",
+      "fresh toppings",
+      "sauce or spread",
+      "butter or oil for cooking"
+    ],
+    "steps": [
+      "Prepare the filling and have all bread, buns, or wraps ready to assemble.",
+      "Layer the main filling with any cheese, vegetables, and sauce.",
+      "Toast, grill, or pan-cook until heated through and golden outside.",
+      "Slice and serve immediately while the texture is at its best."
+    ]
+  },
+  {
+    "id": "grilled_salmon",
+    "description": "A bright, seafood-focused grilled salmon recipe with clean flavor and simple finishing.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 10,
+    "ingredients": [
+      "main seafood",
+      "citrus or light sauce",
+      "olive oil or sesame oil",
+      "herbs or scallions",
+      "salt and pepper",
+      "optional side or garnish"
+    ],
+    "steps": [
+      "Prepare the seafood carefully and season lightly so it stays the star.",
+      "Cook briefly or marinate, depending on the traditional style of the dish.",
+      "Add the sauce, citrus, or aromatics to balance richness and freshness.",
+      "Finish with herbs and serve straight away."
+    ]
+  },
+  {
+    "id": "guacamole",
+    "description": "A simple home-style version of guacamole with approachable ingredients and balanced flavor.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredients for guacamole",
+      "olive oil or butter",
+      "aromatics",
+      "seasoning",
+      "garnish"
+    ],
+    "steps": [
+      "Prepare the ingredients for the guacamole and season them lightly.",
+      "Cook the aromatics first to build a flavor base.",
+      "Add the main ingredients and cook until balanced and well combined.",
+      "Finish with garnish and serve warm."
+    ]
+  },
+  {
+    "id": "gyoza",
+    "description": "A crowd-pleasing gyoza recipe designed for crisp texture and easy serving.",
+    "servings": 4,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredient",
+      "seasoning",
+      "binder or coating if needed",
+      "oil or butter",
+      "fresh garnish",
+      "dipping sauce optional"
+    ],
+    "steps": [
+      "Prep the main ingredient for the gyoza and season it well.",
+      "Form, coat, or arrange the pieces depending on the style of the dish.",
+      "Bake, pan-fry, steam, or roast until cooked through and lightly crisp.",
+      "Finish with garnish and serve with a simple sauce or dip."
+    ]
+  },
+  {
+    "id": "hamburger",
+    "description": "A satisfying hamburger layered for crisp edges, good texture, and balanced filling.",
+    "servings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 12,
+    "ingredients": [
+      "bread, wrap, or buns",
+      "main protein or filling",
+      "cheese if desired",
+      "fresh toppings",
+      "sauce or spread",
+      "butter or oil for cooking"
+    ],
+    "steps": [
+      "Prepare the filling and have all bread, buns, or wraps ready to assemble.",
+      "Layer the main filling with any cheese, vegetables, and sauce.",
+      "Toast, grill, or pan-cook until heated through and golden outside.",
+      "Slice and serve immediately while the texture is at its best."
+    ]
+  },
+  {
+    "id": "hot_and_sour_soup",
+    "description": "A warming bowl of hot and sour soup with layered flavor and a smooth, comforting texture.",
+    "servings": 4,
+    "prepMinutes": 15,
+    "cookMinutes": 30,
+    "ingredients": [
+      "1 tbsp butter or oil",
+      "1 onion, diced",
+      "2 cloves garlic",
+      "4 cups stock",
+      "main soup ingredients",
+      "salt and pepper",
+      "cream or garnish if desired"
+    ],
+    "steps": [
+      "Sauté the onion and garlic in butter or oil until soft and fragrant.",
+      "Add the main soup ingredients and cook briefly to build flavor.",
+      "Pour in the stock and simmer until the ingredients are tender.",
+      "Blend part of the soup or finish with cream if a thicker texture is desired.",
+      "Season well and serve hot with a simple garnish."
+    ]
+  },
+  {
+    "id": "hot_dog",
+    "description": "A satisfying hot dog layered for crisp edges, good texture, and balanced filling.",
+    "servings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 12,
+    "ingredients": [
+      "bread, wrap, or buns",
+      "main protein or filling",
+      "cheese if desired",
+      "fresh toppings",
+      "sauce or spread",
+      "butter or oil for cooking"
+    ],
+    "steps": [
+      "Prepare the filling and have all bread, buns, or wraps ready to assemble.",
+      "Layer the main filling with any cheese, vegetables, and sauce.",
+      "Toast, grill, or pan-cook until heated through and golden outside.",
+      "Slice and serve immediately while the texture is at its best."
+    ]
+  },
+  {
+    "id": "huevos_rancheros",
+    "description": "A simple home-style version of huevos rancheros with approachable ingredients and balanced flavor.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredients for huevos rancheros",
+      "olive oil or butter",
+      "aromatics",
+      "seasoning",
+      "garnish"
+    ],
+    "steps": [
+      "Prepare the ingredients for the huevos rancheros and season them lightly.",
+      "Cook the aromatics first to build a flavor base.",
+      "Add the main ingredients and cook until balanced and well combined.",
+      "Finish with garnish and serve warm."
+    ]
+  },
+  {
+    "id": "hummus",
+    "description": "A simple home-style version of hummus with approachable ingredients and balanced flavor.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredients for hummus",
+      "olive oil or butter",
+      "aromatics",
+      "seasoning",
+      "garnish"
+    ],
+    "steps": [
+      "Prepare the ingredients for the hummus and season them lightly.",
+      "Cook the aromatics first to build a flavor base.",
+      "Add the main ingredients and cook until balanced and well combined.",
+      "Finish with garnish and serve warm."
+    ]
+  },
+  {
+    "id": "ice_cream",
+    "description": "A simple home-style version of ice cream with approachable ingredients and balanced flavor.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredients for ice cream",
+      "olive oil or butter",
+      "aromatics",
+      "seasoning",
+      "garnish"
+    ],
+    "steps": [
+      "Prepare the ingredients for the ice cream and season them lightly.",
+      "Cook the aromatics first to build a flavor base.",
+      "Add the main ingredients and cook until balanced and well combined.",
+      "Finish with garnish and serve warm."
+    ]
+  },
+  {
+    "id": "lasagna",
+    "description": "A simple home-style version of lasagna with approachable ingredients and balanced flavor.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredients for lasagna",
+      "olive oil or butter",
+      "aromatics",
+      "seasoning",
+      "garnish"
+    ],
+    "steps": [
+      "Prepare the ingredients for the lasagna and season them lightly.",
+      "Cook the aromatics first to build a flavor base.",
+      "Add the main ingredients and cook until balanced and well combined.",
+      "Finish with garnish and serve warm."
+    ]
+  },
+  {
+    "id": "lobster_bisque",
+    "description": "A simple home-style version of lobster bisque with approachable ingredients and balanced flavor.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredients for lobster bisque",
+      "olive oil or butter",
+      "aromatics",
+      "seasoning",
+      "garnish"
+    ],
+    "steps": [
+      "Prepare the ingredients for the lobster bisque and season them lightly.",
+      "Cook the aromatics first to build a flavor base.",
+      "Add the main ingredients and cook until balanced and well combined.",
+      "Finish with garnish and serve warm."
+    ]
+  },
+  {
+    "id": "lobster_roll_sandwich",
+    "description": "A satisfying lobster roll sandwich layered for crisp edges, good texture, and balanced filling.",
+    "servings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 12,
+    "ingredients": [
+      "bread, wrap, or buns",
+      "main protein or filling",
+      "cheese if desired",
+      "fresh toppings",
+      "sauce or spread",
+      "butter or oil for cooking"
+    ],
+    "steps": [
+      "Prepare the filling and have all bread, buns, or wraps ready to assemble.",
+      "Layer the main filling with any cheese, vegetables, and sauce.",
+      "Toast, grill, or pan-cook until heated through and golden outside.",
+      "Slice and serve immediately while the texture is at its best."
+    ]
+  },
+  {
+    "id": "macaroni_and_cheese",
+    "description": "A simple home-style version of macaroni and cheese with approachable ingredients and balanced flavor.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredients for macaroni and cheese",
+      "olive oil or butter",
+      "aromatics",
+      "seasoning",
+      "garnish"
+    ],
+    "steps": [
+      "Prepare the ingredients for the macaroni and cheese and season them lightly.",
+      "Cook the aromatics first to build a flavor base.",
+      "Add the main ingredients and cook until balanced and well combined.",
+      "Finish with garnish and serve warm."
+    ]
+  },
+  {
+    "id": "macarons",
+    "description": "A simple home-style version of macarons with approachable ingredients and balanced flavor.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredients for macarons",
+      "olive oil or butter",
+      "aromatics",
+      "seasoning",
+      "garnish"
+    ],
+    "steps": [
+      "Prepare the ingredients for the macarons and season them lightly.",
+      "Cook the aromatics first to build a flavor base.",
+      "Add the main ingredients and cook until balanced and well combined.",
+      "Finish with garnish and serve warm."
+    ]
+  },
+  {
+    "id": "miso_soup",
+    "description": "A warming bowl of miso soup with layered flavor and a smooth, comforting texture.",
+    "servings": 4,
+    "prepMinutes": 15,
+    "cookMinutes": 30,
+    "ingredients": [
+      "1 tbsp butter or oil",
+      "1 onion, diced",
+      "2 cloves garlic",
+      "4 cups stock",
+      "main soup ingredients",
+      "salt and pepper",
+      "cream or garnish if desired"
+    ],
+    "steps": [
+      "Sauté the onion and garlic in butter or oil until soft and fragrant.",
+      "Add the main soup ingredients and cook briefly to build flavor.",
+      "Pour in the stock and simmer until the ingredients are tender.",
+      "Blend part of the soup or finish with cream if a thicker texture is desired.",
+      "Season well and serve hot with a simple garnish."
+    ]
+  },
+  {
+    "id": "mussels",
+    "description": "A bright, seafood-focused mussels recipe with clean flavor and simple finishing.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 10,
+    "ingredients": [
+      "main seafood",
+      "citrus or light sauce",
+      "olive oil or sesame oil",
+      "herbs or scallions",
+      "salt and pepper",
+      "optional side or garnish"
+    ],
+    "steps": [
+      "Prepare the seafood carefully and season lightly so it stays the star.",
+      "Cook briefly or marinate, depending on the traditional style of the dish.",
+      "Add the sauce, citrus, or aromatics to balance richness and freshness.",
+      "Finish with herbs and serve straight away."
+    ]
+  },
+  {
+    "id": "nachos",
+    "description": "A simple home-style version of nachos with approachable ingredients and balanced flavor.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredients for nachos",
+      "olive oil or butter",
+      "aromatics",
+      "seasoning",
+      "garnish"
+    ],
+    "steps": [
+      "Prepare the ingredients for the nachos and season them lightly.",
+      "Cook the aromatics first to build a flavor base.",
+      "Add the main ingredients and cook until balanced and well combined.",
+      "Finish with garnish and serve warm."
+    ]
+  },
+  {
+    "id": "omelette",
+    "description": "A brunch-style omelette that is rich, soft, and easy to serve fresh from the pan.",
+    "servings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 10,
+    "ingredients": [
+      "4 eggs",
+      "butter",
+      "main filling or topping",
+      "toasted bread or muffin if needed",
+      "seasoning",
+      "simple sauce optional"
+    ],
+    "steps": [
+      "Prepare the filling or toasted base first so the eggs can be served immediately.",
+      "Cook the eggs gently until just set and still soft.",
+      "Assemble with the toasted base, filling, and any sauce.",
+      "Serve hot while the texture is still delicate."
+    ]
+  },
+  {
+    "id": "onion_rings",
+    "description": "A simple home-style version of onion rings with approachable ingredients and balanced flavor.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredients for onion rings",
+      "olive oil or butter",
+      "aromatics",
+      "seasoning",
+      "garnish"
+    ],
+    "steps": [
+      "Prepare the ingredients for the onion rings and season them lightly.",
+      "Cook the aromatics first to build a flavor base.",
+      "Add the main ingredients and cook until balanced and well combined.",
+      "Finish with garnish and serve warm."
+    ]
+  },
+  {
+    "id": "oysters",
+    "description": "A bright, seafood-focused oysters recipe with clean flavor and simple finishing.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 10,
+    "ingredients": [
+      "main seafood",
+      "citrus or light sauce",
+      "olive oil or sesame oil",
+      "herbs or scallions",
+      "salt and pepper",
+      "optional side or garnish"
+    ],
+    "steps": [
+      "Prepare the seafood carefully and season lightly so it stays the star.",
+      "Cook briefly or marinate, depending on the traditional style of the dish.",
+      "Add the sauce, citrus, or aromatics to balance richness and freshness.",
+      "Finish with herbs and serve straight away."
+    ]
+  },
+  {
+    "id": "pad_thai",
+    "description": "A simple home-style version of pad thai with approachable ingredients and balanced flavor.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredients for pad thai",
+      "olive oil or butter",
+      "aromatics",
+      "seasoning",
+      "garnish"
+    ],
+    "steps": [
+      "Prepare the ingredients for the pad thai and season them lightly.",
+      "Cook the aromatics first to build a flavor base.",
+      "Add the main ingredients and cook until balanced and well combined.",
+      "Finish with garnish and serve warm."
+    ]
+  },
+  {
+    "id": "paella",
+    "description": "A simple home-style version of paella with approachable ingredients and balanced flavor.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredients for paella",
+      "olive oil or butter",
+      "aromatics",
+      "seasoning",
+      "garnish"
+    ],
+    "steps": [
+      "Prepare the ingredients for the paella and season them lightly.",
+      "Cook the aromatics first to build a flavor base.",
+      "Add the main ingredients and cook until balanced and well combined.",
+      "Finish with garnish and serve warm."
+    ]
+  },
+  {
+    "id": "pancakes",
+    "description": "A bakery-style pancakes made to be rich, tender, and easy to portion.",
+    "servings": 8,
+    "prepMinutes": 20,
+    "cookMinutes": 30,
+    "ingredients": [
+      "2 cups flour",
+      "3/4 cup sugar",
+      "2 eggs",
+      "1/2 cup butter or oil",
+      "1 tsp vanilla",
+      "1 tsp baking powder"
+    ],
+    "steps": [
+      "Preheat the oven and prepare a greased cake tin or lined muffin tray.",
+      "Whisk the wet ingredients until smooth, then fold in the dry ingredients.",
+      "Pour the batter or filling into the prepared tin.",
+      "Bake until set and lightly golden on top.",
+      "Cool completely before slicing or frosting as desired."
+    ]
+  },
+  {
+    "id": "panna_cotta",
+    "description": "A simple home-style version of panna cotta with approachable ingredients and balanced flavor.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredients for panna cotta",
+      "olive oil or butter",
+      "aromatics",
+      "seasoning",
+      "garnish"
+    ],
+    "steps": [
+      "Prepare the ingredients for the panna cotta and season them lightly.",
+      "Cook the aromatics first to build a flavor base.",
+      "Add the main ingredients and cook until balanced and well combined.",
+      "Finish with garnish and serve warm."
+    ]
+  },
+  {
+    "id": "peking_duck",
+    "description": "A simple home-style version of peking duck with approachable ingredients and balanced flavor.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredients for peking duck",
+      "olive oil or butter",
+      "aromatics",
+      "seasoning",
+      "garnish"
+    ],
+    "steps": [
+      "Prepare the ingredients for the peking duck and season them lightly.",
+      "Cook the aromatics first to build a flavor base.",
+      "Add the main ingredients and cook until balanced and well combined.",
+      "Finish with garnish and serve warm."
+    ]
+  },
+  {
+    "id": "pho",
+    "description": "A simple home-style version of pho with approachable ingredients and balanced flavor.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredients for pho",
+      "olive oil or butter",
+      "aromatics",
+      "seasoning",
+      "garnish"
+    ],
+    "steps": [
+      "Prepare the ingredients for the pho and season them lightly.",
+      "Cook the aromatics first to build a flavor base.",
+      "Add the main ingredients and cook until balanced and well combined.",
+      "Finish with garnish and serve warm."
+    ]
+  },
+  {
+    "id": "pizza",
+    "description": "A simple home-style version of pizza with approachable ingredients and balanced flavor.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredients for pizza",
+      "olive oil or butter",
+      "aromatics",
+      "seasoning",
+      "garnish"
+    ],
+    "steps": [
+      "Prepare the ingredients for the pizza and season them lightly.",
+      "Cook the aromatics first to build a flavor base.",
+      "Add the main ingredients and cook until balanced and well combined.",
+      "Finish with garnish and serve warm."
+    ]
+  },
+  {
+    "id": "pork_chop",
+    "description": "A simple home-style version of pork chop with approachable ingredients and balanced flavor.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredients for pork chop",
+      "olive oil or butter",
+      "aromatics",
+      "seasoning",
+      "garnish"
+    ],
+    "steps": [
+      "Prepare the ingredients for the pork chop and season them lightly.",
+      "Cook the aromatics first to build a flavor base.",
+      "Add the main ingredients and cook until balanced and well combined.",
+      "Finish with garnish and serve warm."
+    ]
+  },
+  {
+    "id": "poutine",
+    "description": "A simple home-style version of poutine with approachable ingredients and balanced flavor.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredients for poutine",
+      "olive oil or butter",
+      "aromatics",
+      "seasoning",
+      "garnish"
+    ],
+    "steps": [
+      "Prepare the ingredients for the poutine and season them lightly.",
+      "Cook the aromatics first to build a flavor base.",
+      "Add the main ingredients and cook until balanced and well combined.",
+      "Finish with garnish and serve warm."
+    ]
+  },
+  {
+    "id": "prime_rib",
+    "description": "A simple home-style version of prime rib with approachable ingredients and balanced flavor.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredients for prime rib",
+      "olive oil or butter",
+      "aromatics",
+      "seasoning",
+      "garnish"
+    ],
+    "steps": [
+      "Prepare the ingredients for the prime rib and season them lightly.",
+      "Cook the aromatics first to build a flavor base.",
+      "Add the main ingredients and cook until balanced and well combined.",
+      "Finish with garnish and serve warm."
+    ]
+  },
+  {
+    "id": "pulled_pork_sandwich",
+    "description": "A satisfying pulled pork sandwich layered for crisp edges, good texture, and balanced filling.",
+    "servings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 12,
+    "ingredients": [
+      "bread, wrap, or buns",
+      "main protein or filling",
+      "cheese if desired",
+      "fresh toppings",
+      "sauce or spread",
+      "butter or oil for cooking"
+    ],
+    "steps": [
+      "Prepare the filling and have all bread, buns, or wraps ready to assemble.",
+      "Layer the main filling with any cheese, vegetables, and sauce.",
+      "Toast, grill, or pan-cook until heated through and golden outside.",
+      "Slice and serve immediately while the texture is at its best."
+    ]
+  },
+  {
+    "id": "ramen",
+    "description": "A simple home-style version of ramen with approachable ingredients and balanced flavor.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredients for ramen",
+      "olive oil or butter",
+      "aromatics",
+      "seasoning",
+      "garnish"
+    ],
+    "steps": [
+      "Prepare the ingredients for the ramen and season them lightly.",
+      "Cook the aromatics first to build a flavor base.",
+      "Add the main ingredients and cook until balanced and well combined.",
+      "Finish with garnish and serve warm."
+    ]
+  },
+  {
+    "id": "ravioli",
+    "description": "A simple home-style version of ravioli with approachable ingredients and balanced flavor.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredients for ravioli",
+      "olive oil or butter",
+      "aromatics",
+      "seasoning",
+      "garnish"
+    ],
+    "steps": [
+      "Prepare the ingredients for the ravioli and season them lightly.",
+      "Cook the aromatics first to build a flavor base.",
+      "Add the main ingredients and cook until balanced and well combined.",
+      "Finish with garnish and serve warm."
+    ]
+  },
+  {
+    "id": "red_velvet_cake",
+    "description": "A bakery-style red velvet cake made to be rich, tender, and easy to portion.",
+    "servings": 8,
+    "prepMinutes": 20,
+    "cookMinutes": 30,
+    "ingredients": [
+      "2 cups flour",
+      "3/4 cup sugar",
+      "2 eggs",
+      "1/2 cup butter or oil",
+      "1 tsp vanilla",
+      "1 tsp baking powder"
+    ],
+    "steps": [
+      "Preheat the oven and prepare a greased cake tin or lined muffin tray.",
+      "Whisk the wet ingredients until smooth, then fold in the dry ingredients.",
+      "Pour the batter or filling into the prepared tin.",
+      "Bake until set and lightly golden on top.",
+      "Cool completely before slicing or frosting as desired."
+    ]
+  },
+  {
+    "id": "risotto",
+    "description": "A simple home-style version of risotto with approachable ingredients and balanced flavor.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredients for risotto",
+      "olive oil or butter",
+      "aromatics",
+      "seasoning",
+      "garnish"
+    ],
+    "steps": [
+      "Prepare the ingredients for the risotto and season them lightly.",
+      "Cook the aromatics first to build a flavor base.",
+      "Add the main ingredients and cook until balanced and well combined.",
+      "Finish with garnish and serve warm."
+    ]
+  },
+  {
+    "id": "samosa",
+    "description": "A simple home-style version of samosa with approachable ingredients and balanced flavor.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredients for samosa",
+      "olive oil or butter",
+      "aromatics",
+      "seasoning",
+      "garnish"
+    ],
+    "steps": [
+      "Prepare the ingredients for the samosa and season them lightly.",
+      "Cook the aromatics first to build a flavor base.",
+      "Add the main ingredients and cook until balanced and well combined.",
+      "Finish with garnish and serve warm."
+    ]
+  },
+  {
+    "id": "sashimi",
+    "description": "A bright, seafood-focused sashimi recipe with clean flavor and simple finishing.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 10,
+    "ingredients": [
+      "main seafood",
+      "citrus or light sauce",
+      "olive oil or sesame oil",
+      "herbs or scallions",
+      "salt and pepper",
+      "optional side or garnish"
+    ],
+    "steps": [
+      "Prepare the seafood carefully and season lightly so it stays the star.",
+      "Cook briefly or marinate, depending on the traditional style of the dish.",
+      "Add the sauce, citrus, or aromatics to balance richness and freshness.",
+      "Finish with herbs and serve straight away."
+    ]
+  },
+  {
+    "id": "scallops",
+    "description": "A simple home-style version of scallops with approachable ingredients and balanced flavor.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredients for scallops",
+      "olive oil or butter",
+      "aromatics",
+      "seasoning",
+      "garnish"
+    ],
+    "steps": [
+      "Prepare the ingredients for the scallops and season them lightly.",
+      "Cook the aromatics first to build a flavor base.",
+      "Add the main ingredients and cook until balanced and well combined.",
+      "Finish with garnish and serve warm."
+    ]
+  },
+  {
+    "id": "seaweed_salad",
+    "description": "A fresh, balanced seaweed salad built with simple ingredients and a bright dressing.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 0,
+    "ingredients": [
+      "4 cups mixed greens",
+      "1 cup key vegetables or toppings",
+      "1/2 cup protein or cheese",
+      "2 tbsp olive oil",
+      "1 tbsp lemon juice or vinegar",
+      "salt and pepper"
+    ],
+    "steps": [
+      "Arrange the main vegetables and greens in a large serving bowl or platter.",
+      "Add the cheese, protein, or crunchy toppings over the top.",
+      "Whisk together the dressing ingredients until balanced and glossy.",
+      "Dress just before serving and toss lightly so everything stays fresh."
+    ]
+  },
+  {
+    "id": "shrimp_and_grits",
+    "description": "A bright, seafood-focused shrimp and grits recipe with clean flavor and simple finishing.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 10,
+    "ingredients": [
+      "main seafood",
+      "citrus or light sauce",
+      "olive oil or sesame oil",
+      "herbs or scallions",
+      "salt and pepper",
+      "optional side or garnish"
+    ],
+    "steps": [
+      "Prepare the seafood carefully and season lightly so it stays the star.",
+      "Cook briefly or marinate, depending on the traditional style of the dish.",
+      "Add the sauce, citrus, or aromatics to balance richness and freshness.",
+      "Finish with herbs and serve straight away."
+    ]
+  },
+  {
+    "id": "spaghetti_bolognese",
+    "description": "A simple home-style version of spaghetti bolognese with approachable ingredients and balanced flavor.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredients for spaghetti bolognese",
+      "olive oil or butter",
+      "aromatics",
+      "seasoning",
+      "garnish"
+    ],
+    "steps": [
+      "Prepare the ingredients for the spaghetti bolognese and season them lightly.",
+      "Cook the aromatics first to build a flavor base.",
+      "Add the main ingredients and cook until balanced and well combined.",
+      "Finish with garnish and serve warm."
+    ]
+  },
+  {
+    "id": "spaghetti_carbonara",
+    "description": "A simple home-style version of spaghetti carbonara with approachable ingredients and balanced flavor.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredients for spaghetti carbonara",
+      "olive oil or butter",
+      "aromatics",
+      "seasoning",
+      "garnish"
+    ],
+    "steps": [
+      "Prepare the ingredients for the spaghetti carbonara and season them lightly.",
+      "Cook the aromatics first to build a flavor base.",
+      "Add the main ingredients and cook until balanced and well combined.",
+      "Finish with garnish and serve warm."
+    ]
+  },
+  {
+    "id": "spring_rolls",
+    "description": "A simple home-style version of spring rolls with approachable ingredients and balanced flavor.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredients for spring rolls",
+      "olive oil or butter",
+      "aromatics",
+      "seasoning",
+      "garnish"
+    ],
+    "steps": [
+      "Prepare the ingredients for the spring rolls and season them lightly.",
+      "Cook the aromatics first to build a flavor base.",
+      "Add the main ingredients and cook until balanced and well combined.",
+      "Finish with garnish and serve warm."
+    ]
+  },
+  {
+    "id": "steak",
+    "description": "A restaurant-inspired steak prepared simply so the main ingredient stays the focus.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main cut or portion",
+      "salt and pepper",
+      "olive oil or butter",
+      "1 shallot or herb garnish",
+      "acid or finishing sauce",
+      "optional side"
+    ],
+    "steps": [
+      "Pat the main ingredient dry and season it generously.",
+      "Cook or assemble according to the classic style of the dish, keeping the center tender.",
+      "Rest briefly if seared or roasted so the juices settle.",
+      "Finish with butter, herbs, or a light sauce and serve immediately."
+    ]
+  },
+  {
+    "id": "strawberry_shortcake",
+    "description": "A bakery-style strawberry shortcake made to be rich, tender, and easy to portion.",
+    "servings": 8,
+    "prepMinutes": 20,
+    "cookMinutes": 30,
+    "ingredients": [
+      "2 cups flour",
+      "3/4 cup sugar",
+      "2 eggs",
+      "1/2 cup butter or oil",
+      "1 tsp vanilla",
+      "1 tsp baking powder"
+    ],
+    "steps": [
+      "Preheat the oven and prepare a greased cake tin or lined muffin tray.",
+      "Whisk the wet ingredients until smooth, then fold in the dry ingredients.",
+      "Pour the batter or filling into the prepared tin.",
+      "Bake until set and lightly golden on top.",
+      "Cool completely before slicing or frosting as desired."
+    ]
+  },
+  {
+    "id": "sushi",
+    "description": "A simple home-style version of sushi with approachable ingredients and balanced flavor.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredients for sushi",
+      "olive oil or butter",
+      "aromatics",
+      "seasoning",
+      "garnish"
+    ],
+    "steps": [
+      "Prepare the ingredients for the sushi and season them lightly.",
+      "Cook the aromatics first to build a flavor base.",
+      "Add the main ingredients and cook until balanced and well combined.",
+      "Finish with garnish and serve warm."
+    ]
+  },
+  {
+    "id": "tacos",
+    "description": "A simple home-style version of tacos with approachable ingredients and balanced flavor.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredients for tacos",
+      "olive oil or butter",
+      "aromatics",
+      "seasoning",
+      "garnish"
+    ],
+    "steps": [
+      "Prepare the ingredients for the tacos and season them lightly.",
+      "Cook the aromatics first to build a flavor base.",
+      "Add the main ingredients and cook until balanced and well combined.",
+      "Finish with garnish and serve warm."
+    ]
+  },
+  {
+    "id": "takoyaki",
+    "description": "A simple home-style version of takoyaki with approachable ingredients and balanced flavor.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredients for takoyaki",
+      "olive oil or butter",
+      "aromatics",
+      "seasoning",
+      "garnish"
+    ],
+    "steps": [
+      "Prepare the ingredients for the takoyaki and season them lightly.",
+      "Cook the aromatics first to build a flavor base.",
+      "Add the main ingredients and cook until balanced and well combined.",
+      "Finish with garnish and serve warm."
+    ]
+  },
+  {
+    "id": "tiramisu",
+    "description": "A simple home-style version of tiramisu with approachable ingredients and balanced flavor.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredients for tiramisu",
+      "olive oil or butter",
+      "aromatics",
+      "seasoning",
+      "garnish"
+    ],
+    "steps": [
+      "Prepare the ingredients for the tiramisu and season them lightly.",
+      "Cook the aromatics first to build a flavor base.",
+      "Add the main ingredients and cook until balanced and well combined.",
+      "Finish with garnish and serve warm."
+    ]
+  },
+  {
+    "id": "tuna_tartare",
+    "description": "A restaurant-inspired tuna tartare prepared simply so the main ingredient stays the focus.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main cut or portion",
+      "salt and pepper",
+      "olive oil or butter",
+      "1 shallot or herb garnish",
+      "acid or finishing sauce",
+      "optional side"
+    ],
+    "steps": [
+      "Pat the main ingredient dry and season it generously.",
+      "Cook or assemble according to the classic style of the dish, keeping the center tender.",
+      "Rest briefly if seared or roasted so the juices settle.",
+      "Finish with butter, herbs, or a light sauce and serve immediately."
+    ]
+  },
+  {
+    "id": "waffles",
+    "description": "A simple home-style version of waffles with approachable ingredients and balanced flavor.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      "main ingredients for waffles",
+      "olive oil or butter",
+      "aromatics",
+      "seasoning",
+      "garnish"
+    ],
+    "steps": [
+      "Prepare the ingredients for the waffles and season them lightly.",
+      "Cook the aromatics first to build a flavor base.",
+      "Add the main ingredients and cook until balanced and well combined.",
+      "Finish with garnish and serve warm."
+    ]
+  }
+]

@@ -25,24 +25,28 @@ struct LibraryView: View {
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 14) {
 
-                    Button(action: {}) {
+                    NavigationLink {
+                        RecentView(logVM: logVM)
+                    } label: {
                         LibrarySectionCard(
-                            emoji: "📷",
+                            emoji: "🕐",
                             iconColor: Color(red: 0.30, green: 0.56, blue: 0.98),
-                            title: "Recent Scans",
-                            subtitle: "Items you've scanned recently",
-                            badge: "Coming Soon"
+                            title: "Recent",
+                            subtitle: "Foods you've viewed recently",
+                            badge: nil
                         )
                     }
                     .buttonStyle(ScaleButtonStyle(scale: 0.97))
 
-                    Button(action: {}) {
+                    NavigationLink {
+                        SavedFoodsView(logVM: logVM)
+                    } label: {
                         LibrarySectionCard(
                             emoji: "❤️",
                             iconColor: Color(red: 0.95, green: 0.34, blue: 0.34),
                             title: "Saved Foods",
                             subtitle: "Your favourites and custom items",
-                            badge: "Coming Soon"
+                            badge: nil
                         )
                     }
                     .buttonStyle(ScaleButtonStyle(scale: 0.97))
@@ -54,7 +58,7 @@ struct LibraryView: View {
                             emoji: "👨‍🍳",
                             iconColor: Color(red: 0.25, green: 0.72, blue: 0.55),
                             title: "Recipes",
-                            subtitle: "Browse and log 101 foods",
+                            subtitle: "Browse and log 101 recipes",
                             badge: nil
                         )
                     }
@@ -73,13 +77,15 @@ struct LibraryView: View {
                     }
                     .buttonStyle(ScaleButtonStyle(scale: 0.97))
 
-                    Button(action: {}) {
+                    NavigationLink {
+                        MacroCategoriesView(logVM: logVM)
+                    } label: {
                         LibrarySectionCard(
                             emoji: "📊",
                             iconColor: Color(red: 0.60, green: 0.38, blue: 0.95),
                             title: "Macro Categories",
                             subtitle: "Browse foods by protein, carbs & fat",
-                            badge: "Coming Soon"
+                            badge: nil
                         )
                     }
                     .buttonStyle(ScaleButtonStyle(scale: 0.97))

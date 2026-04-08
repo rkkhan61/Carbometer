@@ -9,6 +9,7 @@ struct FoodDetailView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var cs
     @State private var portion: PortionSize = .medium
+    @ObservedObject private var favorites: LibraryFavoritesStore = .shared
 
     private var pageBackground: Color {
         cs == .dark
@@ -37,6 +38,7 @@ struct FoodDetailView: View {
         .safeAreaInset(edge: .bottom) { Color.clear.frame(height: 108) }
         .background(pageBackground)
         .navigationBarTitleDisplayMode(.inline)
+        .onAppear { LibraryRecentStore.shared.record(entry.id) }
     }
 
     // MARK: - Hero
@@ -82,8 +84,21 @@ struct FoodDetailView: View {
                     .foregroundStyle(.secondary)
             }
             Spacer()
-            Text(entry.categoryEmoji)
-                .font(.system(size: 34))
+            VStack(spacing: 8) {
+                Text(entry.categoryEmoji)
+                    .font(.system(size: 34))
+                Button {
+                    favorites.toggle(entry.id)
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                } label: {
+                    Image(systemName: favorites.isFavorite(entry.id) ? "heart.fill" : "heart")
+                        .font(.system(size: 20, weight: .medium))
+                        .foregroundStyle(favorites.isFavorite(entry.id)
+                            ? Color(red: 0.95, green: 0.34, blue: 0.34)
+                            : Color.secondary)
+                }
+                .buttonStyle(.plain)
+            }
         }
     }
 

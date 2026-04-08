@@ -1,10 +1,6 @@
 import SwiftUI
 
 // MARK: - RecipesView
-//
-// Data source: Food101Service.shared.all (placeholder until recipes.json is added).
-// When recipes.json arrives, swap `RecipeItem` conformance and the `items` property —
-// everything else (grid, card, NavigationLink) stays unchanged.
 
 struct RecipesView: View {
     let logVM: LogViewModel
@@ -22,21 +18,27 @@ struct RecipesView: View {
             : Color(uiColor: .systemGroupedBackground)
     }
 
-    // ── Future swap point ────────────────────────────────────────────────────
-    // Replace this with a recipes-specific data source when recipes.json lands.
     private let items: [Food101Entry] = Food101Service.shared.all
-    // ────────────────────────────────────────────────────────────────────────
 
     var body: some View {
         ScrollView(showsIndicators: false) {
             LazyVGrid(columns: columns, spacing: 12) {
                 ForEach(items) { entry in
-                    NavigationLink {
-                        FoodDetailView(entry: entry, logVM: logVM)
-                    } label: {
-                        RecipeCard(entry: entry, cs: cs)
+                    if let recipe = RecipeService.shared.recipe(for: entry.id) {
+                        NavigationLink {
+                            RecipeDetailView(food: entry, recipe: recipe, logVM: logVM)
+                        } label: {
+                            RecipeCard(entry: entry, cs: cs)
+                        }
+                        .buttonStyle(.plain)
+                    } else {
+                        NavigationLink {
+                            FoodDetailView(entry: entry, logVM: logVM)
+                        } label: {
+                            RecipeCard(entry: entry, cs: cs)
+                        }
+                        .buttonStyle(.plain)
                     }
-                    .buttonStyle(.plain)
                 }
             }
             .padding(.horizontal, 16)
@@ -50,17 +52,18 @@ struct RecipesView: View {
     }
 }
 
-// MARK: - Recipe Card (visual only — no nutrition data)
+// MARK: - Recipe Card
 
 private struct RecipeCard: View {
     let entry: Food101Entry
     let cs: ColorScheme
 
+    @ObservedObject private var favorites: LibraryFavoritesStore = .shared
+
     private var surface: Color {
         cs == .dark ? Color(red: 0.14, green: 0.14, blue: 0.16) : .white
     }
 
-    // Subtle gradient behind the emoji so cards feel distinct
     private var heroGradient: LinearGradient {
         let base = cs == .dark
             ? Color(red: 0.17, green: 0.17, blue: 0.20)
@@ -73,23 +76,40 @@ private struct RecipeCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            // Hero — emoji-only, no numbers
-            ZStack {
-                if UIImage(named: entry.image) != nil {
-                    Image(entry.image)
-                        .resizable()
-                        .aspectRatio(contentMode: .fill)
-                        .frame(height: 130)
-                        .clipped()
-                } else {
-                    heroGradient.frame(height: 130)
-                    Text(entry.categoryEmoji)
-                        .font(.system(size: 52))
+            ZStack(alignment: .topTrailing) {
+                Group {
+                    if UIImage(named: entry.image) != nil {
+                        Image(entry.image)
+                            .resizable()
+                            .aspectRatio(contentMode: .fill)
+                            .frame(height: 130)
+                            .clipped()
+                    } else {
+                        ZStack {
+                            heroGradient.frame(height: 130)
+                            Text(entry.categoryEmoji).font(.system(size: 52))
+                        }
+                    }
                 }
+                .frame(height: 130)
+
+                // Heart overlay
+                Button {
+                    favorites.toggle(entry.id)
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                } label: {
+                    Image(systemName: favorites.isFavorite(entry.id) ? "heart.fill" : "heart")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(favorites.isFavorite(entry.id)
+                            ? Color(red: 0.95, green: 0.34, blue: 0.34)
+                            : .white)
+                        .shadow(color: .black.opacity(0.30), radius: 4)
+                        .padding(10)
+                }
+                .buttonStyle(.plain)
             }
             .frame(height: 130)
 
-            // Name only
             Text(entry.label)
                 .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(.primary)
