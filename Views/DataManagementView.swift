@@ -30,8 +30,9 @@ struct DataManagementView: View {
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 16)
-                .padding(.bottom, 36)
+                .padding(.bottom, 16)
             }
+            .safeAreaInset(edge: .bottom) { Color.clear.frame(height: 108) }
         }
         .background(pageBackground)
         .toolbar(.hidden, for: .navigationBar)

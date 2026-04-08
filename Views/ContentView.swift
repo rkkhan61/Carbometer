@@ -48,10 +48,6 @@ struct ContentView: View {
                     .toolbar(.hidden, for: .tabBar)
                     .tag(3)
             }
-            // Reserve space so scroll content doesn't hide under the floating bar
-            .safeAreaInset(edge: .bottom) {
-                Color.clear.frame(height: 96)
-            }
             .tint(.blue)
             .onChange(of: selectedTab) { _, newTab in
                 if newTab == 1 {

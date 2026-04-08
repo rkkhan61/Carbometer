@@ -36,8 +36,9 @@ struct DashboardView: View {
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 16)
-                .padding(.bottom, 28)
+                .padding(.bottom, 16)
             }
+            .safeAreaInset(edge: .bottom) { Color.clear.frame(height: 108) }
         }
         .background(pageBackground)
         .toolbar(.hidden, for: .navigationBar)
@@ -173,20 +174,36 @@ private struct CalorieCardView: View {
     private var progress: Double { min(Double(consumed) / Double(max(goal, 1)), 1) }
     private var displayCalories: Int { showConsumed ? consumed : remaining }
 
-    private var cardSurface: some ShapeStyle {
+    // Ring color shifts green → blue → orange → red as you approach/exceed goal
+    private var ringColor: Color {
+        switch progress {
+        case ..<0.50: return Color(red: 0.22, green: 0.70, blue: 0.44)
+        case ..<0.80: return Color(red: 0.30, green: 0.56, blue: 0.98)
+        case ..<1.00: return Color(red: 0.95, green: 0.55, blue: 0.15)
+        default:      return Color(red: 0.88, green: 0.27, blue: 0.27)
+        }
+    }
+
+    private var cardGradient: LinearGradient {
         cs == .dark
-            ? AnyShapeStyle(Color(white: 0.14))
-            : AnyShapeStyle(Color.white)
+            ? LinearGradient(
+                colors: [Color(white: 0.17), Color(white: 0.11)],
+                startPoint: .topLeading, endPoint: .bottomTrailing
+              )
+            : LinearGradient(
+                colors: [Color.white, Color(red: 0.96, green: 0.97, blue: 1.0)],
+                startPoint: .topLeading, endPoint: .bottomTrailing
+              )
     }
 
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 24)
-                .fill(cardSurface)
+                .fill(cardGradient)
                 .shadow(
-                    color: cs == .dark ? .black.opacity(0.45) : .black.opacity(0.07),
-                    radius: cs == .dark ? 10 : 14,
-                    y: cs == .dark ? 3 : 5
+                    color: cs == .dark ? .black.opacity(0.50) : Color.blue.opacity(0.09),
+                    radius: cs == .dark ? 12 : 18,
+                    y: cs == .dark ? 4 : 6
                 )
 
             HStack(spacing: 20) {
@@ -198,15 +215,14 @@ private struct CalorieCardView: View {
                 } label: {
                     ZStack {
                         Circle()
-                            .stroke(Color.gray.opacity(cs == .dark ? 0.18 : 0.10), lineWidth: 15)
+                            .stroke(ringColor.opacity(cs == .dark ? 0.13 : 0.09), lineWidth: 15)
                         Circle()
                             .trim(from: 0, to: progress)
-                            .stroke(
-                                Color.blue,
-                                style: StrokeStyle(lineWidth: 15, lineCap: .round)
-                            )
+                            .stroke(ringColor, style: StrokeStyle(lineWidth: 15, lineCap: .round))
                             .rotationEffect(.degrees(-90))
+                            .shadow(color: ringColor.opacity(0.38), radius: 6, y: 2)
                             .animation(.easeInOut(duration: 0.4), value: progress)
+                            .animation(.easeInOut(duration: 0.5), value: ringColor)
                         VStack(spacing: 2) {
                             Text("\(displayCalories)")
                                 .font(.system(size: 26, weight: .bold, design: .rounded))
