@@ -17,7 +17,7 @@ struct ProfileSettingsView: View {
     @State private var weightLbStr: String = ""
 
     // Other metrics
-    @State private var ageStr: String = "28"
+    @State private var ageStr: String = "25"
     @State private var selectedSex: Int = 0
 
     @State private var showSavedBadge = false

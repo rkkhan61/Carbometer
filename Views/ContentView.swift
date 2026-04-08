@@ -44,6 +44,10 @@ struct ContentView: View {
                     .toolbar(.hidden, for: .tabBar)
                     .tag(2)
 
+                NavigationStack { LibraryView() }
+                    .toolbar(.hidden, for: .tabBar)
+                    .tag(4)
+
                 NavigationStack { SettingsView() }
                     .toolbar(.hidden, for: .tabBar)
                     .tag(3)
@@ -97,7 +101,7 @@ private struct FloatingTabBar: View {
         TabSpec(tag: 2, icon: "chart.bar.fill",  label: "Progress"),
     ]
     private let rightTabs: [TabSpec] = [
-        TabSpec(tag: 4, icon: "square.grid.2x2", label: "Explore", isEnabled: false), // future tab
+        TabSpec(tag: 4, icon: "books.vertical.fill", label: "Library"),
         TabSpec(tag: 3, icon: "gearshape.fill",  label: "Settings"),
     ]
 
