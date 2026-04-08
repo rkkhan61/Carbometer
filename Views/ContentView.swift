@@ -33,8 +33,8 @@ struct ContentView: View {
     private var mainTabs: some View {
         ZStack(alignment: .bottom) {
             TabView(selection: $selectedTab) {
-                // Home — no deep navigation
-                NavigationStack { DashboardView() }
+                // Home
+                NavigationStack(path: $navigator.homePath) { DashboardView() }
                     .toolbar(.hidden, for: .tabBar)
                     .tag(0)
 
@@ -42,8 +42,8 @@ struct ContentView: View {
                     .toolbar(.hidden, for: .tabBar)
                     .tag(1)
 
-                // Progress — no deep navigation
-                NavigationStack { ProgressScreenView() }
+                // Progress
+                NavigationStack(path: $navigator.progressPath) { ProgressScreenView() }
                     .toolbar(.hidden, for: .tabBar)
                     .tag(2)
 
@@ -52,9 +52,8 @@ struct ContentView: View {
                     .toolbar(.hidden, for: .tabBar)
                     .tag(4)
 
-                // Settings — one level deep, no @StateObject → int-ID reset is safe
-                NavigationStack { SettingsView() }
-                    .id(navigator.settingsReset)
+                // Settings — NavigationPath for reliable pop-to-root (no .id() hack)
+                NavigationStack(path: $navigator.settingsPath) { SettingsView() }
                     .toolbar(.hidden, for: .tabBar)
                     .tag(3)
             }

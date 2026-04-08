@@ -53,11 +53,12 @@ private struct HomeHeaderView: View {
     var body: some View {
         HStack(spacing: 10) {
             ZStack {
-                Circle()
-                    .fill(Color.blue.opacity(cs == .dark ? 0.18 : 0.10))
-                    .frame(width: 36, height: 36)
-                Text("🍴")
-                    .font(.system(size: 18))
+                Image("carbometer_icon")
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 30, height: 30)
+                    .clipShape(RoundedRectangle(cornerRadius: 8))
+                    .shadow(color: .black.opacity(0.15), radius: 3, y: 1)
             }
 
             VStack(alignment: .leading, spacing: 1) {

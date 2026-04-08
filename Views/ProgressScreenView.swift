@@ -54,9 +54,8 @@ struct ProgressScreenView: View {
 private struct ProgressPageHeaderView: View {
     var body: some View {
         HStack(spacing: 10) {
-            Image(systemName: "chart.bar.fill")
-                .font(.system(size: 26, weight: .semibold))
-                .foregroundStyle(.tertiary)
+            Text("📈")
+                .font(.system(size: 24))
 
             Text("Progress")
                 .font(.system(size: 22, weight: .bold, design: .rounded))

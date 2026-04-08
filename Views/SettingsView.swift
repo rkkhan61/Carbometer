@@ -1,5 +1,12 @@
 import SwiftUI
 
+enum SettingsRoute: Hashable {
+    case goals
+    case bodyMetrics
+    case appearance
+    case dataManagement
+}
+
 struct SettingsView: View {
     @EnvironmentObject private var appState: AppState
     @Environment(\.colorScheme) private var colorScheme
@@ -23,13 +30,23 @@ struct SettingsView: View {
                 .padding(.top, 16)
                 .padding(.bottom, 16)
             }
-            .safeAreaInset(edge: .bottom) { Color.clear.frame(height: 108) }
+            .safeAreaInset(edge: .bottom) { Color.clear.frame(height: 132) }
         }
         .background(pageBackground)
         .toolbar(.hidden, for: .navigationBar)
+        .navigationDestination(for: SettingsRoute.self) { route in
+            switch route {
+            case .goals:
+                GoalsSettingsView()
+            case .bodyMetrics:
+                ProfileSettingsView()
+            case .appearance:
+                AppearanceSettingsView()
+            case .dataManagement:
+                DataManagementView()
+            }
+        }
     }
-
-    // MARK: - Background
 
     private var pageBackground: Color {
         colorScheme == .dark
@@ -37,13 +54,10 @@ struct SettingsView: View {
             : Color(uiColor: .systemGroupedBackground)
     }
 
-    // MARK: - Header
-
     private var settingsHeader: some View {
         HStack(spacing: 10) {
-            Image(systemName: "gearshape.fill")
-                .font(.system(size: 26, weight: .semibold))
-                .foregroundStyle(.tertiary)
+            Text("⚙️")
+                .font(.system(size: 24))
 
             Text("Settings")
                 .font(.system(size: 22, weight: .bold, design: .rounded))
@@ -52,8 +66,6 @@ struct SettingsView: View {
             Spacer()
         }
     }
-
-    // MARK: - Hero Card
 
     private var heroCard: some View {
         ZStack {
@@ -93,15 +105,13 @@ struct SettingsView: View {
         }
     }
 
-    // MARK: - Section: Goals & Tracking
-
     private var trackingSection: some View {
         SettingsSectionGroup(title: "Goals & Tracking") {
             SettingsNavRow(
                 emoji: "🎯",
                 title: "Nutrition Goals",
                 subtitle: "Daily calories & macro targets",
-                destination: GoalsSettingsView()
+                route: .goals
             )
 
             Divider()
@@ -112,12 +122,10 @@ struct SettingsView: View {
                 emoji: "⚖️",
                 title: "Body Metrics",
                 subtitle: "Height, weight, age & sex",
-                destination: ProfileSettingsView()
+                route: .bodyMetrics
             )
         }
     }
-
-    // MARK: - Section: App
 
     private var appSection: some View {
         SettingsSectionGroup(title: "App") {
@@ -125,7 +133,7 @@ struct SettingsView: View {
                 emoji: "🪞",
                 title: "Appearance",
                 subtitle: "Light, dark, or system theme",
-                destination: AppearanceSettingsView()
+                route: .appearance
             )
 
             Divider()
@@ -136,13 +144,11 @@ struct SettingsView: View {
                 emoji: "💾",
                 title: "Data Management",
                 subtitle: "Export, clear & manage logs",
-                destination: DataManagementView()
+                route: .dataManagement
             )
         }
     }
 }
-
-// MARK: - Section Group
 
 private struct SettingsSectionGroup<Content: View>: View {
     let title: String
@@ -175,28 +181,14 @@ private struct SettingsSectionGroup<Content: View>: View {
     }
 }
 
-// MARK: - Navigation Row
-
-private struct SettingsNavRow<D: View>: View {
+private struct SettingsNavRow: View {
     let emoji: String
     let title: String
     let subtitle: String?
-    let destination: D
-
-    init(
-        emoji: String,
-        title: String,
-        subtitle: String? = nil,
-        destination: D
-    ) {
-        self.emoji = emoji
-        self.title = title
-        self.subtitle = subtitle
-        self.destination = destination
-    }
+    let route: SettingsRoute
 
     var body: some View {
-        NavigationLink(destination: destination) {
+        NavigationLink(value: route) {
             HStack(spacing: 14) {
                 Text(emoji)
                     .font(.system(size: 20))
@@ -226,8 +218,6 @@ private struct SettingsNavRow<D: View>: View {
         .buttonStyle(.plain)
     }
 }
-
-// MARK: - Preview
 
 #Preview {
     NavigationStack {

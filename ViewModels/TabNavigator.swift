@@ -2,19 +2,22 @@ import SwiftUI
 
 // MARK: - TabNavigator
 //
-// Owns the navigation path for tabs that have deep push navigation.
-// • Library  → NavigationPath: smooth animated pop-to-root via path reset
-// • Settings → Int reset ID:   one-level-deep, no @StateObject, .id() reset is safe
-// • Home / Progress have no push navigation so no path is needed.
+// One NavigationPath per navigable tab.
+// Resetting a path pops smoothly back to root (same animation as normal back navigation).
+// Tags: 0 = Home, 2 = Progress, 3 = Settings, 4 = Library
 
 final class TabNavigator: ObservableObject {
-    @Published var libraryPath   = NavigationPath()
-    @Published var settingsReset = 0
+    @Published var homePath     = NavigationPath()
+    @Published var progressPath = NavigationPath()
+    @Published var settingsPath = NavigationPath()
+    @Published var libraryPath  = NavigationPath()
 
     func popToRoot(tab: Int) {
         switch tab {
-        case 4: libraryPath   = NavigationPath()
-        case 3: settingsReset += 1
+        case 0: homePath     = NavigationPath()
+        case 2: progressPath = NavigationPath()
+        case 3: settingsPath = NavigationPath()
+        case 4: libraryPath  = NavigationPath()
         default: break
         }
     }
