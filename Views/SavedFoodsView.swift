@@ -3,8 +3,6 @@ import SwiftUI
 // MARK: - SavedFoodsView
 
 struct SavedFoodsView: View {
-    let logVM: LogViewModel
-
     @ObservedObject private var favorites: LibraryFavoritesStore = .shared
     @Environment(\.colorScheme) private var cs
 
@@ -25,9 +23,7 @@ struct SavedFoodsView: View {
             } else {
                 LazyVStack(spacing: 8) {
                     ForEach(savedFoods) { entry in
-                        NavigationLink {
-                            FoodDetailView(entry: entry, logVM: logVM)
-                        } label: {
+                        NavigationLink(value: LibraryRoute.foodDetail(entry.id)) {
                             SavedFoodRow(entry: entry, cs: cs)
                         }
                         .buttonStyle(.plain)
@@ -102,6 +98,7 @@ private struct SavedFoodRow: View {
 
             Spacer()
 
+            // Heart button — unfavourites inline without triggering navigation
             Button {
                 favorites.toggle(entry.id)
                 UIImpactFeedbackGenerator(style: .light).impactOccurred()
@@ -128,7 +125,7 @@ private struct SavedFoodRow: View {
 // MARK: - Preview
 
 #Preview {
-    NavigationStack {
-        SavedFoodsView(logVM: LogViewModel(appState: AppState()))
-    }
+    NavigationStack { SavedFoodsView() }
+        .environmentObject(AppState())
+        .environmentObject(TabNavigator())
 }

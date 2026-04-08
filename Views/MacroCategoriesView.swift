@@ -2,7 +2,7 @@ import SwiftUI
 
 // MARK: - Macro Category Model
 
-enum MacroCategory: String, CaseIterable, Identifiable {
+enum MacroCategory: String, CaseIterable, Identifiable, Hashable {
     case highProtein = "High Protein"
     case lowCarb     = "Low Carb"
     case healthyFats = "Healthy Fats"
@@ -51,8 +51,6 @@ enum MacroCategory: String, CaseIterable, Identifiable {
 // MARK: - MacroCategoriesView
 
 struct MacroCategoriesView: View {
-    let logVM: LogViewModel
-
     @Environment(\.colorScheme) private var cs
 
     private var pageBackground: Color {
@@ -65,9 +63,7 @@ struct MacroCategoriesView: View {
         ScrollView(showsIndicators: false) {
             VStack(spacing: 14) {
                 ForEach(MacroCategory.allCases) { category in
-                    NavigationLink {
-                        MacroCategoryFoodsView(category: category, logVM: logVM)
-                    } label: {
+                    NavigationLink(value: LibraryRoute.macroCategory(category)) {
                         MacroCategoryCard(category: category)
                     }
                     .buttonStyle(ScaleButtonStyle(scale: 0.97))
@@ -123,7 +119,7 @@ private struct MacroCategoryCard: View {
                 Text("\(count)")
                     .font(.system(size: 17, weight: .bold, design: .rounded))
                     .foregroundStyle(category.accentColor)
-                Text("foods")
+                Text("items")
                     .font(.system(size: 10, weight: .medium))
                     .foregroundStyle(.secondary)
             }
@@ -148,7 +144,6 @@ private struct MacroCategoryCard: View {
 
 struct MacroCategoryFoodsView: View {
     let category: MacroCategory
-    let logVM: LogViewModel
 
     @Environment(\.colorScheme) private var cs
 
@@ -168,9 +163,7 @@ struct MacroCategoryFoodsView: View {
         ScrollView(showsIndicators: false) {
             LazyVStack(spacing: 8) {
                 ForEach(foods) { entry in
-                    NavigationLink {
-                        FoodDetailView(entry: entry, logVM: logVM)
-                    } label: {
+                    NavigationLink(value: LibraryRoute.foodDetail(entry.id)) {
                         MacroFoodRow(entry: entry, category: category, cs: cs)
                     }
                     .buttonStyle(.plain)
@@ -261,7 +254,7 @@ private struct MacroFoodRow: View {
 // MARK: - Preview
 
 #Preview {
-    NavigationStack {
-        MacroCategoriesView(logVM: LogViewModel(appState: AppState()))
-    }
+    NavigationStack { MacroCategoriesView() }
+        .environmentObject(AppState())
+        .environmentObject(TabNavigator())
 }

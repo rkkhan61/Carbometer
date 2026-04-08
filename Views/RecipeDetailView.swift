@@ -265,7 +265,7 @@ struct RecipeDetailView: View {
             nutRow(emoji: "🔥", label: "Calories", value: "\(nutrition.calories)", unit: "kcal",
                    accent: Color(red: 0.98, green: 0.55, blue: 0.15), prominent: true)
             Divider().padding(.leading, 52).opacity(cs == .dark ? 0.12 : 0.20)
-            nutRow(emoji: "💪", label: "Protein", value: fmt(nutrition.protein), unit: "g",
+            nutRow(emoji: "🥩", label: "Protein", value: fmt(nutrition.protein), unit: "g",
                    accent: Color(red: 0.30, green: 0.56, blue: 0.98), prominent: false)
             Divider().padding(.leading, 52).opacity(cs == .dark ? 0.12 : 0.20)
             nutRow(emoji: "🍞", label: "Carbs", value: fmt(nutrition.carbs), unit: "g",

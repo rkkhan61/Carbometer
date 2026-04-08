@@ -3,13 +3,12 @@ import SwiftUI
 // MARK: - RecipesView
 
 struct RecipesView: View {
-    let logVM: LogViewModel
-
     @Environment(\.colorScheme) private var cs
+    @State private var searchText = ""
 
     private let columns = [
-        GridItem(.flexible(), spacing: 12),
-        GridItem(.flexible(), spacing: 12)
+        GridItem(.flexible(), spacing: 16),
+        GridItem(.flexible(), spacing: 16)
     ]
 
     private var pageBackground: Color {
@@ -18,37 +17,37 @@ struct RecipesView: View {
             : Color(uiColor: .systemGroupedBackground)
     }
 
-    private let items: [Food101Entry] = Food101Service.shared.all
+    private var filtered: [Food101Entry] {
+        let q = searchText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        guard !q.isEmpty else { return Food101Service.shared.all }
+        return Food101Service.shared.all.filter { $0.label.lowercased().contains(q) }
+    }
 
     var body: some View {
         ScrollView(showsIndicators: false) {
-            LazyVGrid(columns: columns, spacing: 12) {
-                ForEach(items) { entry in
-                    if let recipe = RecipeService.shared.recipe(for: entry.id) {
-                        NavigationLink {
-                            RecipeDetailView(food: entry, recipe: recipe, logVM: logVM)
-                        } label: {
-                            RecipeCard(entry: entry, cs: cs)
-                        }
-                        .buttonStyle(.plain)
-                    } else {
-                        NavigationLink {
-                            FoodDetailView(entry: entry, logVM: logVM)
-                        } label: {
-                            RecipeCard(entry: entry, cs: cs)
-                        }
-                        .buttonStyle(.plain)
+            LazyVGrid(columns: columns, spacing: 16) {
+                ForEach(filtered) { entry in
+                    let route: LibraryRoute = RecipeService.shared.recipe(for: entry.id) != nil
+                        ? .recipeDetail(entry.id)
+                        : .foodDetail(entry.id)
+                    NavigationLink(value: route) {
+                        RecipeCard(entry: entry)
                     }
+                    .buttonStyle(.plain)
                 }
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, 18)
             .padding(.top, 14)
-            .padding(.bottom, 16)
+            .padding(.bottom, 24)
         }
         .safeAreaInset(edge: .bottom) { Color.clear.frame(height: 108) }
         .background(pageBackground)
         .navigationTitle("Recipes")
         .navigationBarTitleDisplayMode(.large)
+        .searchable(
+            text: $searchText,
+            prompt: "Search \(Food101Service.shared.all.count) recipes…"
+        )
     }
 }
 
@@ -56,75 +55,83 @@ struct RecipesView: View {
 
 private struct RecipeCard: View {
     let entry: Food101Entry
-    let cs: ColorScheme
 
+    @Environment(\.colorScheme) private var cs
     @ObservedObject private var favorites: LibraryFavoritesStore = .shared
 
     private var surface: Color {
         cs == .dark ? Color(red: 0.14, green: 0.14, blue: 0.16) : .white
     }
 
-    private var heroGradient: LinearGradient {
-        let base = cs == .dark
-            ? Color(red: 0.17, green: 0.17, blue: 0.20)
-            : Color(red: 0.95, green: 0.95, blue: 0.97)
-        let deep = cs == .dark
-            ? Color(red: 0.12, green: 0.12, blue: 0.15)
-            : Color(red: 0.88, green: 0.88, blue: 0.93)
-        return LinearGradient(colors: [base, deep], startPoint: .top, endPoint: .bottom)
+    private var placeholderGradient: LinearGradient {
+        LinearGradient(
+            colors: cs == .dark
+                ? [Color(red: 0.18, green: 0.18, blue: 0.22), Color(red: 0.12, green: 0.12, blue: 0.16)]
+                : [Color(red: 0.94, green: 0.94, blue: 0.97), Color(red: 0.87, green: 0.87, blue: 0.92)],
+            startPoint: .top,
+            endPoint: .bottom
+        )
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
+
+            // ── Hero ──────────────────────────────────────────────────────────
             ZStack(alignment: .topTrailing) {
-                Group {
+                // Image or emoji placeholder — frame + clipped on the ZStack prevents overflow
+                ZStack {
                     if UIImage(named: entry.image) != nil {
                         Image(entry.image)
                             .resizable()
                             .aspectRatio(contentMode: .fill)
-                            .frame(height: 130)
-                            .clipped()
                     } else {
-                        ZStack {
-                            heroGradient.frame(height: 130)
-                            Text(entry.categoryEmoji).font(.system(size: 52))
-                        }
+                        placeholderGradient
+                        Text(entry.categoryEmoji)
+                            .font(.system(size: 52))
                     }
                 }
-                .frame(height: 130)
+                .frame(maxWidth: .infinity)
+                .frame(height: 160)
+                .clipped()
 
-                // Heart overlay
+                // Heart toggle — floats over image
                 Button {
                     favorites.toggle(entry.id)
                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
                 } label: {
-                    Image(systemName: favorites.isFavorite(entry.id) ? "heart.fill" : "heart")
-                        .font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(favorites.isFavorite(entry.id)
-                            ? Color(red: 0.95, green: 0.34, blue: 0.34)
-                            : .white)
-                        .shadow(color: .black.opacity(0.30), radius: 4)
-                        .padding(10)
+                    ZStack {
+                        Circle()
+                            .fill(.black.opacity(0.28))
+                            .frame(width: 30, height: 30)
+                        Image(systemName: favorites.isFavorite(entry.id) ? "heart.fill" : "heart")
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(
+                                favorites.isFavorite(entry.id)
+                                    ? Color(red: 0.95, green: 0.34, blue: 0.34)
+                                    : .white
+                            )
+                    }
                 }
                 .buttonStyle(.plain)
+                .padding(10)
             }
-            .frame(height: 130)
 
+            // ── Title ─────────────────────────────────────────────────────────
             Text(entry.label)
                 .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(.primary)
                 .lineLimit(2)
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
-                .padding(.horizontal, 11)
+                .padding(.horizontal, 12)
                 .padding(.top, 10)
-                .padding(.bottom, 12)
+                .padding(.bottom, 13)
         }
         .background(surface)
-        .clipShape(RoundedRectangle(cornerRadius: 14))
+        .clipShape(RoundedRectangle(cornerRadius: 16))
         .shadow(
-            color: cs == .dark ? .black.opacity(0.30) : .black.opacity(0.07),
-            radius: 8, y: 2
+            color: cs == .dark ? .black.opacity(0.32) : .black.opacity(0.08),
+            radius: 10, y: 3
         )
     }
 }
@@ -132,7 +139,7 @@ private struct RecipeCard: View {
 // MARK: - Preview
 
 #Preview {
-    NavigationStack {
-        RecipesView(logVM: LogViewModel(appState: AppState()))
-    }
+    NavigationStack { RecipesView() }
+        .environmentObject(AppState())
+        .environmentObject(TabNavigator())
 }

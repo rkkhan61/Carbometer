@@ -3,8 +3,6 @@ import SwiftUI
 // MARK: - RecentView
 
 struct RecentView: View {
-    let logVM: LogViewModel
-
     @ObservedObject private var recents: LibraryRecentStore = .shared
     @Environment(\.colorScheme) private var cs
 
@@ -27,9 +25,7 @@ struct RecentView: View {
             } else {
                 LazyVStack(spacing: 8) {
                     ForEach(recentFoods) { entry in
-                        NavigationLink {
-                            FoodDetailView(entry: entry, logVM: logVM)
-                        } label: {
+                        NavigationLink(value: LibraryRoute.foodDetail(entry.id)) {
                             RecentFoodRow(entry: entry, cs: cs)
                         }
                         .buttonStyle(.plain)
@@ -139,7 +135,7 @@ private struct RecentFoodRow: View {
 // MARK: - Preview
 
 #Preview {
-    NavigationStack {
-        RecentView(logVM: LogViewModel(appState: AppState()))
-    }
+    NavigationStack { RecentView() }
+        .environmentObject(AppState())
+        .environmentObject(TabNavigator())
 }

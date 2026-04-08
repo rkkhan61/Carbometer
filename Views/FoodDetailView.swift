@@ -158,7 +158,7 @@ struct FoodDetailView: View {
             Divider().padding(.leading, 52).opacity(cs == .dark ? 0.12 : 0.20)
 
             nutritionRow(
-                emoji: "💪",
+                emoji: "🥩",
                 label: "Protein",
                 value: macroString(nutrition.protein),
                 unit: "g",

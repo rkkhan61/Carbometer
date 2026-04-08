@@ -1,5 +1,23 @@
 import SwiftUI
 
+// MARK: - Library Navigation Route
+//
+// All push navigation inside the Library tab flows through this single enum.
+// Every view in the stack uses NavigationLink(value: LibraryRoute.xxx) and the
+// single .navigationDestination(for: LibraryRoute.self) handler below resolves them.
+// This lets TabNavigator reset the NavigationPath to pop everything to root smoothly.
+
+enum LibraryRoute: Hashable {
+    case recipes
+    case foodDatabase
+    case savedFoods
+    case recent
+    case macroCategories
+    case macroCategory(MacroCategory)
+    case foodDetail(String)    // food.id
+    case recipeDetail(String)  // food.id == recipe.id
+}
+
 // MARK: - LibraryView
 
 struct LibraryView: View {
@@ -24,67 +42,56 @@ struct LibraryView: View {
 
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 14) {
-
-                    NavigationLink {
-                        RecentView(logVM: logVM)
-                    } label: {
+                    NavigationLink(value: LibraryRoute.recent) {
                         LibrarySectionCard(
                             emoji: "🕐",
                             iconColor: Color(red: 0.30, green: 0.56, blue: 0.98),
                             title: "Recent",
-                            subtitle: "Foods you've viewed recently",
+                            subtitle: "Food items you've viewed recently",
                             badge: nil
                         )
                     }
                     .buttonStyle(ScaleButtonStyle(scale: 0.97))
 
-                    NavigationLink {
-                        SavedFoodsView(logVM: logVM)
-                    } label: {
+                    NavigationLink(value: LibraryRoute.savedFoods) {
                         LibrarySectionCard(
                             emoji: "❤️",
                             iconColor: Color(red: 0.95, green: 0.34, blue: 0.34),
-                            title: "Saved Foods",
+                            title: "Favourite Foods",
                             subtitle: "Your favourites and custom items",
                             badge: nil
                         )
                     }
                     .buttonStyle(ScaleButtonStyle(scale: 0.97))
 
-                    NavigationLink {
-                        RecipesView(logVM: logVM)
-                    } label: {
+                    NavigationLink(value: LibraryRoute.recipes) {
                         LibrarySectionCard(
                             emoji: "👨‍🍳",
                             iconColor: Color(red: 0.25, green: 0.72, blue: 0.55),
                             title: "Recipes",
-                            subtitle: "Browse and log 101 recipes",
+                            subtitle: "Browse and log your fave recipes",
                             badge: nil
                         )
                     }
                     .buttonStyle(ScaleButtonStyle(scale: 0.97))
 
-                    NavigationLink {
-                        FoodDatabaseView(logVM: logVM)
-                    } label: {
+                    NavigationLink(value: LibraryRoute.foodDatabase) {
                         LibrarySectionCard(
                             emoji: "🔍",
                             iconColor: Color(red: 0.98, green: 0.62, blue: 0.18),
                             title: "Food Database",
-                            subtitle: "Search and log from 101 foods",
+                            subtitle: "Search the food database",
                             badge: nil
                         )
                     }
                     .buttonStyle(ScaleButtonStyle(scale: 0.97))
 
-                    NavigationLink {
-                        MacroCategoriesView(logVM: logVM)
-                    } label: {
+                    NavigationLink(value: LibraryRoute.macroCategories) {
                         LibrarySectionCard(
                             emoji: "📊",
                             iconColor: Color(red: 0.60, green: 0.38, blue: 0.95),
                             title: "Macro Categories",
-                            subtitle: "Browse foods by protein, carbs & fat",
+                            subtitle: "Browse foods by their macros",
                             badge: nil
                         )
                     }
@@ -99,6 +106,39 @@ struct LibraryView: View {
         .background(pageBackground)
         .toolbar(.hidden, for: .navigationBar)
         .onAppear { logVM.appState = appState }
+        // Single destination handler for the entire Library navigation stack
+        .navigationDestination(for: LibraryRoute.self) { route in
+            libraryDestination(route)
+        }
+    }
+
+    // MARK: - Destination resolver
+
+    @ViewBuilder
+    private func libraryDestination(_ route: LibraryRoute) -> some View {
+        switch route {
+        case .recent:
+            RecentView()
+        case .savedFoods:
+            SavedFoodsView()
+        case .recipes:
+            RecipesView()
+        case .foodDatabase:
+            FoodDatabaseView()
+        case .macroCategories:
+            MacroCategoriesView()
+        case .macroCategory(let cat):
+            MacroCategoryFoodsView(category: cat)
+        case .foodDetail(let id):
+            if let food = Food101Service.shared.all.first(where: { $0.id == id }) {
+                FoodDetailView(entry: food, logVM: logVM)
+            }
+        case .recipeDetail(let id):
+            if let food = Food101Service.shared.all.first(where: { $0.id == id }),
+               let recipe = RecipeService.shared.recipe(for: id) {
+                RecipeDetailView(food: food, recipe: recipe, logVM: logVM)
+            }
+        }
     }
 }
 
@@ -121,8 +161,6 @@ private struct LibraryHeaderView: View {
 
 // MARK: - Section Card
 
-// Caller provides tap behaviour (NavigationLink or Button).
-// `emoji` is rendered as Text; `iconColor` tints the bubble background.
 struct LibrarySectionCard: View {
     let emoji: String
     let iconColor: Color
@@ -194,4 +232,6 @@ struct LibrarySectionCard: View {
 
 #Preview {
     NavigationStack { LibraryView() }
+        .environmentObject(AppState())
+        .environmentObject(TabNavigator())
 }

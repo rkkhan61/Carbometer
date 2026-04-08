@@ -3,8 +3,6 @@ import SwiftUI
 // MARK: - FoodDatabaseView
 
 struct FoodDatabaseView: View {
-    let logVM: LogViewModel
-
     @Environment(\.colorScheme) private var cs
     @State private var searchText = ""
 
@@ -22,9 +20,7 @@ struct FoodDatabaseView: View {
         ScrollView(showsIndicators: false) {
             LazyVStack(spacing: 8) {
                 ForEach(filtered) { entry in
-                    NavigationLink {
-                        FoodDetailView(entry: entry, logVM: logVM)
-                    } label: {
+                    NavigationLink(value: LibraryRoute.foodDetail(entry.id)) {
                         FoodDatabaseRow(entry: entry, cs: cs)
                     }
                     .buttonStyle(.plain)
@@ -54,7 +50,6 @@ private struct FoodDatabaseRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            // Thumbnail / emoji
             ZStack {
                 RoundedRectangle(cornerRadius: 10)
                     .fill(cs == .dark
@@ -74,7 +69,6 @@ private struct FoodDatabaseRow: View {
                 }
             }
 
-            // Name + category
             VStack(alignment: .leading, spacing: 3) {
                 Text(entry.label)
                     .font(.system(size: 15, weight: .semibold))
@@ -87,7 +81,6 @@ private struct FoodDatabaseRow: View {
 
             Spacer()
 
-            // Calorie + chevron
             VStack(alignment: .trailing, spacing: 2) {
                 Text("\(entry.medium.calories)")
                     .font(.system(size: 15, weight: .bold, design: .rounded))
@@ -116,7 +109,7 @@ private struct FoodDatabaseRow: View {
 // MARK: - Preview
 
 #Preview {
-    NavigationStack {
-        FoodDatabaseView(logVM: LogViewModel(appState: AppState()))
-    }
+    NavigationStack { FoodDatabaseView() }
+        .environmentObject(AppState())
+        .environmentObject(TabNavigator())
 }

@@ -3,12 +3,13 @@ import SwiftUI
 // MARK: - ContentView
 
 struct ContentView: View {
-    @StateObject private var appState = AppState()
-    @StateObject private var vm = LogViewModel(appState: AppState())
+    @StateObject private var appState  = AppState()
+    @StateObject private var vm        = LogViewModel(appState: AppState())
+    @StateObject private var navigator = TabNavigator()
 
-    @State private var showingWelcome = true
-    @State private var selectedTab = 0
-    @State private var showAddOptions = false
+    @State private var showingWelcome  = true
+    @State private var selectedTab     = 0
+    @State private var showAddOptions  = false
 
     var body: some View {
         Group {
@@ -23,6 +24,7 @@ struct ContentView: View {
             }
         }
         .environmentObject(appState)
+        .environmentObject(navigator)
         .onAppear { vm.appState = appState }
     }
 
@@ -30,8 +32,8 @@ struct ContentView: View {
 
     private var mainTabs: some View {
         ZStack(alignment: .bottom) {
-            // Native TabView manages NavigationStack state correctly
             TabView(selection: $selectedTab) {
+                // Home — no deep navigation
                 NavigationStack { DashboardView() }
                     .toolbar(.hidden, for: .tabBar)
                     .tag(0)
@@ -40,15 +42,19 @@ struct ContentView: View {
                     .toolbar(.hidden, for: .tabBar)
                     .tag(1)
 
+                // Progress — no deep navigation
                 NavigationStack { ProgressScreenView() }
                     .toolbar(.hidden, for: .tabBar)
                     .tag(2)
 
-                NavigationStack { LibraryView() }
+                // Library — NavigationPath enables smooth animated pop-to-root
+                NavigationStack(path: $navigator.libraryPath) { LibraryView() }
                     .toolbar(.hidden, for: .tabBar)
                     .tag(4)
 
+                // Settings — one level deep, no @StateObject → int-ID reset is safe
                 NavigationStack { SettingsView() }
+                    .id(navigator.settingsReset)
                     .toolbar(.hidden, for: .tabBar)
                     .tag(3)
             }
@@ -64,9 +70,9 @@ struct ContentView: View {
                     .environmentObject(appState)
             }
 
-            // Floating premium pill tab bar
             FloatingTabBar(
                 selectedTab: $selectedTab,
+                onRetapActiveTab: { tab in navigator.popToRoot(tab: tab) },
                 onAddTap: {
                     UIImpactFeedbackGenerator(style: .medium).impactOccurred()
                     showAddOptions = true
@@ -78,10 +84,10 @@ struct ContentView: View {
     }
 }
 
-// MARK: - Tab Spec (modular tab definition)
+// MARK: - Tab Spec
 
 private struct TabSpec: Identifiable {
-    let id = UUID()
+    let id   = UUID()
     let tag: Int
     let icon: String
     let label: String
@@ -92,10 +98,10 @@ private struct TabSpec: Identifiable {
 
 private struct FloatingTabBar: View {
     @Binding var selectedTab: Int
+    let onRetapActiveTab: (Int) -> Void
     let onAddTap: () -> Void
     @Environment(\.colorScheme) private var cs
 
-    // To add a new tab: append a TabSpec to leftTabs or rightTabs (keep counts equal for symmetry)
     private let leftTabs: [TabSpec] = [
         TabSpec(tag: 0, icon: "house.fill",      label: "Home"),
         TabSpec(tag: 2, icon: "chart.bar.fill",  label: "Progress"),
@@ -130,16 +136,21 @@ private struct FloatingTabBar: View {
         )
     }
 
-    // MARK: - Nav button
+    // MARK: Nav button
 
     @ViewBuilder
     private func navButton(spec: TabSpec) -> some View {
         let active = selectedTab == spec.tag
         Button {
-            guard spec.isEnabled, !active else { return }
+            guard spec.isEnabled else { return }
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
-            withAnimation(.spring(response: 0.28, dampingFraction: 0.72)) {
-                selectedTab = spec.tag
+            if active {
+                // Re-tap: pop the tab to its root
+                onRetapActiveTab(spec.tag)
+            } else {
+                withAnimation(.spring(response: 0.28, dampingFraction: 0.72)) {
+                    selectedTab = spec.tag
+                }
             }
         } label: {
             VStack(spacing: 3) {
@@ -178,7 +189,7 @@ private struct FloatingTabBar: View {
         .animation(.spring(response: 0.28, dampingFraction: 0.72), value: active)
     }
 
-    // MARK: - Add button (center, fully inside pill)
+    // MARK: Add button
 
     private var addButton: some View {
         Button(action: onAddTap) {
