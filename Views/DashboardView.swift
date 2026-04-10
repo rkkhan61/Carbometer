@@ -51,20 +51,32 @@ private struct HomeHeaderView: View {
     @Environment(\.colorScheme) private var cs
 
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 12) {
             ZStack {
+                RoundedRectangle(cornerRadius: 13)
+                    .fill(
+                        LinearGradient(
+                            colors: [
+                                Color.blue.opacity(cs == .dark ? 0.35 : 0.20),
+                                Color.blue.opacity(cs == .dark ? 0.15 : 0.08)
+                            ],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                    .frame(width: 40, height: 40)
+
                 Image("carbometer_icon")
                     .resizable()
                     .scaledToFill()
-                    .frame(width: 30, height: 30)
+                    .frame(width: 28, height: 28)
                     .clipShape(RoundedRectangle(cornerRadius: 8))
-                    .shadow(color: .black.opacity(0.15), radius: 3, y: 1)
             }
 
-            VStack(alignment: .leading, spacing: 1) {
+            VStack(alignment: .leading, spacing: 2) {
                 Text("Carbometer")
                     .font(.system(size: 22, weight: .bold, design: .rounded))
-                    .foregroundStyle(.primary)
+
                 Text(greeting)
                     .font(.system(size: 12))
                     .foregroundStyle(.secondary)
@@ -77,9 +89,9 @@ private struct HomeHeaderView: View {
     private var greeting: String {
         let h = Calendar.current.component(.hour, from: Date())
         if h >= 20 || h < 6 { return "Good night 😴" }
-        if h < 12             { return "Good morning ☕️" }
-        if h < 17             { return "Good afternoon ☀️" }
-        return                  "Good evening 🌆"
+        if h < 12 { return "Good morning ☕️" }
+        if h < 17 { return "Good afternoon ☀️" }
+        return "Good evening 🌆"
     }
 }
 
@@ -166,7 +178,6 @@ private struct DayCellView: View {
 
 private struct CalorieCardView: View {
     @EnvironmentObject private var appState: AppState
-    @Environment(\.colorScheme) private var cs
     @Binding var showConsumed: Bool
 
     private var consumed: Int { appState.log.totalCalories }
@@ -175,40 +186,41 @@ private struct CalorieCardView: View {
     private var progress: Double { min(Double(consumed) / Double(max(goal, 1)), 1) }
     private var displayCalories: Int { showConsumed ? consumed : remaining }
 
-    // Ring color shifts green → blue → orange → red as you approach/exceed goal
+    // 🔴 → 🟠 → 🟡 → 🟢
     private var ringColor: Color {
         switch progress {
-        case ..<0.50: return Color(red: 0.22, green: 0.70, blue: 0.44)
-        case ..<0.80: return Color(red: 0.30, green: 0.56, blue: 0.98)
-        case ..<1.00: return Color(red: 0.95, green: 0.55, blue: 0.15)
-        default:      return Color(red: 0.88, green: 0.27, blue: 0.27)
+        case ..<0.25: return Color(red: 0.88, green: 0.27, blue: 0.27)
+        case ..<0.55: return Color(red: 0.95, green: 0.55, blue: 0.15)
+        case ..<0.80: return Color(red: 0.80, green: 0.74, blue: 0.18)
+        default:      return Color(red: 0.22, green: 0.70, blue: 0.44)
         }
     }
 
-    private var cardGradient: LinearGradient {
-        cs == .dark
-            ? LinearGradient(
-                colors: [Color(white: 0.17), Color(white: 0.11)],
-                startPoint: .topLeading, endPoint: .bottomTrailing
-              )
-            : LinearGradient(
-                colors: [Color.white, Color(red: 0.96, green: 0.97, blue: 1.0)],
-                startPoint: .topLeading, endPoint: .bottomTrailing
-              )
+    // Softer blue gradient (reduced intensity)
+    private var blueGradient: LinearGradient {
+        LinearGradient(
+            colors: [
+                Color(red: 0.30, green: 0.56, blue: 0.92),
+                Color(red: 0.62, green: 0.74, blue: 0.92)
+            ],
+            startPoint: .topLeading,
+            endPoint: .bottomTrailing
+        )
     }
 
+    // show only after some progress
+    private var shouldShowMotivation: Bool {
+        consumed > 0
+    }
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 24)
-                .fill(cardGradient)
-                .shadow(
-                    color: cs == .dark ? .black.opacity(0.50) : Color.blue.opacity(0.09),
-                    radius: cs == .dark ? 12 : 18,
-                    y: cs == .dark ? 4 : 6
-                )
+                .fill(blueGradient)
+                .shadow(color: Color.blue.opacity(0.18), radius: 18, y: 8)
 
             HStack(spacing: 20) {
-                // Tappable ring toggles display mode
+
+                // 🔵 Ring
                 Button {
                     withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
                         showConsumed.toggle()
@@ -216,83 +228,90 @@ private struct CalorieCardView: View {
                 } label: {
                     ZStack {
                         Circle()
-                            .stroke(ringColor.opacity(cs == .dark ? 0.13 : 0.09), lineWidth: 15)
+                            .stroke(Color.white.opacity(0.16), lineWidth: 15)
+
                         Circle()
                             .trim(from: 0, to: progress)
                             .stroke(ringColor, style: StrokeStyle(lineWidth: 15, lineCap: .round))
                             .rotationEffect(.degrees(-90))
-                            .shadow(color: ringColor.opacity(0.38), radius: 6, y: 2)
+                            .shadow(color: ringColor.opacity(0.45), radius: 6, y: 2)
                             .animation(.easeInOut(duration: 0.4), value: progress)
-                            .animation(.easeInOut(duration: 0.5), value: ringColor)
+                            .animation(.easeInOut(duration: 0.35), value: ringColor)
+
                         VStack(spacing: 2) {
                             Text("\(displayCalories)")
                                 .font(.system(size: 26, weight: .bold, design: .rounded))
-                                .foregroundStyle(.primary)
+                                .foregroundColor(.white)
                                 .contentTransition(.numericText())
                                 .animation(.easeInOut(duration: 0.22), value: displayCalories)
+
                             Text(showConsumed ? "eaten" : "left")
                                 .font(.system(size: 11, weight: .medium))
-                                .foregroundStyle(.secondary)
-                                .animation(.none, value: showConsumed)
+                                .foregroundColor(.white.opacity(0.8))
                         }
                     }
-                    .frame(width: 128, height: 128)
-                    .contentShape(Circle())
+                    .frame(width: 120, height: 120)
                 }
-                .buttonStyle(ScaleButtonStyle(scale: 0.97))
+                .buttonStyle(.plain)
 
-                // Right-side stats
-                VStack(alignment: .leading, spacing: 10) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(showConsumed ? "Calories Eaten" : "Calories Left")
-                            .font(.system(size: 15, weight: .semibold))
-                            .animation(.none, value: showConsumed)
-                        Text("Goal: \(goal) kcal")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
+                // 🔵 Right side
+                VStack(alignment: .leading, spacing: 12) {
 
-                    Divider().opacity(cs == .dark ? 0.18 : 0.5)
+                    Text(showConsumed ? "Calories Eaten" : "Calories Left")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundColor(.white.opacity(0.92))
 
-                    HStack(spacing: 18) {
-                        MiniStatView(label: "Eaten", value: "\(consumed)")
-                        MiniStatView(label: "Left",  value: "\(remaining)")
-                    }
-
-                    Text(motivationalText)
+                    Text("Goal: \(goal) kcal")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .lineLimit(2)
+                        .foregroundColor(.white.opacity(0.72))
+
+                    VStack(spacing: 8) {
+                        StatPill(icon: "🎯", label: "Goal", value: "\(goal)")
+                        StatPill(icon: "⏳", label: "Left", value: "\(remaining)")
+                    }
+
+                    if shouldShowMotivation {
+                        Text(motivationalText)
+                            .font(.caption)
+                            .foregroundColor(.white.opacity(0.84))
+                            .transition(.move(edge: .bottom).combined(with: .opacity))
+                    }
                 }
 
-                Spacer(minLength: 0)
+                Spacer()
             }
             .padding(20)
         }
+        .animation(.spring(response: 0.38, dampingFraction: 0.80), value: shouldShowMotivation)
     }
 
     private var motivationalText: String {
-        if remaining == 0  { return "Goal reached! 🎉" }
+        if consumed >= goal { return "Goal reached 🎉" }
         if progress < 0.33 { return "Great start 🌱" }
-        if progress < 0.75 { return "On track today 📈" }
+        if progress < 0.75 { return "On track 📈" }
         return "Almost there 🚀"
     }
 }
 
-private struct MiniStatView: View {
+private struct StatPill: View {
+    let icon: String
     let label: String
     let value: String
 
     var body: some View {
-        VStack(spacing: 1) {
-            Text(value)
-                .font(.system(size: 14, weight: .bold, design: .rounded))
-                .foregroundStyle(.primary)
+        HStack(spacing: 6) {
+            Text(icon)
             Text(label)
-                .font(.system(size: 10))
-                .foregroundStyle(.secondary)
+                .opacity(0.8)
+            Text(value)
+                .fontWeight(.semibold)
         }
+        .font(.system(size: 12))
+        .foregroundColor(.white)
+        .padding(.horizontal, 10)
+        .padding(.vertical, 6)
+        .background(Color.white.opacity(0.18))
+        .clipShape(Capsule())
     }
 }
 
@@ -599,6 +618,10 @@ private struct LoggedItemsSectionView: View {
                                 appState.log.items.removeAll { $0.id == item.id }
                             }
                         }
+                        .transition(.asymmetric(
+                            insertion: .opacity.combined(with: .offset(y: 6)),
+                            removal: .opacity
+                        ))
                     }
                 }
             }
@@ -643,13 +666,25 @@ private struct LoggedItemRowView: View {
     private let carbsColor   = Color(red: 0.94, green: 0.55, blue: 0.15)
     private let fatsColor    = Color(red: 0.25, green: 0.52, blue: 0.90)
 
+    private var rowSurface: LinearGradient {
+        cs == .dark
+            ? LinearGradient(
+                colors: [Color(white: 0.17), Color(white: 0.13)],
+                startPoint: .topLeading, endPoint: .bottomTrailing
+              )
+            : LinearGradient(
+                colors: [.white, Color(red: 0.97, green: 0.97, blue: 0.99)],
+                startPoint: .topLeading, endPoint: .bottomTrailing
+              )
+    }
+
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 14)
-                .fill(cs == .dark ? Color(white: 0.15) : Color.white)
+                .fill(rowSurface)
                 .shadow(
-                    color: cs == .dark ? .black.opacity(0.35) : .black.opacity(0.04),
-                    radius: cs == .dark ? 6 : 8, y: cs == .dark ? 2 : 2
+                    color: cs == .dark ? .black.opacity(0.35) : .black.opacity(0.05),
+                    radius: cs == .dark ? 6 : 9, y: cs == .dark ? 2 : 3
                 )
 
             HStack(spacing: 12) {

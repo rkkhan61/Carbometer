@@ -56,8 +56,13 @@ struct SettingsView: View {
 
     private var settingsHeader: some View {
         HStack(spacing: 10) {
-            Text("⚙️")
-                .font(.system(size: 24))
+            ZStack {
+                RoundedRectangle(cornerRadius: 10)
+                    .fill(Color.gray.opacity(colorScheme == .dark ? 0.22 : 0.11))
+                    .frame(width: 38, height: 38)
+                Text("⚙️")
+                    .font(.system(size: 20))
+            }
 
             Text("Settings")
                 .font(.system(size: 22, weight: .bold, design: .rounded))

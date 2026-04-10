@@ -145,10 +145,17 @@ struct LibraryView: View {
 // MARK: - Header
 
 private struct LibraryHeaderView: View {
+    @Environment(\.colorScheme) private var cs
+
     var body: some View {
         HStack(spacing: 10) {
-            Text("📚")
-                .font(.system(size: 24))
+            ZStack {
+                RoundedRectangle(cornerRadius: 10)
+                    .fill(Color.blue.opacity(cs == .dark ? 0.20 : 0.10))
+                    .frame(width: 38, height: 38)
+                Text("📚")
+                    .font(.system(size: 20))
+            }
 
             Text("Library")
                 .font(.system(size: 22, weight: .bold, design: .rounded))
@@ -170,10 +177,16 @@ struct LibrarySectionCard: View {
 
     @Environment(\.colorScheme) private var cs
 
-    private var cardSurface: Color {
+    private var cardSurface: LinearGradient {
         cs == .dark
-            ? Color(red: 0.14, green: 0.14, blue: 0.16)
-            : .white
+            ? LinearGradient(
+                colors: [Color(red: 0.17, green: 0.17, blue: 0.19), Color(red: 0.13, green: 0.13, blue: 0.15)],
+                startPoint: .topLeading, endPoint: .bottomTrailing
+              )
+            : LinearGradient(
+                colors: [.white, Color(red: 0.97, green: 0.97, blue: 0.99)],
+                startPoint: .topLeading, endPoint: .bottomTrailing
+              )
     }
 
     var body: some View {

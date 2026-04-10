@@ -56,10 +56,16 @@ private struct RecipeRowCard: View {
     @Environment(\.colorScheme) private var cs
     @ObservedObject private var favorites: LibraryFavoritesStore = .shared
 
-    private var surface: Color {
+    private var surface: LinearGradient {
         cs == .dark
-            ? Color(red: 0.14, green: 0.14, blue: 0.16)
-            : .white
+            ? LinearGradient(
+                colors: [Color(red: 0.17, green: 0.17, blue: 0.19), Color(red: 0.13, green: 0.13, blue: 0.15)],
+                startPoint: .topLeading, endPoint: .bottomTrailing
+              )
+            : LinearGradient(
+                colors: [.white, Color(red: 0.97, green: 0.97, blue: 0.99)],
+                startPoint: .topLeading, endPoint: .bottomTrailing
+              )
     }
 
     private var shadowColor: Color {
@@ -89,6 +95,12 @@ private struct RecipeRowCard: View {
                         Text(entry.categoryEmoji)
                             .font(.system(size: 38))
                     }
+
+                    // Soft vignette for depth
+                    LinearGradient(
+                        colors: [Color.clear, Color.black.opacity(0.14)],
+                        startPoint: .top, endPoint: .bottom
+                    )
                 }
                 .frame(width: 132, height: 132)
                 .clipped()

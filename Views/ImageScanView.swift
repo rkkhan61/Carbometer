@@ -22,20 +22,53 @@ struct ImageScanView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 18) {
                 modelPickerSection
-                photoActionsSection
 
                 if let data = appState.selectedFoodImageData,
                    let uiImage = UIImage(data: data) {
-                    imageAndResultsSection(uiImage)
+                    imageHeroSection(uiImage)
+
+                    if isLoadingPhoto || isClassifyingImage {
+                        loadingIndicator(isLoadingPhoto
+                            ? "Loading image…"
+                            : "Classifying with \(selectedModel.displayName)…")
+                    }
+
+                    if let result = mlResult {
+                        predictionCard(result)
+                        logFoodButton(result)
+                    }
+
+                    if let error = mlErrorMessage {
+                        inlineErrorView(error)
+                    }
+
+                    modelComparisonToggleButton
+
+                    if isComparisonExpanded, let comparison = comparisonResult {
+                        comparisonSection(comparison)
+                            .transition(.asymmetric(
+                                insertion: .opacity.combined(with: .scale(scale: 0.98, anchor: .top)),
+                                removal: .opacity
+                            ))
+                    }
+
+                    photoSecondaryActions
+
                 } else {
-                    noPhotoPlaceholder
+                    noPhotoSection
+                }
+
+                if let msg = photoErrorMessage {
+                    inlineErrorView(msg)
                 }
             }
-            .padding()
+            .padding(.horizontal, 18)
+            .padding(.top, 8)
+            .padding(.bottom, 36)
         }
-        .navigationTitle("Image Scan (AI)")
+        .navigationTitle("AI Food Scan")
         .navigationBarTitleDisplayMode(.inline)
         .animation(.easeInOut(duration: 0.22), value: isComparisonExpanded)
         .onChange(of: selectedPhotoItem) { _, newItem in
@@ -58,15 +91,15 @@ struct ImageScanView: View {
         }
     }
 
-    // MARK: - Sub-sections
+    // MARK: - Model Picker
 
     private var modelPickerSection: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("Model")
-                .font(.caption)
-                .fontWeight(.semibold)
+            Text("AI MODEL")
+                .font(.caption2)
+                .fontWeight(.bold)
                 .foregroundStyle(.secondary)
-                .textCase(.uppercase)
+                .tracking(1.2)
 
             Picker("ML Model", selection: $selectedModel) {
                 ForEach(MLModelType.allCases) { model in
@@ -82,122 +115,213 @@ struct ImageScanView: View {
         }
     }
 
-    private var photoActionsSection: some View {
-        VStack(spacing: 8) {
-            PhotosPicker(
-                selection: $selectedPhotoItem,
-                matching: .images,
-                photoLibrary: .shared()
-            ) {
-                Label("Choose photo 🖼️", systemImage: "photo")
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            }
-            .buttonStyle(.bordered)
+    // MARK: - No Photo State
 
-            Button {
-                photoErrorMessage = nil
-                if UIImagePickerController.isSourceTypeAvailable(.camera) {
-                    showCamera = true
-                } else {
-                    photoErrorMessage = "Camera isn't available on this device/simulator."
-                }
-            } label: {
-                Label("Take photo 📷", systemImage: "camera")
-                    .frame(maxWidth: .infinity, alignment: .leading)
+    private var noPhotoSection: some View {
+        VStack(spacing: 14) {
+            VStack(spacing: 10) {
+                Text("🍽️")
+                    .font(.system(size: 52))
+                Text("No Photo Selected")
+                    .font(.headline)
+                    .fontWeight(.semibold)
+                Text("Take a photo or choose one from your library to identify food with AI.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 16)
             }
-            .buttonStyle(.bordered)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 36)
+            .background(.regularMaterial)
+            .clipShape(RoundedRectangle(cornerRadius: 20))
 
-            if isLoadingPhoto {
-                HStack(spacing: 10) {
-                    ProgressView()
-                    Text("Loading image…").foregroundStyle(.secondary)
-                }
-            }
-
-            if let msg = photoErrorMessage {
-                Text("⚠️ \(msg)").foregroundStyle(.red).font(.subheadline)
-            }
+            photoPickerPrimaryButton
+            takePhotoPrimaryButton
         }
     }
 
-    private var noPhotoPlaceholder: some View {
-        HStack(spacing: 10) {
-            Image(systemName: "photo.on.rectangle.angled")
-                .foregroundStyle(.secondary)
-            Text("No photo selected yet.")
-                .foregroundStyle(.secondary)
-                .font(.subheadline)
+    private var photoPickerPrimaryButton: some View {
+        PhotosPicker(
+            selection: $selectedPhotoItem,
+            matching: .images,
+            photoLibrary: .shared()
+        ) {
+            HStack(spacing: 8) {
+                Text("🖼️").font(.system(size: 17))
+                Text("Choose Photo")
+                    .font(.system(size: 16, weight: .semibold))
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 15)
+            .background(Color.accentColor.opacity(0.12))
+            .foregroundStyle(Color.accentColor)
+            .clipShape(RoundedRectangle(cornerRadius: 14))
         }
-        .padding(.vertical, 6)
     }
 
-    @ViewBuilder
-    private func imageAndResultsSection(_ uiImage: UIImage) -> some View {
+    private var takePhotoPrimaryButton: some View {
+        Button {
+            photoErrorMessage = nil
+            if UIImagePickerController.isSourceTypeAvailable(.camera) {
+                showCamera = true
+            } else {
+                photoErrorMessage = "Camera isn't available on this device/simulator."
+            }
+        } label: {
+            HStack(spacing: 8) {
+                Text("📷").font(.system(size: 17))
+                Text("Take Photo")
+                    .font(.system(size: 16, weight: .semibold))
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 15)
+            .background(Color.accentColor.opacity(0.12))
+            .foregroundStyle(Color.accentColor)
+            .clipShape(RoundedRectangle(cornerRadius: 14))
+        }
+    }
+
+    // MARK: - Hero Image
+
+    private func imageHeroSection(_ uiImage: UIImage) -> some View {
         Image(uiImage: uiImage)
             .resizable()
-            .scaledToFit()
-            .frame(maxHeight: 220)
-            .clipShape(RoundedRectangle(cornerRadius: 14))
-
-        if isClassifyingImage {
-            HStack(spacing: 10) {
-                ProgressView()
-                Text("Classifying with \(selectedModel.displayName)…")
-                    .foregroundStyle(.secondary)
-            }
-        }
-
-        if let result = mlResult {
-            singlePredictionCard(result)
-
-            // Log this prediction directly from the AI result
-            NavigationLink {
-                ManualLogView(vm: vm, initialFoodName: result.label)
-            } label: {
-                Label("Log \"\(result.label)\"", systemImage: "plus.circle.fill")
-                    .font(.system(size: 15, weight: .semibold))
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            }
-            .buttonStyle(.borderedProminent)
-            .tint(.green)
-        }
-
-        if let error = mlErrorMessage {
-            Text("⚠️ \(error)").foregroundStyle(.red).font(.subheadline)
-        }
-
-        modelComparisonToggleButton
-
-        if isComparisonExpanded, let comparison = comparisonResult {
-            comparisonSection(comparison)
-                .padding(.top, 6)
-                .transition(.asymmetric(
-                    insertion: .opacity.combined(with: .scale(scale: 0.98, anchor: .top)),
-                    removal: .opacity
-                ))
-        }
-
-        Button {
-            Task { await classifyCurrentImage() }
-        } label: {
-            Label("Run AI prediction again", systemImage: "brain")
-                .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .buttonStyle(.bordered)
-        .disabled(isClassifyingImage || isComparingModels)
-
-        Button(role: .destructive) {
-            appState.selectedFoodImageData = nil
-            selectedPhotoItem = nil
-            resetMLState()
-        } label: {
-            Label("Remove photo", systemImage: "trash")
-                .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .buttonStyle(.bordered)
+            .scaledToFill()
+            .frame(maxWidth: .infinity)
+            .frame(height: 280)
+            .clipShape(RoundedRectangle(cornerRadius: 20))
+            .shadow(color: .black.opacity(0.18), radius: 14, x: 0, y: 6)
     }
 
-    // MARK: - ML UI
+    // MARK: - Loading Indicator
+
+    private func loadingIndicator(_ message: String) -> some View {
+        HStack(spacing: 10) {
+            ProgressView().controlSize(.small)
+            Text(message)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+        }
+        .padding(.horizontal, 2)
+    }
+
+    // MARK: - Error View
+
+    private func inlineErrorView(_ message: String) -> some View {
+        HStack(alignment: .top, spacing: 10) {
+            Text("⚠️")
+            Text(message)
+                .font(.subheadline)
+                .foregroundStyle(.primary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .background(Color.orange.opacity(0.11))
+        .clipShape(RoundedRectangle(cornerRadius: 14))
+    }
+
+    // MARK: - Prediction Card
+
+    private func predictionCard(_ result: MLResult) -> some View {
+        VStack(alignment: .leading, spacing: 16) {
+            // Header
+            HStack(alignment: .top) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("AI PREDICTION")
+                        .font(.caption2)
+                        .fontWeight(.bold)
+                        .foregroundStyle(.secondary)
+                        .tracking(1.2)
+                    Text(result.label)
+                        .font(.system(size: 28, weight: .bold, design: .rounded))
+                        .foregroundStyle(.primary)
+                }
+                Spacer()
+                confidenceBadge(for: result.confidence)
+            }
+
+            // Confidence bar
+            VStack(alignment: .leading, spacing: 6) {
+                HStack {
+                    Text("Confidence")
+                        .font(.subheadline)
+                        .fontWeight(.semibold)
+                    Spacer()
+                    Text(percentString(result.confidence))
+                        .font(.subheadline)
+                        .fontWeight(.bold)
+                        .monospacedDigit()
+                }
+                ProgressView(value: result.confidence)
+                    .tint(confidenceTint(for: result.confidence))
+            }
+
+            // Low confidence warning
+            if let warning = lowConfidenceMessage(for: result.confidence) {
+                HStack(alignment: .top, spacing: 10) {
+                    Text("⚠️")
+                    Text(warning)
+                        .font(.subheadline)
+                        .foregroundStyle(.primary)
+                }
+                .padding(12)
+                .background(Color.orange.opacity(0.11))
+                .clipShape(RoundedRectangle(cornerRadius: 12))
+            }
+
+            Divider()
+
+            // Detail rows
+            VStack(spacing: 10) {
+                detailRow(emoji: "🧠", label: "Model", value: selectedModel.displayName)
+                detailRow(emoji: "📊", label: "Confidence Level", value: confidenceLabel(for: result.confidence))
+                detailRow(emoji: "⚡️", label: "Inference Time", value: timeString(result.inferenceTime))
+            }
+        }
+        .padding(18)
+        .background(.regularMaterial)
+        .clipShape(RoundedRectangle(cornerRadius: 20))
+        .shadow(color: .black.opacity(0.07), radius: 10, x: 0, y: 4)
+    }
+
+    // MARK: - Log Food Button
+
+    private func logFoodButton(_ result: MLResult) -> some View {
+        NavigationLink {
+            ManualLogView(vm: vm, initialFoodName: result.label)
+        } label: {
+            HStack(spacing: 12) {
+                Text("➕")
+                    .font(.system(size: 20))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Log Food")
+                        .font(.system(size: 16, weight: .bold))
+                    Text(result.label)
+                        .font(.caption)
+                        .opacity(0.85)
+                }
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 13, weight: .semibold))
+                    .opacity(0.75)
+            }
+            .padding(.horizontal, 18)
+            .padding(.vertical, 16)
+            .background(
+                LinearGradient(
+                    colors: [Color.green, Color.green.opacity(0.78)],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+            )
+            .foregroundStyle(.white)
+            .clipShape(RoundedRectangle(cornerRadius: 16))
+            .shadow(color: Color.green.opacity(0.32), radius: 8, x: 0, y: 4)
+        }
+    }
+
+    // MARK: - Model Comparison Toggle
 
     private var modelComparisonToggleButton: some View {
         Button {
@@ -207,73 +331,56 @@ struct ImageScanView: View {
                 if isComparingModels {
                     ProgressView().controlSize(.small)
                 } else {
-                    Image(systemName: "chart.bar.xaxis")
-                        .font(.system(size: 15, weight: .semibold))
+                    Text("📊").font(.system(size: 16))
                 }
-                Text("Model comparison").fontWeight(.semibold)
+                Text("Model Comparison")
+                    .font(.system(size: 15, weight: .semibold))
                 Spacer()
                 Image(systemName: "chevron.down")
                     .font(.system(size: 13, weight: .semibold))
                     .rotationEffect(.degrees(isComparisonExpanded ? 180 : 0))
                     .animation(.easeInOut(duration: 0.22), value: isComparisonExpanded)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 14)
+            .background(.regularMaterial)
+            .foregroundStyle(.primary)
+            .clipShape(RoundedRectangle(cornerRadius: 14))
         }
-        .buttonStyle(.borderedProminent)
         .disabled(isClassifyingImage || isComparingModels)
     }
 
-    private func singlePredictionCard(_ result: MLResult) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack(alignment: .top) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Prediction Result")
-                        .font(.subheadline)
-                        .fontWeight(.semibold)
-                        .foregroundStyle(.secondary)
-                    Text(result.label)
-                        .font(.system(size: 26, weight: .bold, design: .rounded))
-                        .foregroundStyle(.primary)
-                }
-                Spacer()
-                confidenceBadge(for: result.confidence)
-            }
-
-            VStack(alignment: .leading, spacing: 8) {
-                HStack {
-                    Text("Confidence").font(.subheadline).fontWeight(.semibold)
-                    Spacer()
-                    Text(percentString(result.confidence)).font(.subheadline).fontWeight(.bold)
-                }
-                ProgressView(value: result.confidence).tint(confidenceTint(for: result.confidence))
-            }
-
-            if let warning = lowConfidenceMessage(for: result.confidence) {
-                HStack(alignment: .top, spacing: 10) {
-                    Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
-                    Text(warning).font(.subheadline).foregroundStyle(.primary)
-                }
-                .padding(10)
-                .background(Color.orange.opacity(0.12))
-                .clipShape(RoundedRectangle(cornerRadius: 12))
-            }
-
-            VStack(spacing: 8) {
-                resultRow(title: "Model:", value: selectedModel.displayName)
-                resultRow(title: "Confidence Level:", value: confidenceLabel(for: result.confidence))
-                resultRow(title: "Inference Time:", value: timeString(result.inferenceTime))
-            }
-        }
-        .padding(14)
-        .background(Color.blue.opacity(0.08))
-        .clipShape(RoundedRectangle(cornerRadius: 16))
-    }
+    // MARK: - Comparison Section
 
     @ViewBuilder
     private func comparisonSection(_ comparison: MLComparisonResult) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Model Comparison").font(.headline)
-            Text(comparisonSummary(comparison)).font(.subheadline).foregroundStyle(.secondary)
+        VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("MODEL COMPARISON")
+                    .font(.caption2)
+                    .fontWeight(.bold)
+                    .foregroundStyle(.secondary)
+                    .tracking(1.2)
+                Text(comparisonSummary(comparison))
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    comparisonBadge(
+                        emoji: comparison.modelsAgree ? "✅" : "⚠️",
+                        title: comparison.modelsAgree ? "Same label" : "Different labels",
+                        tint: comparison.modelsAgree ? .green : .orange
+                    )
+                    if let fastest = comparison.fastestModel {
+                        comparisonBadge(emoji: "⚡️", title: "Fastest: \(fastest.displayName)", tint: .blue)
+                    }
+                    if let mostConfident = comparison.mostConfidentModel {
+                        comparisonBadge(emoji: "⭐️", title: "Best: \(mostConfident.displayName)", tint: .purple)
+                    }
+                }
+            }
 
             VStack(spacing: 10) {
                 if let mobilenet = comparison.mobilenetResult {
@@ -291,25 +398,10 @@ struct ImageScanView: View {
                     )
                 }
             }
-
-            HStack(spacing: 8) {
-                comparisonBadge(
-                    title: comparison.modelsAgree ? "Same label" : "Different labels",
-                    systemImage: comparison.modelsAgree ? "checkmark.circle.fill" : "exclamationmark.triangle.fill",
-                    tint: comparison.modelsAgree ? .green : .orange
-                )
-                if let fastest = comparison.fastestModel {
-                    comparisonBadge(title: "Fastest: \(fastest.displayName)", systemImage: "bolt.fill", tint: .blue)
-                }
-                if let mostConfident = comparison.mostConfidentModel {
-                    comparisonBadge(title: "Highest confidence: \(mostConfident.displayName)", systemImage: "star.fill", tint: .purple)
-                }
-            }
-            .fixedSize(horizontal: false, vertical: true)
         }
-        .padding(12)
-        .background(Color.orange.opacity(0.08))
-        .clipShape(RoundedRectangle(cornerRadius: 14))
+        .padding(16)
+        .background(.regularMaterial)
+        .clipShape(RoundedRectangle(cornerRadius: 18))
     }
 
     private func comparisonModelCard(
@@ -320,85 +412,205 @@ struct ImageScanView: View {
     ) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .top) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(model.displayName).font(.subheadline).fontWeight(.bold)
-                    Text(result.label).font(.title3).fontWeight(.semibold)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(model.displayName)
+                        .font(.caption)
+                        .fontWeight(.bold)
+                        .foregroundStyle(.secondary)
+                        .textCase(.uppercase)
+                    Text(result.label)
+                        .font(.headline)
+                        .fontWeight(.semibold)
                 }
                 Spacer()
-                HStack(spacing: 6) {
-                    if isFastest { miniBadge(title: "Fastest", tint: .blue) }
-                    if isMostConfident { miniBadge(title: "Highest confidence", tint: .purple) }
+                HStack(spacing: 5) {
+                    if isFastest { miniBadge(emoji: "⚡️", title: "Fastest", tint: .blue) }
+                    if isMostConfident { miniBadge(emoji: "⭐️", title: "Best", tint: .purple) }
                 }
             }
 
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: 5) {
                 HStack {
-                    Text("Confidence").font(.subheadline).fontWeight(.semibold)
+                    Text("Confidence")
+                        .font(.caption)
+                        .fontWeight(.semibold)
+                        .foregroundStyle(.secondary)
                     Spacer()
-                    Text(percentString(result.confidence)).font(.subheadline).fontWeight(.bold)
+                    Text(percentString(result.confidence))
+                        .font(.caption)
+                        .fontWeight(.bold)
+                        .monospacedDigit()
                 }
-                ProgressView(value: result.confidence).tint(confidenceTint(for: result.confidence))
+                ProgressView(value: result.confidence)
+                    .tint(confidenceTint(for: result.confidence))
             }
 
-            VStack(spacing: 8) {
-                resultRow(title: "Confidence Level:", value: confidenceLabel(for: result.confidence))
-                resultRow(title: "Inference Time:", value: timeString(result.inferenceTime))
+            HStack(spacing: 14) {
+                HStack(spacing: 4) {
+                    Text("📊").font(.caption2)
+                    Text(confidenceLabel(for: result.confidence))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                HStack(spacing: 4) {
+                    Text("⚡️").font(.caption2)
+                    Text(timeString(result.inferenceTime))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .monospacedDigit()
+                }
             }
 
             if let warning = lowConfidenceMessage(for: result.confidence) {
                 HStack(alignment: .top, spacing: 8) {
-                    Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
-                    Text(warning).font(.caption)
+                    Text("⚠️").font(.caption)
+                    Text(warning)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                 }
-                .padding(8)
+                .padding(10)
                 .background(Color.orange.opacity(0.10))
                 .clipShape(RoundedRectangle(cornerRadius: 10))
             }
         }
-        .padding(12)
-        .background(Color.white.opacity(0.65))
-        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .padding(14)
+        .background(Color(.systemBackground).opacity(0.55))
+        .clipShape(RoundedRectangle(cornerRadius: 14))
     }
 
-    // MARK: - Badge / row helpers
+    // MARK: - Secondary Photo Actions (shown when image is present)
+
+    private var photoSecondaryActions: some View {
+        VStack(spacing: 10) {
+            Divider().padding(.vertical, 2)
+
+            Button {
+                Task { await classifyCurrentImage() }
+            } label: {
+                HStack(spacing: 8) {
+                    Text("🔄").font(.system(size: 16))
+                    Text("Run Prediction Again")
+                        .font(.system(size: 15, weight: .medium))
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 14)
+                .background(.regularMaterial)
+                .foregroundStyle(.primary)
+                .clipShape(RoundedRectangle(cornerRadius: 14))
+            }
+            .disabled(isClassifyingImage || isComparingModels)
+
+            PhotosPicker(
+                selection: $selectedPhotoItem,
+                matching: .images,
+                photoLibrary: .shared()
+            ) {
+                HStack(spacing: 8) {
+                    Text("🖼️").font(.system(size: 16))
+                    Text("Choose Different Photo")
+                        .font(.system(size: 15, weight: .medium))
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 14)
+                .background(.regularMaterial)
+                .foregroundStyle(.primary)
+                .clipShape(RoundedRectangle(cornerRadius: 14))
+            }
+
+            Button {
+                photoErrorMessage = nil
+                if UIImagePickerController.isSourceTypeAvailable(.camera) {
+                    showCamera = true
+                } else {
+                    photoErrorMessage = "Camera isn't available on this device/simulator."
+                }
+            } label: {
+                HStack(spacing: 8) {
+                    Text("📷").font(.system(size: 16))
+                    Text("Take New Photo")
+                        .font(.system(size: 15, weight: .medium))
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 14)
+                .background(.regularMaterial)
+                .foregroundStyle(.primary)
+                .clipShape(RoundedRectangle(cornerRadius: 14))
+            }
+
+            Button(role: .destructive) {
+                appState.selectedFoodImageData = nil
+                selectedPhotoItem = nil
+                resetMLState()
+            } label: {
+                HStack(spacing: 8) {
+                    Text("🗑️").font(.system(size: 16))
+                    Text("Remove Photo")
+                        .font(.system(size: 15, weight: .medium))
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 14)
+                .background(Color.red.opacity(0.09))
+                .foregroundStyle(.red)
+                .clipShape(RoundedRectangle(cornerRadius: 14))
+            }
+        }
+    }
+
+    // MARK: - Badge Helpers
 
     private func confidenceBadge(for confidence: Double) -> some View {
         Text(confidenceLabel(for: confidence))
-            .font(.caption).fontWeight(.bold)
-            .padding(.horizontal, 10).padding(.vertical, 6)
+            .font(.caption)
+            .fontWeight(.bold)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 7)
             .background(confidenceTint(for: confidence).opacity(0.14))
             .foregroundStyle(confidenceTint(for: confidence))
             .clipShape(Capsule())
     }
 
-    private func comparisonBadge(title: String, systemImage: String, tint: Color) -> some View {
-        HStack(spacing: 6) {
-            Image(systemName: systemImage)
+    private func comparisonBadge(emoji: String, title: String, tint: Color) -> some View {
+        HStack(spacing: 5) {
+            Text(emoji).font(.caption)
             Text(title)
+                .font(.caption)
+                .fontWeight(.medium)
         }
-        .font(.caption)
-        .padding(.horizontal, 10).padding(.vertical, 6)
-        .background(tint.opacity(0.14))
+        .padding(.horizontal, 10)
+        .padding(.vertical, 6)
+        .background(tint.opacity(0.12))
         .foregroundStyle(tint)
         .clipShape(Capsule())
     }
 
-    private func miniBadge(title: String, tint: Color) -> some View {
-        Text(title)
-            .font(.caption2).fontWeight(.semibold)
-            .padding(.horizontal, 8).padding(.vertical, 5)
-            .background(tint.opacity(0.12))
-            .foregroundStyle(tint)
-            .clipShape(Capsule())
+    private func miniBadge(emoji: String, title: String, tint: Color) -> some View {
+        HStack(spacing: 4) {
+            Text(emoji).font(.caption2)
+            Text(title)
+                .font(.caption2)
+                .fontWeight(.semibold)
+        }
+        .padding(.horizontal, 8)
+        .padding(.vertical, 5)
+        .background(tint.opacity(0.12))
+        .foregroundStyle(tint)
+        .clipShape(Capsule())
     }
 
-    private func resultRow(title: String, value: String) -> some View {
+    private func detailRow(emoji: String, label: String, value: String) -> some View {
         HStack {
-            Text(title).fontWeight(.semibold)
+            HStack(spacing: 6) {
+                Text(emoji).font(.subheadline)
+                Text(label)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
             Spacer()
-            Text(value).multilineTextAlignment(.trailing).foregroundStyle(.secondary)
+            Text(value)
+                .font(.subheadline)
+                .fontWeight(.medium)
+                .multilineTextAlignment(.trailing)
         }
-        .font(.subheadline)
     }
 
     // MARK: - Formatters

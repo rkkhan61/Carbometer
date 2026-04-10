@@ -52,10 +52,17 @@ struct ProgressScreenView: View {
 // MARK: - Page Header
 
 private struct ProgressPageHeaderView: View {
+    @Environment(\.colorScheme) private var cs
+
     var body: some View {
         HStack(spacing: 10) {
-            Text("📈")
-                .font(.system(size: 24))
+            ZStack {
+                RoundedRectangle(cornerRadius: 10)
+                    .fill(Color(red: 0.94, green: 0.55, blue: 0.15).opacity(cs == .dark ? 0.18 : 0.11))
+                    .frame(width: 38, height: 38)
+                Text("📈")
+                    .font(.system(size: 20))
+            }
 
             Text("Progress")
                 .font(.system(size: 22, weight: .bold, design: .rounded))
@@ -86,7 +93,17 @@ private struct CardSurface: View {
 
     var body: some View {
         RoundedRectangle(cornerRadius: cornerRadius)
-            .fill(cs == .dark ? Color(white: 0.14) : Color.white)
+            .fill(
+                cs == .dark
+                    ? LinearGradient(
+                        colors: [Color(white: 0.17), Color(white: 0.13)],
+                        startPoint: .topLeading, endPoint: .bottomTrailing
+                      )
+                    : LinearGradient(
+                        colors: [.white, Color(red: 0.97, green: 0.97, blue: 1.0)],
+                        startPoint: .topLeading, endPoint: .bottomTrailing
+                      )
+            )
             .shadow(
                 color: cs == .dark ? .black.opacity(0.45) : .black.opacity(0.07),
                 radius: cs == .dark ? 10 : 14,
