@@ -21,15 +21,9 @@ enum LibraryRoute: Hashable {
 // MARK: - LibraryView
 
 struct LibraryView: View {
+    let logVM: LogViewModel
     @EnvironmentObject private var appState: AppState
-    @StateObject private var logVM = LogViewModel(appState: AppState())
     @Environment(\.colorScheme) private var cs
-
-    private var pageBackground: Color {
-        cs == .dark
-            ? Color(red: 0.09, green: 0.09, blue: 0.10)
-            : Color(uiColor: .systemGroupedBackground)
-    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -103,9 +97,8 @@ struct LibraryView: View {
             }
             .safeAreaInset(edge: .bottom) { Color.clear.frame(height: 108) }
         }
-        .background(pageBackground)
+        .background(Color.appGroupedBackground(cs))
         .toolbar(.hidden, for: .navigationBar)
-        .onAppear { logVM.appState = appState }
         // Single destination handler for the entire Library navigation stack
         .navigationDestination(for: LibraryRoute.self) { route in
             libraryDestination(route)
@@ -244,7 +237,8 @@ struct LibrarySectionCard: View {
 // MARK: - Preview
 
 #Preview {
-    NavigationStack { LibraryView() }
-        .environmentObject(AppState())
+    let state = AppState()
+    NavigationStack { LibraryView(logVM: LogViewModel(appState: state)) }
+        .environmentObject(state)
         .environmentObject(TabNavigator())
 }

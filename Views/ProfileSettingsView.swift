@@ -25,11 +25,7 @@ struct ProfileSettingsView: View {
     @FocusState private var focusedField: ProfileField?
     private enum ProfileField { case cm, feet, inches, weightKg, weightLb, age }
 
-    private var pageBackground: Color {
-        colorScheme == .dark
-            ? Color(red: 0.09, green: 0.09, blue: 0.10)
-            : Color(uiColor: .systemGroupedBackground)
-    }
+    private var pageBackground: Color { Color.appGroupedBackground(colorScheme) }
 
     // MARK: - Validation
 

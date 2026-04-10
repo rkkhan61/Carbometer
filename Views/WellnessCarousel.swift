@@ -38,36 +38,12 @@ struct WellnessCarouselSection: View {
             .frame(height: 172)
 
             // Custom pagination dots — outside the card, below the carousel
-            WellnessPageDots(count: 4, current: page)
+            PageDotsView(count: 4, current: page, activeOpacity: 0.55, inactiveOpacity: 0.20)
                 .frame(maxWidth: .infinity)
         }
         .onChange(of: appState.resetVersion) { _, _ in
             // Re-seed cards so they reflect the cleared stores
             dataVersion += 1
-        }
-    }
-}
-
-// MARK: - Pagination Dots
-//
-// Active dot is a wider capsule. Inactive dots are small circles.
-// Uses Color.primary at varying opacities so they adapt cleanly
-// to both light and dark backgrounds without disappearing.
-
-struct WellnessPageDots: View {
-    let count: Int
-    let current: Int
-
-    var body: some View {
-        HStack(spacing: 6) {
-            ForEach(0..<count, id: \.self) { i in
-                Capsule()
-                    .fill(i == current
-                          ? Color.primary.opacity(0.55)
-                          : Color.primary.opacity(0.20))
-                    .frame(width: i == current ? 18 : 6, height: 6)
-                    .animation(.spring(response: 0.3, dampingFraction: 0.7), value: current)
-            }
         }
     }
 }
@@ -331,8 +307,8 @@ private struct BMICard: View {
         switch bmi {
         case ..<18.5: return .init(label: "Underweight", color: Color(red: 0.32, green: 0.48, blue: 0.88))
         case 18.5..<25: return .init(label: "Normal",    color: .green)
-        case 25..<30:   return .init(label: "Overweight", color: Color(red: 0.94, green: 0.55, blue: 0.15))
-        default:         return .init(label: "Obese",     color: Color(red: 0.88, green: 0.27, blue: 0.27))
+        case 25..<30:   return .init(label: "Overweight", color: .macroCarbs)
+        default:         return .init(label: "Obese",     color: .macroProtein)
         }
     }
 

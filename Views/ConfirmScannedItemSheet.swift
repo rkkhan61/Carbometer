@@ -8,9 +8,9 @@ struct ConfirmScannedItemSheet: View {
     @State private var quantityText: String = ""
     @Environment(\.colorScheme) private var cs
 
-    private let proteinColor = Color(red: 0.88, green: 0.27, blue: 0.27)
-    private let carbsColor   = Color(red: 0.94, green: 0.55, blue: 0.15)
-    private let fatColor     = Color(red: 0.25, green: 0.52, blue: 0.90)
+    private let proteinColor = Color.macroProtein
+    private let carbsColor   = Color.macroCarbs
+    private let fatColor     = Color.macroFats
 
     var body: some View {
         NavigationStack {
@@ -41,11 +41,7 @@ struct ConfirmScannedItemSheet: View {
 
     // MARK: - Background
 
-    private var pageBackground: Color {
-        cs == .dark
-            ? Color(red: 0.09, green: 0.09, blue: 0.10)
-            : Color(uiColor: .systemGroupedBackground)
-    }
+    private var pageBackground: Color { Color.appGroupedBackground(cs) }
 
     // MARK: - Header card
 

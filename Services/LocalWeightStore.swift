@@ -117,16 +117,8 @@ final class LocalWeightStore {
     // MARK: - Private helpers
 
     private func dayKey(for date: Date) -> String {
-        Self.dateFormatter.string(from: date)
+        DateFormatters.yyyyMMdd.string(from: date)
     }
-
-    private static let dateFormatter: DateFormatter = {
-        let f = DateFormatter()
-        f.dateFormat = "yyyy-MM-dd"
-        f.locale = Locale(identifier: "en_US_POSIX")
-        f.timeZone = .current
-        return f
-    }()
 
     private func loadFromDisk() {
         guard

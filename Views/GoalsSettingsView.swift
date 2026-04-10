@@ -76,11 +76,7 @@ struct GoalsSettingsView: View {
     @FocusState private var focusedField: GoalsField?
     private enum GoalsField { case calories, protein, carbs, fat }
 
-    private var pageBackground: Color {
-        colorScheme == .dark
-            ? Color(red: 0.09, green: 0.09, blue: 0.10)
-            : Color(uiColor: .systemGroupedBackground)
-    }
+    private var pageBackground: Color { Color.appGroupedBackground(colorScheme) }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -212,15 +208,15 @@ struct GoalsSettingsView: View {
                 VStack(spacing: 0) {
                     macroRow(emoji: "🥩", name: "Protein", field: .protein,
                              text: $proteinText,
-                             color: Color(red: 0.88, green: 0.27, blue: 0.27))
+                             color: .macroProtein)
                     Divider().padding(.leading, 38).opacity(0.28)
                     macroRow(emoji: "🍞", name: "Carbs", field: .carbs,
                              text: $carbsText,
-                             color: Color(red: 0.94, green: 0.55, blue: 0.15))
+                             color: .macroCarbs)
                     Divider().padding(.leading, 38).opacity(0.28)
                     macroRow(emoji: "🥑", name: "Fat", field: .fat,
                              text: $fatText,
-                             color: Color(red: 0.25, green: 0.52, blue: 0.90))
+                             color: .macroFats)
                 }
 
                 // Save button — only visible in Manual mode
@@ -229,9 +225,7 @@ struct GoalsSettingsView: View {
                         saveMacroGoals()
                     }
                     .transition(.opacity.combined(with: .move(edge: .top)))
-                }
-
-                if !useManualMacros {
+                } else {
                     Text("Split: 30% protein · 45% carbs · 25% fat")
                         .font(.caption2)
                         .foregroundStyle(Color.secondary.opacity(0.60))

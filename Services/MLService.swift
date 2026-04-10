@@ -48,6 +48,13 @@ final class MLService {
 
     private init() {}
 
+    // MARK: - Model cache
+    //
+    // CoreML model loading is expensive (memory allocation + weight loading).
+    // Cache the compiled MLModel after first use so subsequent classify calls
+    // — and both legs of compareModels — skip the reload entirely.
+    private var modelCache: [MLModelType: MLModel] = [:]
+
     func classify(
         image: UIImage,
         modelType: MLModelType
@@ -105,14 +112,18 @@ final class MLService {
     }
 
     private func loadModel(for modelType: MLModelType) throws -> MLModel {
-        let config = MLModelConfiguration()
+        if let cached = modelCache[modelType] { return cached }
 
+        let config = MLModelConfiguration()
+        let model: MLModel
         switch modelType {
         case .mobilenet:
-            return try MobileNetV2Food101(configuration: config).model
+            model = try MobileNetV2Food101(configuration: config).model
         case .resnet:
-            return try ResNet50Food101(configuration: config).model
+            model = try ResNet50Food101(configuration: config).model
         }
+        modelCache[modelType] = model
+        return model
     }
 
     private func imageInputDescription(for model: MLModel) -> (name: String, pixelsWide: Int, pixelsHigh: Int)? {

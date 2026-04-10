@@ -6,11 +6,7 @@ struct SavedFoodsView: View {
     @ObservedObject private var favorites: LibraryFavoritesStore = .shared
     @Environment(\.colorScheme) private var cs
 
-    private var pageBackground: Color {
-        cs == .dark
-            ? Color(red: 0.09, green: 0.09, blue: 0.10)
-            : Color(uiColor: .systemGroupedBackground)
-    }
+    private var pageBackground: Color { Color.appGroupedBackground(cs) }
 
     private var savedFoods: [Food101Entry] {
         Food101Service.shared.all.filter { favorites.isFavorite($0.id) }

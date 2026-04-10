@@ -38,11 +38,7 @@ struct ProgressScreenView: View {
     }
 
     // Deep charcoal in dark — not pitch black. Premium layered feel.
-    private var pageBackground: Color {
-        colorScheme == .dark
-            ? Color(red: 0.09, green: 0.09, blue: 0.10)
-            : Color(uiColor: .systemGroupedBackground)
-    }
+    private var pageBackground: Color { Color.appGroupedBackground(colorScheme) }
 
     private func reloadAnalytics() {
         analytics = ProgressAnalyticsService.compute(goal: appState.goals.dailyCalorieGoal)
@@ -58,7 +54,7 @@ private struct ProgressPageHeaderView: View {
         HStack(spacing: 10) {
             ZStack {
                 RoundedRectangle(cornerRadius: 10)
-                    .fill(Color(red: 0.94, green: 0.55, blue: 0.15).opacity(cs == .dark ? 0.18 : 0.11))
+                    .fill(Color.macroCarbs.opacity(cs == .dark ? 0.18 : 0.11))
                     .frame(width: 38, height: 38)
                 Text("📈")
                     .font(.system(size: 20))
@@ -123,27 +119,6 @@ private struct SectionLabel: View {
     }
 }
 
-private struct MacroTagView: View {
-    let value: Int
-    let label: String
-    let color: Color
-
-    var body: some View {
-        HStack(spacing: 2) {
-            Text(label)
-                .font(.system(size: 9, weight: .bold))
-                .foregroundStyle(color)
-            Text("\(value)")
-                .font(.system(size: 9, weight: .medium))
-                .foregroundStyle(color.opacity(0.8))
-        }
-        .padding(.horizontal, 4)
-        .padding(.vertical, 2)
-        .background(color.opacity(0.10))
-        .clipShape(Capsule())
-    }
-}
-
 // MARK: - Consistency Card
 
 private struct ConsistencyCardView: View {
@@ -151,8 +126,8 @@ private struct ConsistencyCardView: View {
 
     private var accentColor: Color {
         if analytics.consistencyPercent >= 80 { return .green }
-        if analytics.consistencyPercent >= 50 { return Color(red: 0.94, green: 0.55, blue: 0.15) }
-        return Color(red: 0.88, green: 0.27, blue: 0.27)
+        if analytics.consistencyPercent >= 50 { return .macroCarbs }
+        return .macroProtein
     }
 
     private var badgeEmoji: String {
@@ -370,9 +345,9 @@ private struct CalorieTrendContent: View {
 private struct MacroTrendsContent: View {
     let analytics: ProgressAnalytics
 
-    private let proteinColor = Color(red: 0.88, green: 0.27, blue: 0.27)
-    private let carbsColor   = Color(red: 0.94, green: 0.55, blue: 0.15)
-    private let fatsColor    = Color(red: 0.25, green: 0.52, blue: 0.90)
+    private let proteinColor = Color.macroProtein
+    private let carbsColor   = Color.macroCarbs
+    private let fatsColor    = Color.macroFats
 
     var body: some View {
         VStack(spacing: 12) {
@@ -587,9 +562,9 @@ private struct CompactDayRowView: View {
     let day: DaySummary
     let goal: Int
 
-    private let proteinColor = Color(red: 0.88, green: 0.27, blue: 0.27)
-    private let carbsColor   = Color(red: 0.94, green: 0.55, blue: 0.15)
-    private let fatsColor    = Color(red: 0.25, green: 0.52, blue: 0.90)
+    private let proteinColor = Color.macroProtein
+    private let carbsColor   = Color.macroCarbs
+    private let fatsColor    = Color.macroFats
 
     private var progress: Double {
         guard goal > 0 else { return 0 }

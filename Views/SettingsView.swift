@@ -48,11 +48,7 @@ struct SettingsView: View {
         }
     }
 
-    private var pageBackground: Color {
-        colorScheme == .dark
-            ? Color(red: 0.09, green: 0.09, blue: 0.10)
-            : Color(uiColor: .systemGroupedBackground)
-    }
+    private var pageBackground: Color { Color.appGroupedBackground(colorScheme) }
 
     private var settingsHeader: some View {
         HStack(spacing: 10) {

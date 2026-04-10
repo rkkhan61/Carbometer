@@ -11,11 +11,7 @@ struct RecipeDetailView: View {
     @ObservedObject private var favorites: LibraryFavoritesStore = .shared
     @State private var portion: PortionSize = .medium
 
-    private var pageBackground: Color {
-        cs == .dark
-            ? Color(red: 0.09, green: 0.09, blue: 0.10)
-            : Color(uiColor: .systemGroupedBackground)
-    }
+    private var pageBackground: Color { Color.appGroupedBackground(cs) }
 
     private var cardSurface: Color {
         cs == .dark ? Color(red: 0.14, green: 0.14, blue: 0.16) : .white

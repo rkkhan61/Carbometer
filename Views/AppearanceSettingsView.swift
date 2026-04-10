@@ -7,11 +7,7 @@ struct AppearanceSettingsView: View {
     @State private var selectedMode: AppearanceMode = .system
     @State private var showSavedBadge = false
 
-    private var pageBackground: Color {
-        colorScheme == .dark
-            ? Color(red: 0.09, green: 0.09, blue: 0.10)
-            : Color(uiColor: .systemGroupedBackground)
-    }
+    private var pageBackground: Color { Color.appGroupedBackground(colorScheme) }
 
     var body: some View {
         VStack(spacing: 0) {

@@ -8,11 +8,7 @@ struct DashboardView: View {
     /// false = show calories remaining, true = show calories eaten
     @State private var showConsumed = false
 
-    private var pageBackground: Color {
-        cs == .dark
-            ? Color(red: 0.09, green: 0.09, blue: 0.10)
-            : Color(uiColor: .systemGroupedBackground)
-    }
+    private var pageBackground: Color { Color.appGroupedBackground(cs) }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -189,7 +185,7 @@ private struct CalorieCardView: View {
     // 🔴 → 🟠 → 🟡 → 🟢
     private var ringColor: Color {
         switch progress {
-        case ..<0.25: return Color(red: 0.88, green: 0.27, blue: 0.27)
+        case ..<0.25: return .macroProtein
         case ..<0.55: return Color(red: 0.95, green: 0.55, blue: 0.15)
         case ..<0.80: return Color(red: 0.80, green: 0.74, blue: 0.18)
         default:      return Color(red: 0.22, green: 0.70, blue: 0.44)
@@ -241,13 +237,13 @@ private struct CalorieCardView: View {
                         VStack(spacing: 2) {
                             Text("\(displayCalories)")
                                 .font(.system(size: 26, weight: .bold, design: .rounded))
-                                .foregroundColor(.white)
+                                .foregroundStyle(.white)
                                 .contentTransition(.numericText())
                                 .animation(.easeInOut(duration: 0.22), value: displayCalories)
 
                             Text(showConsumed ? "eaten" : "left")
                                 .font(.system(size: 11, weight: .medium))
-                                .foregroundColor(.white.opacity(0.8))
+                                .foregroundStyle(.white.opacity(0.8))
                         }
                     }
                     .frame(width: 120, height: 120)
@@ -259,21 +255,20 @@ private struct CalorieCardView: View {
 
                     Text(showConsumed ? "Calories Eaten" : "Calories Left")
                         .font(.system(size: 15, weight: .semibold))
-                        .foregroundColor(.white.opacity(0.92))
+                        .foregroundStyle(.white.opacity(0.92))
 
                     Text("Goal: \(goal) kcal")
                         .font(.caption)
-                        .foregroundColor(.white.opacity(0.72))
+                        .foregroundStyle(.white.opacity(0.72))
 
                     VStack(spacing: 8) {
-                        StatPill(icon: "🎯", label: "Goal", value: "\(goal)")
-                        StatPill(icon: "⏳", label: "Left", value: "\(remaining)")
+                        StatPill(icon: "🍗", label: "Eaten: ", value: "\(consumed)")
+                        StatPill(icon: "⏳", label: "Left: ", value: "\(remaining)")
                     }
-
                     if shouldShowMotivation {
                         Text(motivationalText)
                             .font(.caption)
-                            .foregroundColor(.white.opacity(0.84))
+                            .foregroundStyle(.white.opacity(0.84))
                             .transition(.move(edge: .bottom).combined(with: .opacity))
                     }
                 }
@@ -307,7 +302,8 @@ private struct StatPill: View {
                 .fontWeight(.semibold)
         }
         .font(.system(size: 12))
-        .foregroundColor(.white)
+        .foregroundStyle(.white)
+        .frame(width: 110)
         .padding(.horizontal, 10)
         .padding(.vertical, 6)
         .background(Color.white.opacity(0.18))
@@ -326,9 +322,9 @@ private struct MacroRowView: View {
     private var carbsGoal:  Int { max(Int(Double(cal) * 0.45 / 4), 1) }
     private var fatsGoal:   Int { max(Int(Double(cal) * 0.25 / 9), 1) }
 
-    private let proteinColor = Color(red: 0.88, green: 0.27, blue: 0.27)
-    private let carbsColor   = Color(red: 0.94, green: 0.55, blue: 0.15)
-    private let fatsColor    = Color(red: 0.25, green: 0.52, blue: 0.90)
+    private let proteinColor = Color.macroProtein
+    private let carbsColor   = Color.macroCarbs
+    private let fatsColor    = Color.macroFats
 
     var body: some View {
         HStack(spacing: 10) {
@@ -424,7 +420,7 @@ private struct SwipeCardsSectionView: View {
             .tabViewStyle(.page(indexDisplayMode: .never))
             .frame(height: 86)
 
-            CarouselDotsView(count: 2, current: carouselPage)
+            PageDotsView(count: 2, current: carouselPage)
                 .frame(maxWidth: .infinity)
         }
         .onAppear { loadWater() }
@@ -437,28 +433,6 @@ private struct SwipeCardsSectionView: View {
 
     private func loadWater() {
         waterGlasses = LocalWaterStore.shared.glasses(for: appState.selectedDate)
-    }
-}
-
-private struct CarouselDotsView: View {
-    let count: Int
-    let current: Int
-    @Environment(\.colorScheme) private var cs
-
-    var body: some View {
-        HStack(spacing: 6) {
-            ForEach(0..<count, id: \.self) { i in
-                let active = i == current
-                Capsule()
-                    .fill(
-                        active
-                            ? Color.primary.opacity(cs == .dark ? 0.75 : 0.60)
-                            : Color.primary.opacity(cs == .dark ? 0.18 : 0.14)
-                    )
-                    .frame(width: active ? 18 : 6, height: 6)
-                    .animation(.spring(response: 0.30, dampingFraction: 0.70), value: active)
-            }
-        }
     }
 }
 
@@ -662,9 +636,9 @@ private struct LoggedItemRowView: View {
     let onDelete: () -> Void
     @Environment(\.colorScheme) private var cs
 
-    private let proteinColor = Color(red: 0.88, green: 0.27, blue: 0.27)
-    private let carbsColor   = Color(red: 0.94, green: 0.55, blue: 0.15)
-    private let fatsColor    = Color(red: 0.25, green: 0.52, blue: 0.90)
+    private let proteinColor = Color.macroProtein
+    private let carbsColor   = Color.macroCarbs
+    private let fatsColor    = Color.macroFats
 
     private var rowSurface: LinearGradient {
         cs == .dark

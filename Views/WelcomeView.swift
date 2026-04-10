@@ -20,9 +20,9 @@ struct WelcomeView: View {
             : Color(.systemBackground)
     }
 
-    private let proteinColor = Color(red: 0.88, green: 0.27, blue: 0.27)
-    private let carbsColor   = Color(red: 0.94, green: 0.55, blue: 0.15)
-    private let fatsColor    = Color(red: 0.25, green: 0.52, blue: 0.90)
+    private let proteinColor = Color.macroProtein
+    private let carbsColor   = Color.macroCarbs
+    private let fatsColor    = Color.macroFats
 
     var body: some View {
         ZStack {

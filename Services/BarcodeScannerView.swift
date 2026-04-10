@@ -58,7 +58,9 @@ final class ScannerViewController: UIViewController, AVCaptureMetadataOutputObje
         previewLayer.videoGravity = .resizeAspectFill
         view.layer.addSublayer(previewLayer)
 
-        captureSession.startRunning()
+        DispatchQueue.global(qos: .userInitiated).async {
+            self.captureSession.startRunning()
+        }
 
         addCloseButton()
     }

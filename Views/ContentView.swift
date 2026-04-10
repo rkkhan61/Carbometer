@@ -3,9 +3,15 @@ import SwiftUI
 // MARK: - ContentView
 
 struct ContentView: View {
-    @StateObject private var appState  = AppState()
-    @StateObject private var vm        = LogViewModel(appState: AppState())
+    @StateObject private var appState: AppState
+    @StateObject private var vm: LogViewModel
     @StateObject private var navigator = TabNavigator()
+
+    init() {
+        let sharedState = AppState()
+        _appState = StateObject(wrappedValue: sharedState)
+        _vm = StateObject(wrappedValue: LogViewModel(appState: sharedState))
+    }
 
     @State private var showingWelcome  = true
     @State private var selectedTab     = 0
@@ -25,7 +31,6 @@ struct ContentView: View {
         }
         .environmentObject(appState)
         .environmentObject(navigator)
-        .onAppear { vm.appState = appState }
     }
 
     // MARK: - Tab shell
@@ -48,7 +53,7 @@ struct ContentView: View {
                     .tag(2)
 
                 // Library — NavigationPath enables smooth animated pop-to-root
-                NavigationStack(path: $navigator.libraryPath) { LibraryView() }
+                NavigationStack(path: $navigator.libraryPath) { LibraryView(logVM: vm) }
                     .toolbar(.hidden, for: .tabBar)
                     .tag(4)
 

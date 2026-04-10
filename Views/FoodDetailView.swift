@@ -11,11 +11,7 @@ struct FoodDetailView: View {
     @State private var portion: PortionSize = .medium
     @ObservedObject private var favorites: LibraryFavoritesStore = .shared
 
-    private var pageBackground: Color {
-        cs == .dark
-            ? Color(red: 0.09, green: 0.09, blue: 0.10)
-            : Color(uiColor: .systemGroupedBackground)
-    }
+    private var pageBackground: Color { Color.appGroupedBackground(cs) }
 
     private var nutrition: Food101Nutrition { entry.nutrition(for: portion) }
 
@@ -160,7 +156,7 @@ struct FoodDetailView: View {
             nutritionRow(
                 emoji: "🥩",
                 label: "Protein",
-                value: macroString(nutrition.protein),
+                value: nutrition.protein.macroString(),
                 unit: "g",
                 accent: Color(red: 0.30, green: 0.56, blue: 0.98),
                 prominent: false
@@ -171,7 +167,7 @@ struct FoodDetailView: View {
             nutritionRow(
                 emoji: "🍞",
                 label: "Carbs",
-                value: macroString(nutrition.carbs),
+                value: nutrition.carbs.macroString(),
                 unit: "g",
                 accent: Color(red: 0.98, green: 0.75, blue: 0.18),
                 prominent: false
@@ -182,7 +178,7 @@ struct FoodDetailView: View {
             nutritionRow(
                 emoji: "🥑",
                 label: "Fats",
-                value: macroString(nutrition.fats),
+                value: nutrition.fats.macroString(),
                 unit: "g",
                 accent: Color(red: 0.25, green: 0.72, blue: 0.55),
                 prominent: false
@@ -281,11 +277,6 @@ struct FoodDetailView: View {
         .buttonStyle(ScaleButtonStyle(scale: 0.97))
     }
 
-    // MARK: - Helpers
-
-    private func macroString(_ v: Double) -> String {
-        v.rounded(.towardZero) == v ? "\(Int(v))" : String(format: "%.1f", v)
-    }
 }
 
 // MARK: - Preview

@@ -36,14 +36,6 @@ final class LocalWaterStore {
     // MARK: - Private
 
     private func dayKey(for date: Date) -> String {
-        Self.keyPrefix + Self.dateFormatter.string(from: date)
+        Self.keyPrefix + DateFormatters.yyyyMMdd.string(from: date)
     }
-
-    private static let dateFormatter: DateFormatter = {
-        let f = DateFormatter()
-        f.dateFormat = "yyyy-MM-dd"
-        f.locale = Locale(identifier: "en_US_POSIX")
-        f.timeZone = .current
-        return f
-    }()
 }

@@ -280,12 +280,8 @@ struct ManualLogView: View {
     private func applyNutrition(from entry: Food101Entry, portion: PortionSize) {
         let n = entry.nutrition(for: portion)
         caloriesText = "\(n.calories)"
-        proteinText  = macroString(n.protein)
-        carbsText    = macroString(n.carbs)
-        fatsText     = macroString(n.fats)
-    }
-
-    private func macroString(_ value: Double) -> String {
-        value.rounded(.towardZero) == value ? "\(Int(value))" : String(format: "%.1f", value)
+        proteinText  = n.protein.macroString()
+        carbsText    = n.carbs.macroString()
+        fatsText     = n.fats.macroString()
     }
 }

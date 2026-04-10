@@ -76,7 +76,7 @@ final class LocalLogStore {
 
     // Converts a `Date` to a consistent yyyy-MM-dd key string.
     func dateKey(for date: Date) -> String {
-        Self.dateFormatter.string(from: date)
+        DateFormatters.yyyyMMdd.string(from: date)
     }
 
     // MARK: - Pruning
@@ -110,13 +110,4 @@ final class LocalLogStore {
         try? data.write(to: fileURL, options: .atomic)  // atomic write prevents corruption
     }
 
-    // MARK: - Date formatter (cached — DateFormatter is expensive to create)
-
-    private static let dateFormatter: DateFormatter = {
-        let f = DateFormatter()
-        f.dateFormat = "yyyy-MM-dd"
-        f.locale = Locale(identifier: "en_US_POSIX")  // prevents locale-dependent parsing bugs
-        f.timeZone = .current
-        return f
-    }()
 }

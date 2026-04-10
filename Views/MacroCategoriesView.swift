@@ -53,11 +53,7 @@ enum MacroCategory: String, CaseIterable, Identifiable, Hashable {
 struct MacroCategoriesView: View {
     @Environment(\.colorScheme) private var cs
 
-    private var pageBackground: Color {
-        cs == .dark
-            ? Color(red: 0.09, green: 0.09, blue: 0.10)
-            : Color(uiColor: .systemGroupedBackground)
-    }
+    private var pageBackground: Color { Color.appGroupedBackground(cs) }
 
     var body: some View {
         ScrollView(showsIndicators: false) {
@@ -147,11 +143,7 @@ struct MacroCategoryFoodsView: View {
 
     @Environment(\.colorScheme) private var cs
 
-    private var pageBackground: Color {
-        cs == .dark
-            ? Color(red: 0.09, green: 0.09, blue: 0.10)
-            : Color(uiColor: .systemGroupedBackground)
-    }
+    private var pageBackground: Color { Color.appGroupedBackground(cs) }
 
     private var foods: [Food101Entry] {
         Food101Service.shared.all
