@@ -7,10 +7,11 @@ struct ProgressScreenView: View {
     @EnvironmentObject private var appState: AppState
     @Environment(\.colorScheme) private var colorScheme
     @State private var analytics: ProgressAnalytics = .empty
+    @State private var selectedDays = 7
 
     var body: some View {
         VStack(spacing: 0) {
-            ProgressPageHeaderView()
+            ProgressPageHeaderView(selectedDays: $selectedDays)
                 .padding(.horizontal, 20)
                 .padding(.top, 6)
                 .padding(.bottom, 10)
@@ -35,19 +36,21 @@ struct ProgressScreenView: View {
         .onAppear { reloadAnalytics() }
         .onChange(of: appState.log.items.count) { _, _ in reloadAnalytics() }
         .onChange(of: appState.goals.dailyCalorieGoal) { _, _ in reloadAnalytics() }
+        .onChange(of: selectedDays) { _, _ in reloadAnalytics() }
     }
 
     // Deep charcoal in dark — not pitch black. Premium layered feel.
     private var pageBackground: Color { Color.appGroupedBackground(colorScheme) }
 
     private func reloadAnalytics() {
-        analytics = ProgressAnalyticsService.compute(goal: appState.goals.dailyCalorieGoal)
+        analytics = ProgressAnalyticsService.compute(goal: appState.goals.dailyCalorieGoal, count: selectedDays)
     }
 }
 
 // MARK: - Page Header
 
 private struct ProgressPageHeaderView: View {
+    @Binding var selectedDays: Int
     @Environment(\.colorScheme) private var cs
 
     var body: some View {
@@ -66,9 +69,12 @@ private struct ProgressPageHeaderView: View {
 
             Spacer()
 
-            Text("Last 7 days")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
+            Picker("", selection: $selectedDays) {
+                Text("7D").tag(7)
+                Text("30D").tag(30)
+            }
+            .pickerStyle(.segmented)
+            .frame(width: 88)
         }
     }
 }
@@ -141,7 +147,7 @@ private struct ConsistencyCardView: View {
         if analytics.consistencyPercent >= 80 { return "Great consistency! Keep it up." }
         if analytics.consistencyPercent >= 50 { return "Good effort. Try to log every day." }
         if analytics.consistencyPercent > 0   { return "Getting started — every day counts." }
-        return "No data logged this week yet."
+        return "No data logged yet."
     }
 
     var body: some View {
@@ -153,7 +159,7 @@ private struct ConsistencyCardView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Consistency")
                             .font(.system(size: 17, weight: .bold, design: .rounded))
-                        Text("Logging habits this week")
+                        Text("Last \(analytics.days.count) days")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -174,7 +180,7 @@ private struct ConsistencyCardView: View {
                     Rectangle().fill(Color.secondary.opacity(0.18)).frame(width: 1, height: 38)
                     ConsistencyStatPill(
                         icon: "📅",
-                        value: "\(analytics.daysWithData)/7",
+                        value: "\(analytics.daysWithData)/\(analytics.days.count)",
                         label: "Logged"
                     )
                     Rectangle().fill(Color.secondary.opacity(0.18)).frame(width: 1, height: 38)
@@ -321,20 +327,26 @@ private struct CalorieTrendContent: View {
                 }
             }
 
-            CalorieBarsView(days: analytics.days, goal: goal)
-
-            // Compact legend
-            HStack(spacing: 12) {
-                LegendDot(color: Color.blue.opacity(0.42), label: "Under goal")
-                LegendDot(color: Color.green.opacity(0.65), label: "At/over goal")
-                Spacer()
-                HStack(spacing: 4) {
-                    Rectangle()
-                        .fill(Color.blue.opacity(0.4))
-                        .frame(width: 12, height: 1.5)
-                    Text("Goal line")
-                        .font(.system(size: 10))
-                        .foregroundStyle(.secondary)
+            if analytics.days.count > 7 {
+                WeeklyCalorieBarsView(buckets: makeWeekBuckets(analytics.days), goal: goal)
+                Text("Bars show avg daily calories per week")
+                    .font(.system(size: 10))
+                    .foregroundStyle(Color.secondary.opacity(0.55))
+            } else {
+                CalorieBarsView(days: analytics.days, goal: goal)
+                // Compact legend
+                HStack(spacing: 12) {
+                    LegendDot(color: Color.blue.opacity(0.42), label: "Under goal")
+                    LegendDot(color: Color.green.opacity(0.65), label: "At/over goal")
+                    Spacer()
+                    HStack(spacing: 4) {
+                        Rectangle()
+                            .fill(Color.blue.opacity(0.4))
+                            .frame(width: 12, height: 1.5)
+                        Text("Goal line")
+                            .font(.system(size: 10))
+                            .foregroundStyle(.secondary)
+                    }
                 }
             }
         }
@@ -349,23 +361,24 @@ private struct MacroTrendsContent: View {
     private let carbsColor   = Color.macroCarbs
     private let fatsColor    = Color.macroFats
 
+    // For 30D use weekly-average values (4–5 bars); for 7D use daily totals.
+    private var macroValues: (protein: [Double], carbs: [Double], fats: [Double]) {
+        if analytics.days.count > 7 {
+            let b = makeWeekBuckets(analytics.days)
+            return (b.map { $0.avgProtein }, b.map { $0.avgCarbs }, b.map { $0.avgFats })
+        }
+        return (
+            analytics.days.map { $0.totalProtein },
+            analytics.days.map { $0.totalCarbs },
+            analytics.days.map { $0.totalFats }
+        )
+    }
+
     var body: some View {
         VStack(spacing: 12) {
-            MacroTrendRowView(
-                name: "Protein", emoji: "🥩",
-                values: analytics.days.map { $0.totalProtein },
-                color: proteinColor
-            )
-            MacroTrendRowView(
-                name: "Carbs", emoji: "🍞",
-                values: analytics.days.map { $0.totalCarbs },
-                color: carbsColor
-            )
-            MacroTrendRowView(
-                name: "Fat", emoji: "🥑",
-                values: analytics.days.map { $0.totalFats },
-                color: fatsColor
-            )
+            MacroTrendRowView(name: "Protein", emoji: "🥩", values: macroValues.protein, color: proteinColor)
+            MacroTrendRowView(name: "Carbs",   emoji: "🍞", values: macroValues.carbs,   color: carbsColor)
+            MacroTrendRowView(name: "Fat",     emoji: "🥑", values: macroValues.fats,    color: fatsColor)
         }
     }
 }
@@ -471,6 +484,112 @@ private struct LegendDot: View {
         HStack(spacing: 4) {
             Circle().fill(color).frame(width: 7, height: 7)
             Text(label).font(.system(size: 10)).foregroundStyle(.secondary)
+        }
+    }
+}
+
+// MARK: - 30D Weekly Bucketing
+
+private struct WeekBucket {
+    let label: String        // "Wk 1" … "Wk 4/5"
+    let avgCalories: Int     // avg over logged days in the bucket
+    let loggedDays: Int      // days that had any data
+    let avgProtein: Double
+    let avgCarbs: Double
+    let avgFats: Double
+}
+
+private func makeWeekBuckets(_ days: [DaySummary]) -> [WeekBucket] {
+    stride(from: 0, to: days.count, by: 7).enumerated().map { idx, start in
+        let chunk = Array(days[start ..< min(start + 7, days.count)])
+        let active = chunk.filter { !$0.isEmpty }
+        let n = active.count
+        func avg(_ sel: (DaySummary) -> Double) -> Double {
+            n > 0 ? active.reduce(0.0) { $0 + sel($1) } / Double(n) : 0
+        }
+        return WeekBucket(
+            label: "Wk \(idx + 1)",
+            avgCalories: n > 0 ? active.reduce(0) { $0 + $1.totalCalories } / n : 0,
+            loggedDays: n,
+            avgProtein: avg { $0.totalProtein },
+            avgCarbs:   avg { $0.totalCarbs },
+            avgFats:    avg { $0.totalFats }
+        )
+    }
+}
+
+private struct WeeklyCalorieBarsView: View {
+    let buckets: [WeekBucket]
+    let goal: Int
+
+    private let barAreaHeight: CGFloat = 88
+
+    private var maxValue: Int {
+        let peak = buckets.map { $0.avgCalories }.max() ?? 0
+        return max(peak, goal) + max(Int(Double(goal) * 0.18), 120)
+    }
+
+    var body: some View {
+        VStack(spacing: 4) {
+            // Avg calorie labels
+            HStack(spacing: 8) {
+                ForEach(buckets, id: \.label) { b in
+                    Text(b.avgCalories > 0 ? "\(b.avgCalories)" : "—")
+                        .font(.system(size: 9, weight: .medium))
+                        .foregroundStyle(b.avgCalories > 0 ? Color.secondary : Color.secondary.opacity(0.3))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .frame(maxWidth: .infinity)
+                }
+            }
+
+            // Bars + goal dashed line
+            HStack(alignment: .bottom, spacing: 8) {
+                ForEach(buckets, id: \.label) { b in
+                    let h: CGFloat = b.avgCalories > 0 && maxValue > 0
+                        ? max(CGFloat(b.avgCalories) / CGFloat(maxValue) * barAreaHeight, 4) : 0
+                    Group {
+                        if h > 0 {
+                            RoundedRectangle(cornerRadius: 7)
+                                .fill(b.avgCalories >= goal ? Color.green.opacity(0.65) : Color.blue.opacity(0.52))
+                                .frame(height: h)
+                        } else {
+                            RoundedRectangle(cornerRadius: 3)
+                                .fill(Color.gray.opacity(0.13))
+                                .frame(height: 3)
+                        }
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+            }
+            .frame(height: barAreaHeight)
+            .overlay {
+                GeometryReader { geo in
+                    let lineY = maxValue > 0
+                        ? geo.size.height * (1 - CGFloat(goal) / CGFloat(maxValue))
+                        : geo.size.height
+                    Path { p in
+                        p.move(to: .init(x: 0, y: lineY))
+                        p.addLine(to: .init(x: geo.size.width, y: lineY))
+                    }
+                    .stroke(Color.blue.opacity(0.4), style: .init(lineWidth: 1.5, dash: [5, 3]))
+                }
+            }
+
+            // Week labels with logged-day count
+            HStack(spacing: 8) {
+                ForEach(buckets, id: \.label) { b in
+                    VStack(spacing: 1) {
+                        Text(b.label)
+                            .font(.system(size: 10, weight: .medium))
+                            .foregroundStyle(.secondary)
+                        Text("\(b.loggedDays)d")
+                            .font(.system(size: 8))
+                            .foregroundStyle(Color.secondary.opacity(0.45))
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+            }
         }
     }
 }

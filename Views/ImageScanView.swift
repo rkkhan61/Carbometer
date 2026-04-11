@@ -1,24 +1,48 @@
 import SwiftUI
 import PhotosUI
+import AVFoundation
+
+// MARK: - ImageScanView
 
 struct ImageScanView: View {
     @ObservedObject var vm: LogViewModel
     @EnvironmentObject private var appState: AppState
+    @Environment(\.scenePhase) private var scenePhase
 
+    // Photo
     @State private var selectedPhotoItem: PhotosPickerItem? = nil
     @State private var isLoadingPhoto = false
     @State private var photoErrorMessage: String? = nil
 
+    // ML
     @State private var selectedModel: MLModelType = .mobilenet
     @State private var isClassifyingImage = false
     @State private var mlResult: MLResult? = nil
     @State private var mlErrorMessage: String? = nil
+    @State private var classifyTask: Task<Void, Never>? = nil
+    @State private var cachedMobileNetResult: MLResult? = nil
+    @State private var cachedResNetResult: MLResult? = nil
 
+    // Comparison
     @State private var isComparingModels = false
     @State private var comparisonResult: MLComparisonResult? = nil
     @State private var isComparisonExpanded = false
 
-    @State private var showCamera = false
+    private let confidenceThreshold: Double = 0.50
+
+    // Sheet routing — one enum drives all presented sheets
+    private enum ScanSheet: Identifiable {
+        case camera
+        case manualLog(prefillName: String?, notice: String?)
+        var id: String {
+            switch self {
+            case .camera: return "camera"
+            case .manualLog: return "manualLog"
+            }
+        }
+    }
+    @State private var activeSheet: ScanSheet? = nil
+    @State private var cameraPermission: AVAuthorizationStatus = AVCaptureDevice.authorizationStatus(for: .video)
 
     var body: some View {
         ScrollView {
@@ -27,6 +51,7 @@ struct ImageScanView: View {
 
                 if let data = appState.selectedFoodImageData,
                    let uiImage = UIImage(data: data) {
+
                     imageHeroSection(uiImage)
 
                     if isLoadingPhoto || isClassifyingImage {
@@ -38,6 +63,7 @@ struct ImageScanView: View {
                     if let result = mlResult {
                         predictionCard(result)
                         logFoodButton(result)
+                        correctionButton
                     }
 
                     if let error = mlErrorMessage {
@@ -72,22 +98,39 @@ struct ImageScanView: View {
         .navigationBarTitleDisplayMode(.inline)
         .animation(.easeInOut(duration: 0.22), value: isComparisonExpanded)
         .onChange(of: selectedPhotoItem) { _, newItem in
+            classifyTask?.cancel()
             Task { await loadSelectedPhoto(newItem) }
         }
-        .sheet(isPresented: $showCamera) {
-            ImagePicker(
-                source: .camera,
-                onImagePicked: { image in
-                    if let data = image.jpegData(compressionQuality: 0.9) {
-                        appState.selectedFoodImageData = data
-                        resetMLState()
-                        Task { await classifyCurrentImage() }
-                    }
-                    showCamera = false
-                },
-                onCancel: { showCamera = false }
-            )
-            .ignoresSafeArea()
+        .onDisappear {
+            clearScanSession()
+        }
+        .onChange(of: scenePhase) { _, newPhase in
+            if newPhase == .active {
+                cameraPermission = AVCaptureDevice.authorizationStatus(for: .video)
+            }
+        }
+        .sheet(item: $activeSheet) { sheet in
+            switch sheet {
+            case .camera:
+                ImagePicker(
+                    source: .camera,
+                    onImagePicked: { image in
+                        if let data = image.jpegData(compressionQuality: 0.9) {
+                            appState.selectedFoodImageData = data
+                            resetMLState()
+                            Task { await classifyCurrentImage() }
+                        }
+                        activeSheet = nil
+                    },
+                    onCancel: { activeSheet = nil }
+                )
+                .ignoresSafeArea()
+
+            case .manualLog(let prefillName, let notice):
+                NavigationStack {
+                    ManualLogView(vm: vm, initialFoodName: prefillName, notice: notice)
+                }
+            }
         }
     }
 
@@ -107,9 +150,20 @@ struct ImageScanView: View {
                 }
             }
             .pickerStyle(.segmented)
-            .onChange(of: selectedModel) { _, _ in
-                if appState.selectedFoodImageData != nil {
-                    Task { await classifyCurrentImage() }
+            .onChange(of: selectedModel) { _, newModel in
+                guard appState.selectedFoodImageData != nil else { return }
+
+                mlErrorMessage = nil
+                comparisonResult = nil
+                isComparisonExpanded = false
+                classifyTask?.cancel()
+
+                if let cached = cachedResult(for: newModel) {
+                    mlResult = cached
+                } else {
+                    classifyTask = Task {
+                        await classifyCurrentImage()
+                    }
                 }
             }
         }
@@ -137,7 +191,12 @@ struct ImageScanView: View {
             .clipShape(RoundedRectangle(cornerRadius: 20))
 
             photoPickerPrimaryButton
-            takePhotoPrimaryButton
+
+            if cameraPermission == .denied || cameraPermission == .restricted {
+                CameraPermissionView(reason: "Carbometer needs camera access to take food photos.")
+            } else {
+                takePhotoPrimaryButton
+            }
         }
     }
 
@@ -161,14 +220,7 @@ struct ImageScanView: View {
     }
 
     private var takePhotoPrimaryButton: some View {
-        Button {
-            photoErrorMessage = nil
-            if UIImagePickerController.isSourceTypeAvailable(.camera) {
-                showCamera = true
-            } else {
-                photoErrorMessage = "Camera isn't available on this device/simulator."
-            }
-        } label: {
+        Button { openCamera() } label: {
             HStack(spacing: 8) {
                 Text("📷").font(.system(size: 17))
                 Text("Take Photo")
@@ -184,17 +236,23 @@ struct ImageScanView: View {
 
     // MARK: - Hero Image
 
+    /// Uses a Color.clear container with overlay so the image is constrained
+    /// to exactly 280 pt height regardless of its native aspect ratio, with no
+    /// layout overflow or scroll glitches.
     private func imageHeroSection(_ uiImage: UIImage) -> some View {
-        Image(uiImage: uiImage)
-            .resizable()
-            .scaledToFill()
+        Color.clear
             .frame(maxWidth: .infinity)
             .frame(height: 280)
+            .overlay(
+                Image(uiImage: uiImage)
+                    .resizable()
+                    .scaledToFill()
+            )
             .clipShape(RoundedRectangle(cornerRadius: 20))
             .shadow(color: .black.opacity(0.18), radius: 14, x: 0, y: 6)
     }
 
-    // MARK: - Loading Indicator
+    // MARK: - Loading / Error
 
     private func loadingIndicator(_ message: String) -> some View {
         HStack(spacing: 10) {
@@ -205,8 +263,6 @@ struct ImageScanView: View {
         }
         .padding(.horizontal, 2)
     }
-
-    // MARK: - Error View
 
     private func inlineErrorView(_ message: String) -> some View {
         HStack(alignment: .top, spacing: 10) {
@@ -225,7 +281,6 @@ struct ImageScanView: View {
 
     private func predictionCard(_ result: MLResult) -> some View {
         VStack(alignment: .leading, spacing: 16) {
-            // Header
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("AI PREDICTION")
@@ -241,7 +296,6 @@ struct ImageScanView: View {
                 confidenceBadge(for: result.confidence)
             }
 
-            // Confidence bar
             VStack(alignment: .leading, spacing: 6) {
                 HStack {
                     Text("Confidence")
@@ -257,7 +311,6 @@ struct ImageScanView: View {
                     .tint(confidenceTint(for: result.confidence))
             }
 
-            // Low confidence warning
             if let warning = lowConfidenceMessage(for: result.confidence) {
                 HStack(alignment: .top, spacing: 10) {
                     Text("⚠️")
@@ -272,11 +325,10 @@ struct ImageScanView: View {
 
             Divider()
 
-            // Detail rows
             VStack(spacing: 10) {
-                detailRow(emoji: "🧠", label: "Model", value: selectedModel.displayName)
+                detailRow(emoji: "🧠", label: "Model",            value: selectedModel.displayName)
                 detailRow(emoji: "📊", label: "Confidence Level", value: confidenceLabel(for: result.confidence))
-                detailRow(emoji: "⚡️", label: "Inference Time", value: timeString(result.inferenceTime))
+                detailRow(emoji: "⚡️", label: "Inference Time",  value: timeString(result.inferenceTime))
             }
         }
         .padding(18)
@@ -288,16 +340,19 @@ struct ImageScanView: View {
     // MARK: - Log Food Button
 
     private func logFoodButton(_ result: MLResult) -> some View {
-        NavigationLink {
-            ManualLogView(vm: vm, initialFoodName: result.label)
+        let meetsThreshold = result.confidence >= confidenceThreshold
+        return Button {
+            activeSheet = .manualLog(
+                prefillName: meetsThreshold ? result.label : nil,
+                notice: meetsThreshold ? nil : "The food couldn't be identified confidently. Please enter it manually."
+            )
         } label: {
             HStack(spacing: 12) {
-                Text("➕")
-                    .font(.system(size: 20))
+                Text("➕").font(.system(size: 20))
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Log Food")
                         .font(.system(size: 16, weight: .bold))
-                    Text(result.label)
+                    Text(meetsThreshold ? result.label : "Couldn't identify item, please log manually")
                         .font(.caption)
                         .opacity(0.85)
                 }
@@ -318,6 +373,21 @@ struct ImageScanView: View {
             .foregroundStyle(.white)
             .clipShape(RoundedRectangle(cornerRadius: 16))
             .shadow(color: Color.green.opacity(0.32), radius: 8, x: 0, y: 4)
+        }
+        .buttonStyle(.plain)
+    }
+
+    // MARK: - Correction Button
+
+    private var correctionButton: some View {
+        Button { activeSheet = .manualLog(prefillName: nil, notice: nil) } label: {
+            Text("Not right? 🔍 Search manually")
+                .font(.system(size: 15, weight: .medium))
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 14)
+                .background(.regularMaterial)
+                .foregroundStyle(.primary)
+                .clipShape(RoundedRectangle(cornerRadius: 14))
         }
     }
 
@@ -377,7 +447,7 @@ struct ImageScanView: View {
                         comparisonBadge(emoji: "⚡️", title: "Fastest: \(fastest.displayName)", tint: .blue)
                     }
                     if let mostConfident = comparison.mostConfidentModel {
-                        comparisonBadge(emoji: "⭐️", title: "Best: \(mostConfident.displayName)", tint: .purple)
+                        comparisonBadge(emoji: "🏆", title: "Best: \(mostConfident.displayName)", tint: .purple)
                     }
                 }
             }
@@ -424,8 +494,8 @@ struct ImageScanView: View {
                 }
                 Spacer()
                 HStack(spacing: 5) {
-                    if isFastest { miniBadge(emoji: "⚡️", title: "Fastest", tint: .blue) }
-                    if isMostConfident { miniBadge(emoji: "⭐️", title: "Best", tint: .purple) }
+                    if isFastest    { miniBadge(emoji: "⚡️", title: "Fastest", tint: .blue) }
+                    if isMostConfident { miniBadge(emoji: "🏆", title: "Best",  tint: .purple) }
                 }
             }
 
@@ -478,27 +548,11 @@ struct ImageScanView: View {
         .clipShape(RoundedRectangle(cornerRadius: 14))
     }
 
-    // MARK: - Secondary Photo Actions (shown when image is present)
+    // MARK: - Secondary Photo Actions
 
     private var photoSecondaryActions: some View {
         VStack(spacing: 10) {
             Divider().padding(.vertical, 2)
-
-            Button {
-                Task { await classifyCurrentImage() }
-            } label: {
-                HStack(spacing: 8) {
-                    Text("🔄").font(.system(size: 16))
-                    Text("Run Prediction Again")
-                        .font(.system(size: 15, weight: .medium))
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 14)
-                .background(.regularMaterial)
-                .foregroundStyle(.primary)
-                .clipShape(RoundedRectangle(cornerRadius: 14))
-            }
-            .disabled(isClassifyingImage || isComparingModels)
 
             PhotosPicker(
                 selection: $selectedPhotoItem,
@@ -517,24 +571,21 @@ struct ImageScanView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 14))
             }
 
-            Button {
-                photoErrorMessage = nil
-                if UIImagePickerController.isSourceTypeAvailable(.camera) {
-                    showCamera = true
-                } else {
-                    photoErrorMessage = "Camera isn't available on this device/simulator."
+            if cameraPermission == .denied || cameraPermission == .restricted {
+                CameraPermissionView(reason: "Carbometer needs camera access to take food photos.")
+            } else {
+                Button { openCamera() } label: {
+                    HStack(spacing: 8) {
+                        Text("📷").font(.system(size: 16))
+                        Text("Take New Photo")
+                            .font(.system(size: 15, weight: .medium))
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 14)
+                    .background(.regularMaterial)
+                    .foregroundStyle(.primary)
+                    .clipShape(RoundedRectangle(cornerRadius: 14))
                 }
-            } label: {
-                HStack(spacing: 8) {
-                    Text("📷").font(.system(size: 16))
-                    Text("Take New Photo")
-                        .font(.system(size: 15, weight: .medium))
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 14)
-                .background(.regularMaterial)
-                .foregroundStyle(.primary)
-                .clipShape(RoundedRectangle(cornerRadius: 14))
             }
 
             Button(role: .destructive) {
@@ -572,9 +623,7 @@ struct ImageScanView: View {
     private func comparisonBadge(emoji: String, title: String, tint: Color) -> some View {
         HStack(spacing: 5) {
             Text(emoji).font(.caption)
-            Text(title)
-                .font(.caption)
-                .fontWeight(.medium)
+            Text(title).font(.caption).fontWeight(.medium)
         }
         .padding(.horizontal, 10)
         .padding(.vertical, 6)
@@ -586,9 +635,7 @@ struct ImageScanView: View {
     private func miniBadge(emoji: String, title: String, tint: Color) -> some View {
         HStack(spacing: 4) {
             Text(emoji).font(.caption2)
-            Text(title)
-                .font(.caption2)
-                .fontWeight(.semibold)
+            Text(title).font(.caption2).fontWeight(.semibold)
         }
         .padding(.horizontal, 8)
         .padding(.vertical, 5)
@@ -601,9 +648,7 @@ struct ImageScanView: View {
         HStack {
             HStack(spacing: 6) {
                 Text(emoji).font(.subheadline)
-                Text(label)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                Text(label).font(.subheadline).foregroundStyle(.secondary)
             }
             Spacer()
             Text(value)
@@ -615,22 +660,22 @@ struct ImageScanView: View {
 
     // MARK: - Formatters
 
-    private func percentString(_ v: Double) -> String { "\(String(format: "%.2f", v * 100))%" }
-    private func timeString(_ v: Double) -> String { "\(String(format: "%.3f", v)) s" }
+    private func percentString(_ v: Double) -> String { String(format: "%.2f%%", v * 100) }
+    private func timeString(_ v: Double) -> String    { String(format: "%.3f s", v) }
 
     private func confidenceLabel(for c: Double) -> String {
         switch c {
-        case 0.85...: return "🟢 High"
-        case 0.50..<0.85: return "🟡 Moderate"
-        default: return "🔴 Low"
+        case 0.85...:      return "🟢 High"
+        case 0.50..<0.85:  return "🟡 Moderate"
+        default:           return "🔴 Low"
         }
     }
 
     private func confidenceTint(for c: Double) -> Color {
         switch c {
-        case 0.85...: return .green
+        case 0.85...:     return .green
         case 0.60..<0.85: return .orange
-        default: return .red
+        default:          return .red
         }
     }
 
@@ -649,32 +694,99 @@ struct ImageScanView: View {
         .joined(separator: " ")
     }
 
+    // MARK: - Helpers
+
+    @MainActor
+    private func openCamera() {
+        photoErrorMessage = nil
+        guard UIImagePickerController.isSourceTypeAvailable(.camera) else {
+            photoErrorMessage = "Camera isn't available on this device/simulator."
+            return
+        }
+        switch AVCaptureDevice.authorizationStatus(for: .video) {
+        case .authorized:
+            activeSheet = .camera
+        case .notDetermined:
+            Task {
+                let granted = await AVCaptureDevice.requestAccess(for: .video)
+                cameraPermission = AVCaptureDevice.authorizationStatus(for: .video)
+                if granted { activeSheet = .camera }
+            }
+        case .denied, .restricted:
+            cameraPermission = AVCaptureDevice.authorizationStatus(for: .video)
+        @unknown default:
+            activeSheet = .camera
+        }
+    }
+
     // MARK: - State
 
     private func resetMLState() {
+        classifyTask?.cancel()
         mlResult = nil
         mlErrorMessage = nil
         comparisonResult = nil
         isClassifyingImage = false
         isComparingModels = false
         isComparisonExpanded = false
+        cachedMobileNetResult = nil
+        cachedResNetResult = nil
+    }
+    
+    private func clearScanSession() {
+        classifyTask?.cancel()
+        selectedPhotoItem = nil
+        appState.selectedFoodImageData = nil
+        photoErrorMessage = nil
+        resetMLState()
+    }
+    
+    private func cachedResult(for model: MLModelType) -> MLResult? {
+        switch model {
+        case .mobilenet:
+            return cachedMobileNetResult
+        case .resnet:
+            return cachedResNetResult
+        }
     }
 
-    // MARK: - Async
+    // MARK: - Async Tasks
 
     @MainActor
     private func classifyCurrentImage() async {
+        guard !Task.isCancelled else { return }
+
         mlErrorMessage = nil
-        mlResult = nil
-        guard let data = appState.selectedFoodImageData, let image = UIImage(data: data) else {
+
+        guard let data = appState.selectedFoodImageData,
+              let image = UIImage(data: data) else {
+            mlResult = nil
             mlErrorMessage = "No valid image available for classification."
             return
         }
+
+        if let cached = cachedResult(for: selectedModel) {
+            mlResult = cached
+            return
+        }
+
         isClassifyingImage = true
         defer { isClassifyingImage = false }
+
         do {
-            mlResult = try MLService.shared.classify(image: image, modelType: selectedModel)
+            let result = try MLService.shared.classify(image: image, modelType: selectedModel)
+            guard !Task.isCancelled else { return }
+
+            switch selectedModel {
+            case .mobilenet:
+                cachedMobileNetResult = result
+            case .resnet:
+                cachedResNetResult = result
+            }
+
+            mlResult = result
         } catch {
+            guard !Task.isCancelled else { return }
             mlErrorMessage = error.localizedDescription
         }
     }

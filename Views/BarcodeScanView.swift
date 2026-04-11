@@ -1,7 +1,10 @@
 import SwiftUI
+import AVFoundation
 
 struct BarcodeScanView: View {
     @ObservedObject var vm: LogViewModel
+
+    @Environment(\.scenePhase) private var scenePhase
 
     @State private var showScanner = false
     @State private var hasAutoShownScanner = false
@@ -9,6 +12,7 @@ struct BarcodeScanView: View {
     @State private var statusMessage: String? = nil
     @State private var pendingNutrition: ScannedNutrition? = nil
     @State private var showConfirmSheet = false
+    @State private var cameraPermission: AVAuthorizationStatus = AVCaptureDevice.authorizationStatus(for: .video)
 
     var body: some View {
         ScrollView {
@@ -27,19 +31,25 @@ struct BarcodeScanView: View {
                 .frame(maxWidth: .infinity)
                 .padding(.top, 20)
 
-                // Scan button
-                Button {
-                    statusMessage = nil
-                    showScanner = true
-                } label: {
-                    Label("Scan Barcode 📦", systemImage: "barcode.viewfinder")
-                        .font(.system(size: 16, weight: .semibold))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 4)
+                // Scan button — replaced by permission fallback when access is denied
+                if cameraPermission == .denied || cameraPermission == .restricted {
+                    CameraPermissionView(
+                        reason: "Carbometer needs camera access to scan product barcodes."
+                    )
+                } else {
+                    Button {
+                        statusMessage = nil
+                        requestCameraAndScan()
+                    } label: {
+                        Label("Scan Barcode 📦", systemImage: "barcode.viewfinder")
+                            .font(.system(size: 16, weight: .semibold))
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 4)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(.green)
+                    .disabled(isLookingUp)
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(.green)
-                .disabled(isLookingUp)
 
                 if isLookingUp {
                     HStack(spacing: 10) {
@@ -65,9 +75,17 @@ struct BarcodeScanView: View {
         .navigationTitle("Scan Barcode")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
+            cameraPermission = AVCaptureDevice.authorizationStatus(for: .video)
             guard !hasAutoShownScanner else { return }
             hasAutoShownScanner = true
-            showScanner = true
+            requestCameraAndScan()
+        }
+        .onChange(of: scenePhase) { _, newPhase in
+            // Re-read permission whenever the app returns to the foreground
+            // so the UI updates immediately if the user enabled access in Settings.
+            if newPhase == .active {
+                cameraPermission = AVCaptureDevice.authorizationStatus(for: .video)
+            }
         }
         .sheet(isPresented: $showScanner) {
             BarcodeScannerView(
@@ -106,6 +124,28 @@ struct BarcodeScanView: View {
             }
         }
     }
+
+    // MARK: - Camera Permission
+
+    @MainActor
+    private func requestCameraAndScan() {
+        switch AVCaptureDevice.authorizationStatus(for: .video) {
+        case .authorized:
+            showScanner = true
+        case .notDetermined:
+            Task {
+                let granted = await AVCaptureDevice.requestAccess(for: .video)
+                cameraPermission = AVCaptureDevice.authorizationStatus(for: .video)
+                if granted { showScanner = true }
+            }
+        case .denied, .restricted:
+            cameraPermission = AVCaptureDevice.authorizationStatus(for: .video)
+        @unknown default:
+            showScanner = true
+        }
+    }
+
+    // MARK: - Barcode Handling
 
     @MainActor
     private func handleScannedBarcode(_ code: String) async {

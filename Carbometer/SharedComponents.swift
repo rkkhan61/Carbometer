@@ -1,4 +1,5 @@
 import SwiftUI
+import AVFoundation
 
 // MARK: - Double.macroString
 //
@@ -44,6 +45,45 @@ struct PageDotsView: View {
 //
 // Small capsule pill showing a macro label and integer gram value.
 // Used in history row summaries (ProgressScreenView).
+
+// MARK: - CameraPermissionView
+//
+// Inline fallback card shown when the user has denied or restricted camera access.
+// Used by both BarcodeScanView and ImageScanView. Parameterised by reason string
+// so each flow can give context-appropriate copy.
+
+struct CameraPermissionView: View {
+    let reason: String
+
+    var body: some View {
+        VStack(spacing: 14) {
+            Image(systemName: "camera.fill")
+                .font(.system(size: 36, weight: .light))
+                .foregroundStyle(.secondary)
+
+            VStack(spacing: 6) {
+                Text("Camera Access Required")
+                    .font(.system(size: 15, weight: .semibold))
+                Text(reason)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
+
+            Button("Open Settings") {
+                guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
+                UIApplication.shared.open(url)
+            }
+            .buttonStyle(.borderedProminent)
+        }
+        .padding(24)
+        .frame(maxWidth: .infinity)
+        .background(.regularMaterial)
+        .clipShape(RoundedRectangle(cornerRadius: 20))
+    }
+}
+
+// MARK: - MacroTagView
 
 struct MacroTagView: View {
     let value: Int

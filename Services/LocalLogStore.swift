@@ -8,10 +8,9 @@ final class LocalLogStore {
     // MARK: - Retention config
     // ─────────────────────────────────────────────────────────────────────────
     // Change this one constant to adjust how many days of history are kept.
-    // 7  → one week   (current)
-    // 30 → one month  (future calendar / charts feature)
+    // 30 → one month (supports 7D and 30D progress views)
     // ─────────────────────────────────────────────────────────────────────────
-    static let maxStoredDays: Int = 7
+    static let maxStoredDays: Int = 30
 
     // MARK: - Storage
 

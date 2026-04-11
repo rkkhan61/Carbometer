@@ -7,9 +7,12 @@ struct ManualLogView: View {
 
     @ObservedObject var vm: LogViewModel
     private let initialFoodName: String?
+    private let notice: String?
 
+    @Environment(\.dismiss) private var dismiss
     @FocusState private var focused: Field?
 
+    @State private var didAddSuccessfully = false
     @State private var foodName = ""
     @State private var caloriesText = ""
     @State private var proteinText = ""
@@ -19,14 +22,27 @@ struct ManualLogView: View {
     @State private var selectedFood101: Food101Entry? = nil
     @State private var selectedPortion: PortionSize = .medium
 
-    init(vm: LogViewModel, initialFoodName: String? = nil) {
+    init(vm: LogViewModel, initialFoodName: String? = nil, notice: String? = nil) {
         self._vm = ObservedObject(wrappedValue: vm)
         self.initialFoodName = initialFoodName
+        self.notice = notice
     }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
+                if let notice {
+                    HStack(alignment: .top, spacing: 8) {
+                        Text("🔍")
+                        Text(notice)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(12)
+                    .background(Color.orange.opacity(0.10))
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                }
                 foodNameSection
                 if selectedFood101 != nil { portionSection }
                 nutritionSection
@@ -41,6 +57,12 @@ struct ManualLogView: View {
             ToolbarItemGroup(placement: .keyboard) {
                 Spacer()
                 Button("Done") { focused = nil }
+            }
+            if didAddSuccessfully {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Done ✓") { dismiss() }
+                        .fontWeight(.medium)
+                }
             }
         }
         .onAppear {
@@ -255,6 +277,7 @@ struct ManualLogView: View {
         )
         UINotificationFeedbackGenerator().notificationOccurred(.success)
         clearFields()
+        didAddSuccessfully = true
     }
 
     private func clearFields() {

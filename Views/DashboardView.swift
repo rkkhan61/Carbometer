@@ -277,7 +277,7 @@ private struct CalorieCardView: View {
             }
             .padding(20)
         }
-        .animation(.spring(response: 0.38, dampingFraction: 0.80), value: shouldShowMotivation)
+        .animation(.easeInOut(duration: 0.22), value: shouldShowMotivation)
     }
 
     private var motivationalText: String {
@@ -403,7 +403,6 @@ private struct MacroCardView: View {
 private struct SwipeCardsSectionView: View {
     @EnvironmentObject private var appState: AppState
     @State private var waterGlasses = 0
-    @State private var carouselPage = 0
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -411,17 +410,8 @@ private struct SwipeCardsSectionView: View {
                 .font(.system(size: 15, weight: .semibold))
                 .padding(.horizontal, 2)
 
-            TabView(selection: $carouselPage) {
-                WaterCardView(glasses: $waterGlasses)
-                    .tag(0)
-                ComingSoonCardView()
-                    .tag(1)
-            }
-            .tabViewStyle(.page(indexDisplayMode: .never))
-            .frame(height: 86)
-
-            PageDotsView(count: 2, current: carouselPage)
-                .frame(maxWidth: .infinity)
+            WaterCardView(glasses: $waterGlasses)
+                .frame(height: 86)
         }
         .onAppear { loadWater() }
         .onChange(of: appState.selectedDate) { _, _ in loadWater() }
@@ -507,44 +497,6 @@ private struct WaterCardView: View {
                     }
                     .buttonStyle(.plain)
                 }
-            }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 12)
-        }
-        .padding(.horizontal, 2)
-    }
-}
-
-private struct ComingSoonCardView: View {
-    @Environment(\.colorScheme) private var cs
-
-    var body: some View {
-        ZStack {
-            RoundedRectangle(cornerRadius: 18)
-                .fill(cs == .dark ? Color(white: 0.15) : Color.white)
-                .shadow(
-                    color: cs == .dark ? .black.opacity(0.40) : .black.opacity(0.05),
-                    radius: cs == .dark ? 8 : 10, y: cs == .dark ? 2 : 3
-                )
-
-            HStack(spacing: 14) {
-                ZStack {
-                    Circle()
-                        .fill(Color.gray.opacity(cs == .dark ? 0.14 : 0.07))
-                        .frame(width: 50, height: 50)
-                    Text("✨")
-                        .font(.system(size: 22))
-                }
-
-                VStack(alignment: .leading, spacing: 3) {
-                    Text("More Coming Soon")
-                        .font(.system(size: 15, weight: .semibold))
-                    Text("Additional quick-log features")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-
-                Spacer()
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
