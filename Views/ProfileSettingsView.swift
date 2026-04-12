@@ -21,6 +21,12 @@ struct ProfileSettingsView: View {
     @State private var selectedSex: Int = 0
 
     @State private var showSavedBadge = false
+    @State private var recentWeightEntries: [WeightEntry] = []
+    @State private var weightSaveFailed = false
+
+    private static let historyDateFmt: DateFormatter = {
+        let f = DateFormatter(); f.dateFormat = "MMM d"; return f
+    }()
 
     @FocusState private var focusedField: ProfileField?
     private enum ProfileField { case cm, feet, inches, weightKg, weightLb, age }
@@ -73,6 +79,7 @@ struct ProfileSettingsView: View {
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 20) {
                     metricsInputCard
+                    weightHistoryCard
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 16)
@@ -342,6 +349,89 @@ struct ProfileSettingsView: View {
         .padding(.vertical, 8)
     }
 
+    // MARK: - Weight History Card
+
+    private var weightHistoryCard: some View {
+        ZStack(alignment: .topLeading) {
+            SubpageCardSurface()
+
+            VStack(alignment: .leading, spacing: 14) {
+                HStack(spacing: 10) {
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 9)
+                            .fill(Color.green.opacity(0.12))
+                            .frame(width: 36, height: 36)
+                        Text("📊")
+                            .font(.system(size: 18))
+                    }
+
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text("Recent Weight")
+                            .font(.system(size: 15, weight: .semibold))
+                        Text("Last 7 logged days")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+
+                    Spacer()
+                }
+
+                Divider().opacity(0.4)
+
+                if recentWeightEntries.isEmpty {
+                    Text("No entries yet. Save metrics above to start tracking.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .padding(.vertical, 6)
+                } else {
+                    VStack(spacing: 0) {
+                        ForEach(Array(recentWeightEntries.enumerated()), id: \.element.id) { idx, entry in
+                            weightEntryRow(entry)
+                            if idx < recentWeightEntries.count - 1 {
+                                Divider().padding(.leading, 10).opacity(0.28)
+                            }
+                        }
+                    }
+                }
+
+                if weightSaveFailed {
+                    HStack(spacing: 6) {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                            .foregroundStyle(.red)
+                            .font(.system(size: 12))
+                        Text("Weight could not be saved. Check available storage.")
+                            .font(.caption2)
+                            .foregroundStyle(.red)
+                    }
+                }
+            }
+            .padding(18)
+        }
+    }
+
+    private func weightEntryRow(_ entry: WeightEntry) -> some View {
+        HStack(spacing: 10) {
+            Text(weightEntryDateLabel(entry.date))
+                .font(.system(size: 14, weight: .medium))
+                .foregroundStyle(.primary)
+            Spacer()
+            let display = unitSystem == .metric
+                ? String(format: "%.1f kg", entry.kilograms)
+                : String(format: "%.1f lb", entry.kilograms * 2.20462)
+            Text(display)
+                .font(.system(size: 14, weight: .semibold, design: .rounded))
+                .foregroundStyle(Color(red: 0.25, green: 0.52, blue: 0.90))
+        }
+        .padding(.vertical, 10)
+    }
+
+    private func weightEntryDateLabel(_ date: Date) -> String {
+        let cal = Calendar.current
+        if cal.isDateInToday(date) { return "Today" }
+        if cal.isDateInYesterday(date) { return "Yesterday" }
+        return Self.historyDateFmt.string(from: date)
+    }
+
     // MARK: - Store I/O
 
     private func loadFromStores() {
@@ -354,6 +444,7 @@ struct ProfileSettingsView: View {
 
         syncHeightDisplay(from: lw.heightCm)
         syncWeightDisplay(from: lw.latestEntry()?.kilograms)
+        recentWeightEntries = lw.last7().reversed()
     }
 
     private func syncHeightDisplay(from cm: Double) {
@@ -387,15 +478,18 @@ struct ProfileSettingsView: View {
         }
 
         // Weight (save new entry if provided and valid)
+        var weightSaveOk = true
         if unitSystem == .metric {
             if let w = Double(weightKgStr), w >= 20, w <= 300 {
-                lw.save(kilograms: w)
+                weightSaveOk = lw.save(kilograms: w)
             }
         } else {
             if let w = Double(weightLbStr), w >= 44, w <= 660 {
-                lw.save(kilograms: w / 2.20462)
+                weightSaveOk = lw.save(kilograms: w / 2.20462)
             }
         }
+        weightSaveFailed = !weightSaveOk
+        recentWeightEntries = lw.last7().reversed()
 
         // Age and sex
         if let a = Int(ageStr), a > 0, a < 130 { ws.age = a }

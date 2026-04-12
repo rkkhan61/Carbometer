@@ -91,15 +91,16 @@ final class LocalWeightStore {
         return Array(sorted.suffix(7))
     }
 
-    /// Save (or update) today's weight.
-    func save(kilograms: Double) {
+    /// Save (or update) today's weight. Returns false if the disk write failed.
+    @discardableResult
+    func save(kilograms: Double) -> Bool {
         let cal = Calendar.current
         if let idx = entries.indices.last(where: { cal.isDateInToday(entries[$0].date) }) {
             entries[idx] = WeightEntry(date: Date(), kilograms: kilograms)
         } else {
             entries.append(WeightEntry(date: Date(), kilograms: kilograms))
         }
-        saveToDisk()
+        return saveToDisk()
     }
 
     // MARK: - Clear All
@@ -128,10 +129,16 @@ final class LocalWeightStore {
         entries = decoded.sorted { $0.date < $1.date }
     }
 
-    private func saveToDisk() {
+    @discardableResult
+    private func saveToDisk() -> Bool {
         // Keep last 365 entries max
         if entries.count > 365 { entries = Array(entries.suffix(365)) }
-        guard let data = try? JSONEncoder().encode(entries) else { return }
-        try? data.write(to: fileURL, options: .atomic)
+        guard let data = try? JSONEncoder().encode(entries) else { return false }
+        do {
+            try data.write(to: fileURL, options: .atomic)
+            return true
+        } catch {
+            return false
+        }
     }
 }

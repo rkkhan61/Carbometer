@@ -317,10 +317,9 @@ private struct MacroRowView: View {
     @EnvironmentObject private var appState: AppState
     let showConsumed: Bool
 
-    private var cal: Int { appState.goals.dailyCalorieGoal }
-    private var proteinGoal: Int { max(Int(Double(cal) * 0.30 / 4), 1) }
-    private var carbsGoal:  Int { max(Int(Double(cal) * 0.45 / 4), 1) }
-    private var fatsGoal:   Int { max(Int(Double(cal) * 0.25 / 9), 1) }
+    private var proteinGoal: Int { appState.goals.effectiveProteinGoal }
+    private var carbsGoal:   Int { appState.goals.effectiveCarbsGoal }
+    private var fatsGoal:    Int { appState.goals.effectiveFatGoal }
 
     private let proteinColor = Color.macroProtein
     private let carbsColor   = Color.macroCarbs

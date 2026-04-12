@@ -6,9 +6,10 @@ final class AppState: ObservableObject {
     @Published var goals = UserGoals()
     @Published var log = DailyLog()
     @Published var selectedDate: Date = Calendar.current.startOfDay(for: Date())
-    @Published var selectedFoodImageData: Data? = nil
     /// Incremented on full data reset so child views can react without direct coupling.
     @Published var resetVersion: Int = 0
+    /// Set when a food-log disk write fails; cleared automatically after display.
+    @Published var saveError: String? = nil
 
     private var cancellables = Set<AnyCancellable>()
 
@@ -22,8 +23,13 @@ final class AppState: ObservableObject {
     private var isSwitchingDate = false
 
     init() {
-        // ── 0. Restore persisted calorie goal ────────────────────────────────
-        goals.dailyCalorieGoal = UserSettingsStore.shared.dailyCalorieGoal
+        // ── 0. Restore persisted goals ───────────────────────────────────────
+        let store = UserSettingsStore.shared
+        goals.dailyCalorieGoal = store.dailyCalorieGoal
+        goals.useManualMacros  = store.useManualMacros
+        goals.proteinGoal      = store.proteinGoal
+        goals.carbsGoal        = store.carbsGoal
+        goals.fatGoal          = store.fatGoal
 
         // ── 1. Load today's items from disk on launch ────────────────────────
         let stored = LocalLogStore.shared.loadItems(for: LocalLogStore.shared.todayKey)
@@ -43,15 +49,23 @@ final class AppState: ObservableObject {
                 // At this point we are NOT inside a date-switch load,
                 // so self.selectedDate is the fully-stored current date.
                 let key = LocalLogStore.shared.dateKey(for: self.selectedDate)
-                LocalLogStore.shared.save(items: newLog.items, for: key)
+                let ok = LocalLogStore.shared.save(items: newLog.items, for: key)
+                if !ok {
+                    self.saveError = "Could not save your food log. Check available storage."
+                }
             }
             .store(in: &cancellables)
 
-        // ── 3. Persist calorie goal ──────────────────────────────────────────
+        // ── 3. Persist goals ─────────────────────────────────────────────────
         $goals
             .dropFirst()
             .sink { newGoals in
-                UserSettingsStore.shared.dailyCalorieGoal = newGoals.dailyCalorieGoal
+                let s = UserSettingsStore.shared
+                s.dailyCalorieGoal = newGoals.dailyCalorieGoal
+                s.useManualMacros  = newGoals.useManualMacros
+                s.proteinGoal      = newGoals.proteinGoal
+                s.carbsGoal        = newGoals.carbsGoal
+                s.fatGoal          = newGoals.fatGoal
             }
             .store(in: &cancellables)
 

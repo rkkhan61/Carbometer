@@ -1,0 +1,3 @@
+model,avg_inference_time_ms_per_image
+MobileNetV2,2.4780
+ResNet50,10.3793

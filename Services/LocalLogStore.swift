@@ -40,7 +40,9 @@ final class LocalLogStore {
 
     // Replaces the full items list for a date key and writes to disk.
     // Called automatically by AppState's autosave whenever `log` changes.
-    func save(items: [FoodItem], for dateKey: String) {
+    // Returns false if the disk write failed.
+    @discardableResult
+    func save(items: [FoodItem], for dateKey: String) -> Bool {
         // Don't store empty-day entries — keeps the JSON file clean
         if items.isEmpty {
             store.removeValue(forKey: dateKey)
@@ -48,7 +50,7 @@ final class LocalLogStore {
             store[dateKey] = items
         }
         pruneOldLogs()
-        saveToDisk()
+        return saveToDisk()
     }
 
     // Removes a single item by ID from a specific date. Useful for targeted
@@ -104,9 +106,15 @@ final class LocalLogStore {
         pruneOldLogs()  // clean up stale entries in case the app was idle for days
     }
 
-    private func saveToDisk() {
-        guard let data = try? JSONEncoder().encode(store) else { return }
-        try? data.write(to: fileURL, options: .atomic)  // atomic write prevents corruption
+    @discardableResult
+    private func saveToDisk() -> Bool {
+        guard let data = try? JSONEncoder().encode(store) else { return false }
+        do {
+            try data.write(to: fileURL, options: .atomic)
+            return true
+        } catch {
+            return false
+        }
     }
 
 }

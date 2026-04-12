@@ -1,0 +1,3 @@
+model,checkpoint_size_mb
+MobileNetV2,9.22
+ResNet50,90.77

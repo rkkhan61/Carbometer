@@ -84,7 +84,39 @@ struct ContentView: View {
             )
             .padding(.horizontal, 20)
             .padding(.bottom, 20)
+
+            // Persistence error banner — floats above tab bar, auto-dismisses
+            if let error = appState.saveError {
+                VStack {
+                    HStack(spacing: 10) {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                            .foregroundStyle(.orange)
+                            .font(.system(size: 14))
+                        Text(error)
+                            .font(.system(size: 13, weight: .medium))
+                            .foregroundStyle(.primary)
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 10)
+                    .background(.regularMaterial)
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .shadow(color: .black.opacity(0.12), radius: 8, y: 4)
+                    .padding(.horizontal, 20)
+                    .padding(.top, 12)
+
+                    Spacer()
+                }
+                .transition(.move(edge: .top).combined(with: .opacity))
+                .onAppear {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 4) {
+                        withAnimation(.easeOut(duration: 0.25)) {
+                            appState.saveError = nil
+                        }
+                    }
+                }
+            }
         }
+        .animation(.easeInOut(duration: 0.3), value: appState.saveError)
     }
 }
 

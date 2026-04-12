@@ -198,9 +198,15 @@ struct GoalsSettingsView: View {
                 .pickerStyle(.segmented)
                 .onChange(of: useManualMacros) { _, manual in
                     if !manual {
-                        // Switching to Auto — reset fields to derived values and clear stored manual goals
-                        UserSettingsStore.shared.useManualMacros = false
+                        // Switching to Auto — reset fields to derived values; sink persists the change
+                        appState.goals.useManualMacros = false
                         syncManualFieldsToDerived()
+                    } else {
+                        // Switching to Manual — restore previously saved manual values (or derived as placeholder)
+                        let g = appState.goals
+                        proteinText = g.proteinGoal > 0 ? "\(g.proteinGoal)" : "\(g.derivedProteinGoal)"
+                        carbsText   = g.carbsGoal   > 0 ? "\(g.carbsGoal)"   : "\(g.derivedCarbsGoal)"
+                        fatText     = g.fatGoal     > 0 ? "\(g.fatGoal)"     : "\(g.derivedFatGoal)"
                     }
                 }
 
@@ -326,11 +332,6 @@ struct GoalsSettingsView: View {
 
     // MARK: - Logic
 
-    private var cal: Int { appState.goals.dailyCalorieGoal }
-    private var derivedProtein: Int { max(Int(Double(cal) * 0.30 / 4), 1) }
-    private var derivedCarbs:   Int { max(Int(Double(cal) * 0.45 / 4), 1) }
-    private var derivedFat:     Int { max(Int(Double(cal) * 0.25 / 9), 1) }
-
     private var canSaveCalories: Bool {
         guard let v = Int(goalText) else { return false }
         return v >= 500 && v <= 6_000
@@ -342,22 +343,23 @@ struct GoalsSettingsView: View {
     }
 
     private func loadFromStore() {
-        let store = UserSettingsStore.shared
-        goalText = "\(appState.goals.dailyCalorieGoal)"
-        useManualMacros = store.useManualMacros
-        if store.useManualMacros {
-            proteinText = store.proteinGoal > 0 ? "\(store.proteinGoal)" : "\(derivedProtein)"
-            carbsText   = store.carbsGoal   > 0 ? "\(store.carbsGoal)"   : "\(derivedCarbs)"
-            fatText     = store.fatGoal     > 0 ? "\(store.fatGoal)"     : "\(derivedFat)"
+        let g = appState.goals
+        goalText = "\(g.dailyCalorieGoal)"
+        useManualMacros = g.useManualMacros
+        if g.useManualMacros {
+            proteinText = g.proteinGoal > 0 ? "\(g.proteinGoal)" : "\(g.derivedProteinGoal)"
+            carbsText   = g.carbsGoal   > 0 ? "\(g.carbsGoal)"   : "\(g.derivedCarbsGoal)"
+            fatText     = g.fatGoal     > 0 ? "\(g.fatGoal)"     : "\(g.derivedFatGoal)"
         } else {
             syncManualFieldsToDerived()
         }
     }
 
     private func syncManualFieldsToDerived() {
-        proteinText = "\(derivedProtein)"
-        carbsText   = "\(derivedCarbs)"
-        fatText     = "\(derivedFat)"
+        let g = appState.goals
+        proteinText = "\(g.derivedProteinGoal)"
+        carbsText   = "\(g.derivedCarbsGoal)"
+        fatText     = "\(g.derivedFatGoal)"
     }
 
     private func saveCalorieGoal() {
@@ -380,11 +382,12 @@ struct GoalsSettingsView: View {
 
     private func saveMacroGoals() {
         guard let p = Int(proteinText), let c = Int(carbsText), let f = Int(fatText) else { return }
-        let store = UserSettingsStore.shared
-        store.useManualMacros = true
-        store.proteinGoal = p
-        store.carbsGoal   = c
-        store.fatGoal     = f
+        // Write through appState.goals so the dashboard updates reactively;
+        // AppState.$goals sink persists all values to UserSettingsStore automatically.
+        appState.goals.proteinGoal     = p
+        appState.goals.carbsGoal       = c
+        appState.goals.fatGoal         = f
+        appState.goals.useManualMacros = true
 
         withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
             showMacroSavedBadge = true
