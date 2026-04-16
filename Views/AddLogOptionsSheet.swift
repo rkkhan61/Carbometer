@@ -15,7 +15,7 @@ struct AddLogOptionsSheet: View {
                         .padding(.bottom, 4)
 
                     NavigationLink {
-                        ManualLogView(vm: vm)
+                        ManualLogView(vm: vm, onDone: { dismiss() })
                     } label: {
                         optionCard(
                             emoji: "✍️",
@@ -27,7 +27,7 @@ struct AddLogOptionsSheet: View {
                     .buttonStyle(.plain)
 
                     NavigationLink {
-                        BarcodeScanView(vm: vm)
+                        BarcodeScanView(vm: vm, onDone: { dismiss() })
                     } label: {
                         optionCard(
                             emoji: "🔎",
@@ -39,7 +39,7 @@ struct AddLogOptionsSheet: View {
                     .buttonStyle(.plain)
 
                     NavigationLink {
-                        ImageScanView(vm: vm)
+                        ImageScanView(vm: vm, onDone: { dismiss() })
                     } label: {
                         optionCard(
                             emoji: "📷",

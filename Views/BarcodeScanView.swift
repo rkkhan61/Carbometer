@@ -3,6 +3,7 @@ import AVFoundation
 
 struct BarcodeScanView: View {
     @ObservedObject var vm: LogViewModel
+    var onDone: (() -> Void)? = nil
 
     @Environment(\.scenePhase) private var scenePhase
 
@@ -112,9 +113,9 @@ struct BarcodeScanView: View {
                             fats: fat
                         )
                         UINotificationFeedbackGenerator().notificationOccurred(.success)
-                        statusMessage = "✅ Added: \(nutrition.displayName) (\(finalCalories) kcal)"
                         pendingNutrition = nil
                         showConfirmSheet = false
+                        onDone?()
                     },
                     onCancel: {
                         pendingNutrition = nil

@@ -6,6 +6,7 @@ import AVFoundation
 
 struct ImageScanView: View {
     @ObservedObject var vm: LogViewModel
+    var onDone: (() -> Void)? = nil
 
     // Image state is local
     @State private var foodImageData: Data? = nil
@@ -131,7 +132,7 @@ struct ImageScanView: View {
 
             case .manualLog(let prefillName, let notice):
                 NavigationStack {
-                    ManualLogView(vm: vm, initialFoodName: prefillName, notice: notice)
+                    ManualLogView(vm: vm, initialFoodName: prefillName, notice: notice, onDone: onDone)
                 }
             }
         }

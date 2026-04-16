@@ -8,6 +8,7 @@ struct ManualLogView: View {
     @ObservedObject var vm: LogViewModel
     private let initialFoodName: String?
     private let notice: String?
+    private let onDone: (() -> Void)?
 
     @Environment(\.dismiss) private var dismiss
     @FocusState private var focused: Field?
@@ -22,10 +23,11 @@ struct ManualLogView: View {
     @State private var selectedFood101: Food101Entry? = nil
     @State private var selectedPortion: PortionSize = .medium
 
-    init(vm: LogViewModel, initialFoodName: String? = nil, notice: String? = nil) {
+    init(vm: LogViewModel, initialFoodName: String? = nil, notice: String? = nil, onDone: (() -> Void)? = nil) {
         self._vm = ObservedObject(wrappedValue: vm)
         self.initialFoodName = initialFoodName
         self.notice = notice
+        self.onDone = onDone
     }
 
     var body: some View {
@@ -60,8 +62,10 @@ struct ManualLogView: View {
             }
             if didAddSuccessfully {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Done ✓") { dismiss() }
-                        .fontWeight(.medium)
+                    Button("Done ✓") {
+                        if let onDone { onDone() } else { dismiss() }
+                    }
+                    .fontWeight(.medium)
                 }
             }
         }
