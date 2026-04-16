@@ -626,10 +626,7 @@ struct ImageScanView: View {
     @MainActor
     private func loadSelectedPhoto(_ item: PhotosPickerItem?) async {
         photoErrorMessage = nil
-        mlErrorMessage = nil
-        mlResult = nil
-        comparisonResult = nil
-        isComparisonExpanded = false
+        resetMLState()
         guard let item else { return }
         isLoadingPhoto = true
         defer { isLoadingPhoto = false }

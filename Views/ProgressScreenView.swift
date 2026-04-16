@@ -69,12 +69,28 @@ private struct ProgressPageHeaderView: View {
 
             Spacer()
 
-            Picker("", selection: $selectedDays) {
-                Text("7D").tag(7)
-                Text("30D").tag(30)
+            Menu {
+                Picker("Range", selection: $selectedDays) {
+                    Text("Last 7 Days").tag(7)
+                    Text("Last 30 Days").tag(30)
+                    Text("Last 60 Days").tag(60)
+                    Text("Last 90 Days").tag(90)
+                }
+            } label: {
+                HStack(spacing: 5) {
+                    Text(selectedDays == 7  ? "7 Days"  :
+                         selectedDays == 30 ? "30 Days" :
+                         selectedDays == 60 ? "60 Days" : "90 Days")
+                        .font(.system(size: 14, weight: .semibold))
+                    Image(systemName: "chevron.up.chevron.down")
+                        .font(.system(size: 10, weight: .semibold))
+                }
+                .foregroundStyle(.primary)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 7)
+                .background(Color.secondary.opacity(cs == .dark ? 0.18 : 0.10))
+                .clipShape(Capsule())
             }
-            .pickerStyle(.segmented)
-            .frame(width: 88)
         }
     }
 }
@@ -653,27 +669,52 @@ private struct MacroTrendRowView: View {
 private struct RecentDaysSection: View {
     let analytics: ProgressAnalytics
     let goal: Int
+    @State private var showAll = false
+
+    private let previewCount = 10
 
     var body: some View {
+        let allDays = Array(analytics.days.reversed()) // newest first
+        let hasMore = allDays.count > previewCount
+        let displayed = showAll ? allDays : Array(allDays.prefix(previewCount))
+
         VStack(alignment: .leading, spacing: 8) {
             SectionLabel(title: "Recent")
 
             ZStack {
                 CardSurface(20)
                 VStack(spacing: 0) {
-                    let days = Array(analytics.days.reversed()) // newest first
-                    ForEach(Array(days.enumerated()), id: \.element.dateString) { idx, day in
+                    ForEach(Array(displayed.enumerated()), id: \.element.dateString) { idx, day in
                         CompactDayRowView(day: day, goal: goal)
-                        if idx < days.count - 1 {
-                            // Inset divider — aligned with text start (after status circle)
+                        if idx < displayed.count - 1 || hasMore {
                             Divider()
                                 .opacity(0.45)
                                 .padding(.leading, 14 + 34 + 12)
                         }
                     }
+
+                    if hasMore {
+                        Button {
+                            withAnimation(.easeInOut(duration: 0.22)) { showAll.toggle() }
+                        } label: {
+                            HStack {
+                                Text(showAll ? "Show less" : "Show all \(allDays.count) days")
+                                    .font(.system(size: 13, weight: .medium))
+                                    .foregroundStyle(Color.accentColor)
+                                Spacer()
+                                Image(systemName: showAll ? "chevron.up" : "chevron.down")
+                                    .font(.system(size: 11, weight: .semibold))
+                                    .foregroundStyle(Color.accentColor)
+                            }
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 11)
+                        }
+                        .buttonStyle(.plain)
+                    }
                 }
             }
         }
+        .onChange(of: analytics.days.count) { _, _ in showAll = false }
     }
 }
 

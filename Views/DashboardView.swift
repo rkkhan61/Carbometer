@@ -174,6 +174,7 @@ private struct DayCellView: View {
 
 private struct CalorieCardView: View {
     @EnvironmentObject private var appState: AppState
+    @Environment(\.colorScheme) private var cs
     @Binding var showConsumed: Bool
 
     private var consumed: Int { appState.log.totalCalories }
@@ -192,16 +193,21 @@ private struct CalorieCardView: View {
         }
     }
 
-    // Softer blue gradient (reduced intensity)
     private var blueGradient: LinearGradient {
-        LinearGradient(
-            colors: [
-                Color(red: 0.30, green: 0.56, blue: 0.92),
-                Color(red: 0.62, green: 0.74, blue: 0.92)
-            ],
-            startPoint: .topLeading,
-            endPoint: .bottomTrailing
-        )
+        cs == .dark
+            ? LinearGradient(
+                colors: [Color.blue.opacity(0.88), Color.blue.opacity(0.50)],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+              )
+            : LinearGradient(
+                colors: [
+                    Color(red: 0.30, green: 0.56, blue: 0.92),
+                    Color(red: 0.62, green: 0.74, blue: 0.92)
+                ],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+              )
     }
 
     // show only after some progress
