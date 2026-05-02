@@ -346,7 +346,7 @@ struct WelcomeView: View {
     // MARK: - Footer
 
     private var footer: some View {
-        Text("Private. Offline. Fast.")
+        Text("* Brand logo to be inserted here *")
             .font(.system(size: 12, weight: .medium))
             .foregroundStyle(.secondary)
             .opacity(animateIn ? 1 : 0)

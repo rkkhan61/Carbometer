@@ -7,6 +7,10 @@ struct DataManagementView: View {
 
     @State private var showClearConfirm = false
     @State private var showResetDone = false
+    @State private var isExporting = false
+    @State private var exportItems: [Any] = []
+    @State private var showShareSheet = false
+    @State private var exportError: String?
 
     private var pageBackground: Color { Color.appGroupedBackground(colorScheme) }
 
@@ -44,6 +48,17 @@ struct DataManagementView: View {
         } message: {
             Text("This removes all food logs, weight history, body metrics, and saved settings. This action cannot be undone.")
         }
+        .sheet(isPresented: $showShareSheet) {
+            ShareSheet(items: exportItems)
+        }
+        .alert("Export Failed", isPresented: Binding(
+            get: { exportError != nil },
+            set: { if !$0 { exportError = nil } }
+        )) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(exportError ?? "")
+        }
     }
 
     // MARK: - Data Actions Card
@@ -79,28 +94,39 @@ struct DataManagementView: View {
 
                 Divider().opacity(0.38)
 
-                // Export — coming soon (dimmed)
-                HStack(spacing: 14) {
-                    actionIcon("square.and.arrow.up.fill", color: .green)
+                // Export Data
+                Button {
+                    startExport()
+                } label: {
+                    HStack(spacing: 14) {
+                        actionIcon("square.and.arrow.up.fill", color: .green)
 
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Export Data")
-                            .font(.system(size: 15, weight: .medium))
-                            .foregroundStyle(.primary)
-                        Text("Coming soon")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Export Data")
+                                .font(.system(size: 15, weight: .medium))
+                                .foregroundStyle(.primary)
+                            Text("JSON & CSV — all logs, goals, weight")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+
+                        Spacer()
+
+                        if isExporting {
+                            ProgressView()
+                                .scaleEffect(0.8)
+                        } else {
+                            Image(systemName: "chevron.right")
+                                .font(.system(size: 12, weight: .semibold))
+                                .foregroundStyle(Color.secondary.opacity(0.45))
+                        }
                     }
-
-                    Spacer()
-
-                    Image(systemName: "chevron.right")
-                        .font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(Color.secondary.opacity(0.30))
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 13)
+                    .contentShape(Rectangle())
                 }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 13)
-                .opacity(0.45)
+                .buttonStyle(.plain)
+                .disabled(isExporting)
 
                 Divider()
                     .padding(.leading, 16 + 36 + 14)
@@ -203,6 +229,30 @@ struct DataManagementView: View {
         .padding(.vertical, 10)
     }
 
+    // MARK: - Export
+
+    private func startExport() {
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        isExporting = true
+        DispatchQueue.global(qos: .userInitiated).async {
+            do {
+                let urls = try ExportService.shared.exportAll()
+                DispatchQueue.main.async {
+                    exportItems = urls
+                    isExporting = false
+                    UINotificationFeedbackGenerator().notificationOccurred(.success)
+                    showShareSheet = true
+                }
+            } catch {
+                DispatchQueue.main.async {
+                    isExporting = false
+                    UINotificationFeedbackGenerator().notificationOccurred(.error)
+                    exportError = error.localizedDescription
+                }
+            }
+        }
+    }
+
     // MARK: - Full Reset
 
     private func performFullReset() {
@@ -240,4 +290,16 @@ struct DataManagementView: View {
         DataManagementView()
     }
     .environmentObject(AppState())
+}
+
+// MARK: - Share Sheet
+
+private struct ShareSheet: UIViewControllerRepresentable {
+    let items: [Any]
+
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        UIActivityViewController(activityItems: items, applicationActivities: nil)
+    }
+
+    func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
 }

@@ -18,6 +18,7 @@
 		76345FCE2F834872005F453F /* ProgressAnalyticsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76345FCD2F834872005F453F /* ProgressAnalyticsService.swift */; };
 		76345FD02F83488F005F453F /* ProgressScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76345FCF2F83488F005F453F /* ProgressScreenView.swift */; };
 		76345FD22F8352EC005F453F /* LocalWeightStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76345FD12F8352EC005F453F /* LocalWeightStore.swift */; };
+		76EE00022FB000CC00000002 /* ExportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76EE00012FB000CC00000001 /* ExportService.swift */; };
 		76345FD42F835300005F453F /* PedometerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76345FD32F835300005F453F /* PedometerService.swift */; };
 		76345FD62F835313005F453F /* WeightEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76345FD52F835313005F453F /* WeightEntry.swift */; };
 		76345FD82F835322005F453F /* WellnessCarousel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76345FD72F835322005F453F /* WellnessCarousel.swift */; };
@@ -88,6 +89,7 @@
 		76345FCD2F834872005F453F /* ProgressAnalyticsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressAnalyticsService.swift; sourceTree = "<group>"; };
 		76345FCF2F83488F005F453F /* ProgressScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressScreenView.swift; sourceTree = "<group>"; };
 		76345FD12F8352EC005F453F /* LocalWeightStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalWeightStore.swift; sourceTree = "<group>"; };
+		76EE00012FB000CC00000001 /* ExportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportService.swift; sourceTree = "<group>"; };
 		76345FD32F835300005F453F /* PedometerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PedometerService.swift; sourceTree = "<group>"; };
 		76345FD52F835313005F453F /* WeightEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeightEntry.swift; sourceTree = "<group>"; };
 		76345FD72F835322005F453F /* WellnessCarousel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WellnessCarousel.swift; sourceTree = "<group>"; };
@@ -267,6 +269,7 @@
 				76345FCB2F81E68C005F453F /* WeeklyLogService.swift */,
 				76345FCD2F834872005F453F /* ProgressAnalyticsService.swift */,
 				76345FD12F8352EC005F453F /* LocalWeightStore.swift */,
+				76EE00012FB000CC00000001 /* ExportService.swift */,
 				76345FD32F835300005F453F /* PedometerService.swift */,
 				76AAB0072FA000CC00000004 /* UserSettingsStore.swift */,
 				76AAB00C2FA000CC00000006 /* LocalWaterStore.swift */,
@@ -446,6 +449,7 @@
 				76FA89C52F58EE90001E615F /* ConfirmScannedItemSheet.swift in Sources */,
 				76345FC22F81D0F9005F453F /* AddLogOptionsSheet.swift in Sources */,
 				76345FD22F8352EC005F453F /* LocalWeightStore.swift in Sources */,
+				76EE00022FB000CC00000002 /* ExportService.swift in Sources */,
 				76FE85EC2F29689F00B1463C /* ContentView.swift in Sources */,
 				76FE86182F296C1800B1463C /* FoodItem.swift in Sources */,
 				76FE861A2F29709700B1463C /* DailyLog.swift in Sources */,

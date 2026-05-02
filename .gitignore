@@ -20,3 +20,9 @@ __pycache__/
 
 # PDF files
 *.pdf
+
+# Word files
+.docx
+
+# Markdown files
+.md

@@ -91,6 +91,9 @@ final class LocalWeightStore {
         return Array(sorted.suffix(7))
     }
 
+    /// All stored weight entries, oldest → newest.
+    func allEntries() -> [WeightEntry] { entries }
+
     /// Save (or update) today's weight. Returns false if the disk write failed.
     @discardableResult
     func save(kilograms: Double) -> Bool {
