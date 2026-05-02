@@ -21,8 +21,6 @@ __pycache__/
 # PDF files
 *.pdf
 
-# Word files
-.docx
-
-# Markdown files
-.md
+# Local personal documents
+Carbometer_Audit_Report2.md
+Carbometer_Dissertation_Draft.docx
