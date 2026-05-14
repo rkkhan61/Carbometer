@@ -7,7 +7,7 @@ ml-training/.venv/
 # Dataset
 ml-training/data/
 
-# Training outputs
+# Generated ML outputs
 ml-training/outputs/checkpoints/
 ml-training/outputs/coreml/
 
@@ -18,9 +18,24 @@ __pycache__/
 # Jupyter
 .ipynb_checkpoints/
 
-# PDF files
+# Hidden tooling
+.claude/
+
+# Dissertation / personal documents
+*.docx
 *.pdf
 
-# Local personal documents
-Carbometer_Audit_Report2.md
-Carbometer_Dissertation_Draft.docx
+# Keep README visible
+!README.md
+
+# Internal markdown workflow files
+*_Audit*.md
+*_Cleanup*.md
+*_Journey*.md
+*_Overview*.md
+*_Inventory*.md
+*_Readiness*.md
+
+# Backup files
+*_BACKUP*
+*backup*

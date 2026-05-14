@@ -3,9 +3,6 @@ import SwiftUI
 // MARK: - WelcomeView  (entry-flow coordinator)
 //
 // Manages the two-stage onboarding sequence:
-//   Stage 1 → SplashView      (branding hold, ~2.2 s, auto-advances)
-//   Stage 2 → OnboardingView  (interactive, slider CTA)
-//
 // ContentView calls  WelcomeView(onGetStarted:)  — this contract is unchanged.
 
 struct WelcomeView: View {

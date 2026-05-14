@@ -220,7 +220,6 @@ struct OnboardingView: View {
 
     // MARK: - Slide-to-Start
     //
-    // Interaction and haptics unchanged from original WelcomeView.
 
     private var slider: some View {
         GeometryReader { geo in

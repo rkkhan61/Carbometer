@@ -69,7 +69,7 @@ final class LocalLogStore {
     }
 
     // Deletes every stored entry and writes an empty store to disk.
-    // Use for "Start Fresh" / reset / testing.
+    // Use for "Clear All Data" / reset / testing.
     func clearAllLogs() {
         store = [:]
         saveToDisk()
